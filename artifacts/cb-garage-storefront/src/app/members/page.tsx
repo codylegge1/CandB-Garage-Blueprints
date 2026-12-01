@@ -3,20 +3,21 @@ export const dynamic = "force-dynamic";
 import Link from "next/link";
 import { getMembershipPlans, getMembershipProducts } from "@/lib/catalog";
 import { ComplianceNote, Eyebrow, PageHero, Reveal } from "@/components/ui-bits";
+import { getContent } from "@/lib/content";
 import { money } from "@/lib/utils";
 import { btnCls } from "@/lib/styles";
 
 export default async function MembersPage() {
-  const [plans, products] = await Promise.all([getMembershipPlans(), getMembershipProducts()]);
+  const [plans, products, c] = await Promise.all([getMembershipPlans(), getMembershipProducts(), getContent()]);
   const byTier = new Map(products.map((p) => [p.membershipTier, p]));
 
   return (
     <>
       <PageHero
         eyebrow="Crew membership"
-        title="Bronze to Platinum"
-        sub="Monthly entries, apparel discounts, optional multipliers. Cancel anytime in account."
-        image="/images/build-modern.jpg"
+        title={c.members_title}
+        sub={c.members_sub}
+        image={c.members_image}
       />
       <div className="mx-auto max-w-7xl px-5 py-12">
         <ComplianceNote className="mb-10" />

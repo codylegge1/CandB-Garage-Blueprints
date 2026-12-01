@@ -76,7 +76,7 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
         <Stat label="Active members" value={members} hint={`${productCount} live products`} />
       </div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-3">
         <Card title="Active giveaway" className="xl:col-span-2">
           {giveaway ? (
             <>
@@ -94,7 +94,7 @@ export default async function AdminOverview({ searchParams }: { searchParams: Pr
               {totals && totals.total > 0 && (
                 <div className="mt-5 space-y-2">
                   {Array.from(totals.bySource.entries()).sort((a, b) => b[1].units - a[1].units).map(([src, v]) => (
-                    <div key={src} className="grid grid-cols-[150px_1fr_80px] items-center gap-3 text-xs">
+                    <div key={src} className="grid grid-cols-[110px_1fr_56px] sm:grid-cols-[150px_1fr_80px] items-center gap-3 text-xs">
                       <span className="font-mono uppercase tracking-wider text-muted-foreground">{SOURCE_LABELS[src]}</span>
                       <div className="h-2 bg-muted"><div className={isFreeSource(src) ? "h-2 bg-emerald-500" : "h-2 bg-ember"} style={{ width: `${Math.max(2, (v.units / totals.total) * 100)}%` }} /></div>
                       <span className="text-right font-mono">{v.units.toLocaleString()}</span>

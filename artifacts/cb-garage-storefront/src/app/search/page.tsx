@@ -13,7 +13,7 @@ export default async function SearchPage({
     <>
       <PageHero eyebrow="Search" title={q ? `Results for “${q}”` : "Search the garage"} sub={`${products.length} products`} />
       <div className="mx-auto max-w-7xl px-5 py-12">
-        <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 lg:grid-cols-4">
           {products.map((p, i) => (
             <ProductCard key={p.id} p={p} i={i} />
           ))}

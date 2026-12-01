@@ -9,7 +9,7 @@ export async function getActiveGiveaway() {
 }
 
 export async function getCollections() {
-  return prisma.collection.findMany({ orderBy: { sortOrder: "asc" } });
+  return prisma.collection.findMany({ where: { active: true }, orderBy: { sortOrder: "asc" } });
 }
 
 export async function getCollectionBySlug(slug: string) {
@@ -47,7 +47,7 @@ export async function getProducts(opts?: { collection?: string; q?: string; take
   return prisma.product.findMany({
     where,
     take: opts?.take,
-    orderBy: { createdAt: "desc" },
+    orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
   });
 }
 
@@ -59,7 +59,15 @@ export async function getMembershipPlans() {
 }
 
 export async function getPastWinners() {
-  return prisma.pastWinner.findMany({ orderBy: { sortOrder: "asc" } });
+  return prisma.pastWinner.findMany({ orderBy: [{ sortOrder: "asc" }, { code: "desc" }] });
+}
+
+export async function getFaqs() {
+  return prisma.faq.findMany({ where: { active: true }, orderBy: [{ sortOrder: "asc" }, { question: "asc" }] });
+}
+
+export async function getReviews() {
+  return prisma.review.findMany({ where: { active: true }, orderBy: [{ sortOrder: "asc" }, { author: "asc" }] });
 }
 
 export async function getQuickEntryProducts() {

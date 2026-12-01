@@ -1,6 +1,6 @@
 export const dynamic = "force-dynamic";
 
-import Image from "next/image";
+import Image from "@/components/photo";
 import Link from "next/link";
 import { getActiveGiveaway } from "@/lib/catalog";
 import { prisma } from "@/lib/prisma";
@@ -53,13 +53,40 @@ export default async function GiveawayPage() {
       <div className="mx-auto max-w-7xl px-5 py-12">
         <ComplianceNote className="mb-10" />
         <div className="grid gap-12 lg:grid-cols-2">
-          <div className="relative aspect-video overflow-hidden bg-ink">
-            <Image src={giveaway.image} alt={giveaway.vehicle} fill className="object-cover" sizes="50vw" />
+          <div>
+            <div className="relative aspect-video overflow-hidden bg-ink">
+              <Image src={giveaway.image} alt={giveaway.vehicle} fill priority className="object-cover" sizes="(max-width:1024px) 100vw, 50vw" />
+            </div>
+            {giveaway.gallery.length > 0 && (
+              <ul className="mt-3 grid grid-cols-3 gap-3">
+                {giveaway.gallery.map((g, i) => (
+                  <li key={g + i} className="relative aspect-video overflow-hidden bg-ink">
+                    <Image src={g} alt={`${giveaway.vehicle} — photo ${i + 2}`} fill className="object-cover" sizes="(max-width:1024px) 33vw, 17vw" />
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
           <div>
             <Eyebrow>Prize vehicle</Eyebrow>
-            <h2 className="font-display mt-2 text-5xl">{giveaway.vehicle}</h2>
-            <p className="mt-4 text-muted-foreground">{giveaway.description}</p>
+            <h2 className="font-display mt-2 text-4xl sm:text-5xl">{giveaway.vehicle}</h2>
+            {giveaway.prizeValue && <p className="mt-2 font-mono text-sm uppercase tracking-widest text-brass">Prize value {giveaway.prizeValue}</p>}
+            <p className="mt-4 whitespace-pre-line text-muted-foreground">{giveaway.description}</p>
+            {giveaway.highlights.length > 0 && (
+              <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-3">
+                {giveaway.highlights.map((h) => {
+                  const i = h.indexOf(":");
+                  const k = i > 0 ? h.slice(0, i).trim() : "";
+                  const v = i > 0 ? h.slice(i + 1).trim() : h;
+                  return (
+                    <div key={h} className="border-t border-border pt-2">
+                      {k && <dt className="font-mono text-[10px] uppercase tracking-widest text-ember">{k}</dt>}
+                      <dd className="text-sm">{v}</dd>
+                    </div>
+                  );
+                })}
+              </dl>
+            )}
             <div className="mt-8">
               <p className="mb-3 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Draw countdown</p>
               <Countdown endsAt={giveaway.drawAt} />
@@ -75,7 +102,7 @@ export default async function GiveawayPage() {
             <p className="mt-4 font-mono text-xs text-muted-foreground">
               {entryAgg._sum.quantity ?? 0} total entry units · {entryAgg._count} ledger rows (paid + free)
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
               <Link href="/collections/all-products" className={btnCls("ember")}>
                 Shop to enter
               </Link>

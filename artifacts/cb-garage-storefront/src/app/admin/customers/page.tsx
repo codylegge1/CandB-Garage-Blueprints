@@ -25,8 +25,8 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
     <>
       <AdminTitle title="Customers" sub="Accounts, spend, entry totals (across all giveaways) and admin access." />
       <Flash ok={sp.ok} err={sp.err} />
-      <form className="mb-6 flex items-end gap-3">
-        <Field label="Search" className="min-w-[260px]"><input name="q" defaultValue={q} className={adminInput} /></Field>
+      <form className="mb-6 flex flex-wrap items-end gap-3">
+        <Field label="Search" className="min-w-0 flex-1 sm:min-w-[260px] sm:flex-none"><input name="q" defaultValue={q} className={adminInput} /></Field>
         <button className="border border-border px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] hover:border-ember hover:text-ember">Search</button>
       </form>
       <Card>

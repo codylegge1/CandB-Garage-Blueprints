@@ -3,16 +3,17 @@ export const dynamic = "force-dynamic";
 import Link from "next/link";
 import { getActiveGiveaway } from "@/lib/catalog";
 import { ComplianceNote, PageHero } from "@/components/ui-bits";
+import { getContent } from "@/lib/content";
 
 export default async function RulesPage() {
-  const giveaway = await getActiveGiveaway();
+  const [giveaway, c] = await Promise.all([getActiveGiveaway(), getContent()]);
 
   return (
     <>
       <PageHero
         eyebrow="Official Rules"
         title={giveaway ? `${giveaway.code} Official Rules` : "Contest Rules"}
-        sub="Placeholder for counsel review. Skill-testing question required for winner confirmation."
+        sub={c.rules_sub}
       />
       <div className="mx-auto max-w-3xl px-5 py-12">
         <ComplianceNote className="mb-8" />

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/photo";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { Eyebrow, PageHero } from "@/components/ui-bits";

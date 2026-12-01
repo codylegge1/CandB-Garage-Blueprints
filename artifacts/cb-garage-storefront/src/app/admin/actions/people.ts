@@ -79,9 +79,15 @@ export async function savePlan(fd: FormData) {
   const mult = Number.parseFloat(str(fd, "multiplier"));
   if (price <= 0 || !Number.isFinite(mult) || mult < 1 || mult > 10) done(fd, "err", "Price must be above $0 and the multiplier between 1 and 10.");
   const monthlyEntries = Math.max(0, int(fd, "monthlyEntries"));
+  const name = str(fd, "name");
+  if (!name) done(fd, "err", "Plan name is required.");
+  const color = /^#[0-9a-fA-F]{6}$/.test(str(fd, "color")) ? str(fd, "color") : undefined;
   const plan = await prisma.membershipPlan.update({
     where: { id },
     data: {
+      name,
+      color,
+      perks: String(fd.get("perks") ?? "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean),
       priceCents: price,
       monthlyEntries,
       multiplier: mult,

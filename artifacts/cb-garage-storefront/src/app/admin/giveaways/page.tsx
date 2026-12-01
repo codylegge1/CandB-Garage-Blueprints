@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { ledgerTotals } from "@/lib/entries";
-import { setGiveawayStatus } from "../actions/catalog";
+import { deleteGiveaway, duplicateGiveaway, setGiveawayStatus } from "../actions/catalog";
+import { Submit } from "@/components/admin/controls";
 import { AdminTitle, Card, Flash, LinkBtn, Pill, fmtDate } from "@/components/admin/ui";
 
 export const metadata = { title: "Giveaways" };
@@ -52,7 +53,11 @@ export default async function AdminGiveawaysPage({ searchParams }: { searchParam
                 )}
               </div>
             </div>
-            <Link href="/giveaway" className="mt-3 inline-block text-xs text-ember underline">View public page</Link>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <Link href="/giveaway" className="text-xs text-ember underline">View public page</Link>
+              <form action={duplicateGiveaway}><input type="hidden" name="id" value={g.id} /><input type="hidden" name="returnTo" value="/admin/giveaways" /><Submit variant="ghost" className="!py-1.5">Duplicate</Submit></form>
+              {g.status === "DRAFT" && <form action={deleteGiveaway}><input type="hidden" name="id" value={g.id} /><input type="hidden" name="returnTo" value="/admin/giveaways" /><Submit variant="danger" className="!py-1.5" confirm={`Delete draft ${g.code}?`}>Delete draft</Submit></form>}
+            </div>
           </Card>
         ))}
         {giveaways.length === 0 && <p className="text-muted-foreground">No giveaways yet.</p>}

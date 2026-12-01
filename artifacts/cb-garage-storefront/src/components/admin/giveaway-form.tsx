@@ -2,6 +2,7 @@ import type { Giveaway } from "@prisma/client";
 import { saveGiveaway } from "@/app/admin/actions/catalog";
 import { Submit } from "@/components/admin/controls";
 import { Card, Field, adminInput, toLocalInput } from "@/components/admin/ui";
+import { GalleryField, ImageField } from "@/components/admin/image-field";
 
 export function GiveawayForm({ g, returnTo }: { g?: Giveaway; returnTo: string }) {
   const nextMonth = new Date(Date.now() + 30 * 86400000);
@@ -15,7 +16,10 @@ export function GiveawayForm({ g, returnTo }: { g?: Giveaway; returnTo: string }
           <Field label="Title" className="md:col-span-2"><input name="title" required defaultValue={g?.title} className={adminInput} /></Field>
           <Field label="Subtitle" className="md:col-span-3"><input name="subtitle" defaultValue={g?.subtitle ?? ""} className={adminInput} /></Field>
           <Field label="Vehicle" className="md:col-span-2"><input name="vehicle" required defaultValue={g?.vehicle} className={adminInput} /></Field>
-          <Field label="Image path / URL"><input name="image" defaultValue={g?.image ?? "/images/hero-truck.jpg"} className={adminInput} /></Field>
+          <ImageField name="image" label="Hero image" defaultValue={g?.image ?? "/images/hero-truck.jpg"} />
+          <Field label="Prize value" hint="Shown on the giveaway page, e.g. $85,000 CAD."><input name="prizeValue" defaultValue={g?.prizeValue ?? ""} className={adminInput} /></Field>
+          <GalleryField name="gallery" label="Gallery" defaultValue={g?.gallery ?? []} className="md:col-span-3" hint="Extra photos of the prize vehicle." />
+          <Field label="Spec highlights (one per line, “Label: value”)" className="md:col-span-3"><textarea name="highlights" rows={5} defaultValue={g?.highlights.join("\n")} placeholder={"Engine: 6.7L Power Stroke\nLift: 6 in\nWheels: 24x14"} className={adminInput} /></Field>
           <Field label="Description" className="md:col-span-3"><textarea name="description" required rows={3} defaultValue={g?.description} className={adminInput} /></Field>
         </div>
       </Card>

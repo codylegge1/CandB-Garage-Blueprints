@@ -100,6 +100,8 @@ model Collection {
   title     String
   blurb     String
   groupName String
+  image     String?
+  active    Boolean             @default(true)
   sortOrder Int                 @default(0)
   products  ProductCollection[]
 }
@@ -117,6 +119,8 @@ model Product {
   tag            String?
   colors         String[]
   sizes          String[]
+  details        String[]
+  sortOrder      Int                 @default(0)
   entryValue     Int                 @default(0)
   inventory      Int                 @default(100)
   active         Boolean             @default(true)
@@ -160,6 +164,9 @@ model Giveaway {
   winnerName        String?
   winnerTown        String?
   amoeLimitPerEmail Int            @default(1)
+  prizeValue        String?
+  gallery           String[]
+  highlights        String[]
   createdAt         DateTime       @default(now())
   updatedAt         DateTime       @updatedAt
   entries           Entry[]
@@ -359,4 +366,42 @@ model SiteSetting {
   id    String @id @default(cuid())
   key   String @unique
   value String @db.Text
+}
+
+model MediaAsset {
+  id        String   @id @default(cuid())
+  filename  String
+  mime      String
+  size      Int
+  data      Bytes
+  createdBy String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model Faq {
+  id        String  @id @default(cuid())
+  question  String
+  answer    String  @db.Text
+  sortOrder Int     @default(0)
+  active    Boolean @default(true)
+}
+
+model Review {
+  id        String  @id @default(cuid())
+  quote     String  @db.Text
+  author    String
+  item      String?
+  rating    Int     @default(5)
+  sortOrder Int     @default(0)
+  active    Boolean @default(true)
+}
+
+model Policy {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  title     String
+  body      String   @db.Text
+  updatedAt DateTime @updatedAt
 }

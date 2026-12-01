@@ -35,9 +35,7 @@ export function done(fd: FormData, kind: "ok" | "err", message: string): never {
   url.searchParams.delete("ok");
   url.searchParams.delete("err");
   url.searchParams.set(kind, message);
-  revalidatePath("/admin", "layout");
-  revalidatePath("/giveaway");
-  revalidatePath("/account/entries");
+  revalidatePath("/", "layout");
   redirect(`${url.pathname}${url.search}`);
 }
 
@@ -53,4 +51,35 @@ export function slugify(s: string) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
+}
+
+/** Accept a site-relative path or an https URL; anything else falls back. */
+export function imageUrl(raw: string, fallback = "") {
+  const v = raw.trim();
+  if (!v) return fallback;
+  if (v.startsWith("/") && !v.startsWith("//")) return v;
+  if (/^https?:\/\/[^\s]+$/i.test(v)) return v;
+  return fallback;
+}
+
+export function imageList(fd: FormData, key: string) {
+  return str(fd, key)
+    .split(/\r?\n/)
+    .map((l) => imageUrl(l))
+    .filter(Boolean);
+}
+
+export function textLines(fd: FormData, key: string) {
+  return String(fd.get(key) ?? "")
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+}
+
+export function isRedirect(e: unknown) {
+  return Boolean((e as { digest?: string })?.digest?.startsWith("NEXT_REDIRECT"));
+}
+
+export function bust() {
+  revalidatePath("/", "layout");
 }

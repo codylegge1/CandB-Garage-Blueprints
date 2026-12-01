@@ -1,15 +1,16 @@
 export const dynamic = "force-dynamic";
 
-import Image from "next/image";
+import Image from "@/components/photo";
 import Link from "next/link";
 import { getPastWinners } from "@/lib/catalog";
 import { PageHero } from "@/components/ui-bits";
+import { getContent } from "@/lib/content";
 
 export default async function WinnersPage() {
-  const winners = await getPastWinners();
+  const [winners, c] = await Promise.all([getPastWinners(), getContent()]);
   return (
     <>
-      <PageHero eyebrow="Gallery" title="Past Winners" sub="Keys handed. Builds delivered." image="/images/build-c10.jpg" />
+      <PageHero eyebrow="Gallery" title={c.winners_title} sub={c.winners_sub} image={c.winners_image} />
       <div className="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:grid-cols-2 lg:grid-cols-3">
         {winners.map((w) => (
           <Link key={w.slug} href={`/winners/${w.slug}`} className="group block">

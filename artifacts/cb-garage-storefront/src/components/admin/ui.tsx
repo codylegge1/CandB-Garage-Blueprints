@@ -53,7 +53,7 @@ export function Card({
   right?: ReactNode;
 }) {
   return (
-    <section className={cn("border border-border bg-card p-5", className)}>
+    <section className={cn("min-w-0 border border-border bg-card p-5", className)}>
       {(title || right) && (
         <div className="mb-4 flex items-center justify-between gap-3">
           {title && <h2 className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">{title}</h2>}

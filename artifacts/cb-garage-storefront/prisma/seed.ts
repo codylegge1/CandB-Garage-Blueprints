@@ -1,3 +1,4 @@
+import { FAQ_DEFAULTS, POLICY_DEFAULTS, REVIEW_DEFAULTS } from "../src/lib/content-defaults";
 import { PrismaClient, MembershipTier, GiveawayStatus, EntrySource, Role } from "@prisma/client";
 import bcrypt from "bcryptjs";
 
@@ -40,6 +41,10 @@ async function main() {
   await prisma.account.deleteMany();
   await prisma.user.deleteMany();
   await prisma.siteSetting.deleteMany();
+  await prisma.mediaAsset.deleteMany();
+  await prisma.faq.deleteMany();
+  await prisma.review.deleteMany();
+  await prisma.policy.deleteMany();
 
   const adminHash = await bcrypt.hash("admin1234", 10);
   const crewHash = await bcrypt.hash("crew1234", 10);
@@ -189,6 +194,19 @@ async function main() {
     });
   }
 
+  const DETAILS: Record<string, string[]> = {
+    "T-Shirt": ["Heavyweight garment-dyed cotton", "Screen-printed in small batches", "Relaxed shop fit"],
+    Hoodie: ["Brushed fleece interior", "Embroidered C&B detailing", "Kangaroo pocket"],
+    Hat: ["Woven C&B badge", "Adjustable closure", "One size fits most"],
+    Tank: ["Lightweight slub cotton", "Chest badge print", "Built for hot bays"],
+    "Women's": ["Cut for the women who build", "Soft-hand cotton blend", "Badge print"],
+    Flannel: ["Heavyweight brushed plaid", "Pearl snap closures", "Chest pocket"],
+    "Vehicle Care": ["Safe on paint, glass and trim", "Streak-free finish", "Made for the shop wall"],
+    Bundle: ["Stacked bonus entries", "Priced below buying separately", "Ships together"],
+    "Quick Entries": ["Credits to the active giveaway on payment", "One-time pack, no subscription", "Shows in My Entries"],
+    Membership: ["Entries credited every month", "Cancel anytime from your account", "Tier perks apply to purchases"],
+  };
+
   for (const p of products) {
     const product = await prisma.product.create({
       data: {
@@ -199,6 +217,7 @@ async function main() {
         compareAtCents: p.compareAt ? Math.round(p.compareAt * 100) : null,
         image: p.image,
         gallery: [p.image, IMG.badge, IMG.engine],
+        details: DETAILS[p.type] ?? [],
         type: p.type,
         tag: p.tag,
         colors: p.colors ?? ["Shop Black", "Burnt Ember", "Bone"],
@@ -236,6 +255,8 @@ async function main() {
         "Wear the badge, back the shop, and get a shot at the truck we spent the season building. Every qualifying purchase earns giveaway entries. NO PURCHASE NECESSARY — free AMOE entries have equal dignity with paid entries.",
       vehicle: "2025 Heavy Duty Mega Cab — Matte Black / Bronze",
       image: IMG.hero,
+      gallery: [IMG.engine, IMG.modern],
+      highlights: ["Truck: 2025 Heavy Duty Mega Cab", "Finish: Matte black", "Wheels: Bronze", "Built: In the C&B bay", "Draw: Independent third party"],
       status: GiveawayStatus.ACTIVE,
       startsAt: new Date("2026-03-01T00:00:00Z"),
       endsAt: ends,
@@ -271,6 +292,10 @@ Informed by Competition Bureau of Canada promotional-contest guidance (disclose 
       skillAnswer: "8",
     },
   });
+
+  await prisma.faq.createMany({ data: FAQ_DEFAULTS.map((f, i) => ({ ...f, sortOrder: i + 1 })) });
+  await prisma.review.createMany({ data: REVIEW_DEFAULTS.map((r, i) => ({ ...r, sortOrder: i + 1 })) });
+  await prisma.policy.createMany({ data: POLICY_DEFAULTS });
 
   const winners = [
     { slug: "ccg1-1977-chevrolet-custom-deluxe", code: "CCG1", title: "1977 Chevrolet Custom Deluxe", vehicle: "1977 C10 Custom Deluxe", winnerName: "Dale R.", town: "Abilene, TX", drawnAt: "Feb 2026", image: IMG.c10, story: "The build that started the garage.", specs: [["Engine", "383 stroker"], ["Trans", "700R4"], ["Paint", "Cream over burnt orange"]] },

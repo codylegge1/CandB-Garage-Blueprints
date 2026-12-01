@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/photo";
 import { motion } from "framer-motion";
 import { Minus, Plus, Info } from "lucide-react";
 import { cn, money } from "@/lib/utils";
@@ -108,11 +108,11 @@ export function ProductCard({ p, i = 0 }: { p: ProductCardData; i?: number }) {
           </span>
         </div>
         <div className="mt-3 flex items-start justify-between gap-3">
-          <div>
+          <div className="min-w-0">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{p.type}</p>
             <h3 className="font-semibold leading-tight group-hover:text-ember">{p.name}</h3>
           </div>
-          <div className="text-right font-mono text-sm">
+          <div className="shrink-0 text-right font-mono text-sm">
             <span>{money(p.priceCents)}</span>
             {p.compareAtCents ? (
               <span className="block text-xs text-muted-foreground line-through">{money(p.compareAtCents)}</span>
@@ -149,12 +149,13 @@ export function Faq({ items, dark }: { items: [string, string][]; dark?: boolean
 
 export function Countdown({ endsAt }: { endsAt: string | Date }) {
   const end = typeof endsAt === "string" ? new Date(endsAt).getTime() : endsAt.getTime();
-  const [now, setNow] = useState(Date.now());
+  const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
+    setNow(Date.now());
     const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
   }, []);
-  let d = Math.max(0, end - now) / 1000;
+  let d = Math.max(0, end - (now ?? end)) / 1000;
   const parts = [
     ["Days", Math.floor(d / 86400)],
     ["Hrs", Math.floor((d %= 86400) / 3600)],
@@ -165,7 +166,7 @@ export function Countdown({ endsAt }: { endsAt: string | Date }) {
     <div className="flex gap-2" aria-label="Giveaway countdown">
       {parts.map(([l, v]) => (
         <div key={l} className="min-w-[64px] border border-white/20 bg-white/5 px-3 py-2 text-center">
-          <div className="font-display text-3xl tabular-nums md:text-4xl">{String(v).padStart(2, "0")}</div>
+          <div className="font-display text-3xl tabular-nums md:text-4xl">{now === null ? "--" : String(v).padStart(2, "0")}</div>
           <div className="font-mono text-[10px] uppercase tracking-widest opacity-70">{l}</div>
         </div>
       ))}

@@ -23,7 +23,7 @@ npm run dev
 
 Demo accounts (seeded):
 
-- Admin: `admin@cbgarage.local` / `admin1234` (change before going live)
+- Admin: `admin@cbgarage.local` / `admin1234`
 - Crew: `crew@cbgarage.local` / `crew1234`
 
 ## Key routes
@@ -41,13 +41,30 @@ Demo accounts (seeded):
 | `/members` | Bronze–Platinum memberships |
 | `/account` | Orders + membership |
 | `/account/entries` | My Entries dashboard |
-| `/admin` | Control room overview (stats, system checks, top entrants) |
-| `/admin/entries` | Unified ledger: filter, participants and odds, manual add, void and restore, CSV export |
-| `/admin/draw` | Winner draw: CSPRNG pick, alternates, skill-question confirm or forfeit, void and redraw, draw record export |
-| `/admin/giveaways`, `/admin/products`, `/admin/orders` | Catalog, status changes, refund or cancel voids entries |
-| `/admin/amoe` | Approve or reject free entries, log mail-ins |
-| `/admin/members`, `/admin/customers`, `/admin/settings` | Plans, monthly credits, roles, site settings |
-| `/admin/activity` | Audit log of every admin action |
+| `/admin` | Admin dashboard (see below) |
+
+## Admin dashboard
+
+Everything the storefront shows is editable at `/admin` and goes live immediately:
+
+| Area | What you can edit |
+|------|-------------------|
+| Site content `/admin/content` | Site name, announcement ticker, hero (text, buttons, image), homepage section titles, membership/quick-entry banners, footer, contact and social links. Blank a field to restore its default. |
+| Products `/admin/products` | Create, edit, duplicate, delete (blocked once sold), gallery images, feature bullets, collections, price, stock, entry value. Bulk show/hide, price by %, add/remove from collections. |
+| Collections `/admin/collections` | Create, order, hide, banner image, product membership. They drive the shop menu. |
+| Giveaways `/admin/giveaways` | Prize, value, gallery, highlights, window, multiplier, rules text. Duplicate, delete drafts. |
+| Draw, Entries, AMOE | Entry ledger, manual entries, CSPRNG draw with alternates and winner confirmation. |
+| Winners `/admin/winners` | Public winners gallery; publish straight from a drawn giveaway. |
+| Memberships `/admin/members` | Plan name, colour, price, entries, multiplier, discount, perks. |
+| FAQ and reviews `/admin/faq`, Policy pages `/admin/pages` | Homepage FAQ and testimonials; contact/privacy/refunds/shipping/terms plus custom pages. |
+| Media `/admin/media` | Every uploaded image (stored in Postgres, served at `/media/<id>`, JPEG/PNG/WebP/GIF up to 4 MB). |
+
+## Devices
+
+Responsive from 320 px phones to 1920 px desktops: safe-area aware header and menu, 44 px touch targets,
+16 px inputs (no iOS zoom), swipeable product gallery, sticky add-to-bag bar on phones, collapsible admin
+navigation, installable web manifest. No horizontal overflow on any public or admin route at 320, 375, 390,
+412, 768, 1024, 1440 or 1920 px.
 
 ## Secrets to bind
 

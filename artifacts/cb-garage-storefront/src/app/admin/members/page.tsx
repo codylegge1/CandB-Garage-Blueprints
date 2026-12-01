@@ -36,10 +36,13 @@ export default async function MembersPage({ searchParams }: { searchParams: Prom
             <form action={savePlan} className="grid grid-cols-2 gap-3 md:grid-cols-4">
               <input type="hidden" name="id" value={p.id} />
               <input type="hidden" name="returnTo" value="/admin/members" />
+              <Field label="Plan name" className="col-span-2"><input name="name" required defaultValue={p.name} className={adminInput} /></Field>
+              <Field label="Colour" className="col-span-2"><input name="color" type="color" defaultValue={p.color} className={`${adminInput} h-10 p-1`} /></Field>
               <Field label="Price (USD)"><input name="price" type="number" step="0.01" min="0.01" defaultValue={(p.priceCents / 100).toFixed(2)} className={adminInput} /></Field>
               <Field label="Entries / mo"><input name="monthlyEntries" type="number" min={0} defaultValue={p.monthlyEntries} className={adminInput} /></Field>
               <Field label="Multiplier"><input name="multiplier" type="number" step="0.05" min={1} max={10} defaultValue={p.multiplier} className={adminInput} /></Field>
               <Field label="Discount %"><input name="discountPercent" type="number" min={0} max={100} defaultValue={p.discountPercent} className={adminInput} /></Field>
+              <Field label="Perks (one per line)" className="col-span-2 md:col-span-4"><textarea name="perks" rows={4} defaultValue={p.perks.join("\n")} className={adminInput} /></Field>
               <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="active" defaultChecked={p.active} /> Active</label>
               <div className="col-span-2 md:col-span-3"><Submit variant="ghost">Save plan</Submit></div>
             </form>
