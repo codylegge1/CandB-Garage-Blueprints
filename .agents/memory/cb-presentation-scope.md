@@ -15,8 +15,14 @@ This phase is visual design, product planning and client approval only: local de
 
 **How to apply:** Identify illustrative data, preserve research limitations, and distinguish actual public observations from design hypotheses. Native app frames are prototypes, not shipped iOS/Android applications.
 
-The user accepted revising the permitted concepts: merchandise sold independently of entries, free-entry vehicle-giveaway concepts with no purchase advantage, and fixed-price marketplace listings with administrator approval and clear delivery costs. Paid raffles, ticket purchases, purchase-linked entries, paid numbered slots, sell-out-triggered draws and winner selection for paid transactions remain excluded.
+The user's intended automotive model links merchandise purchases to vehicle-giveaway entries and includes entry packs and memberships. Their intended marketplace sells paid numbered spots on seller listings. Independent merchandise/free entry and fixed-price classifieds are alternatives, not a faithful representation of the requested business model.
 
-**Why:** After requesting a paid-entry model, the user explicitly chose “Research and revise permitted concepts” in the scope clarification. The original brief also requires independent Canadian legal and regulatory assessment.
+**Why:** The user corrected this distinction after reviewing the alternative presentation and supplied screenshots showing the intended reference models.
 
-**How to apply:** Research may describe publicly advertised promotional models neutrally with attribution and financial uncertainty. Do not build or optimize excluded mechanics or imply that either competitor activity or a free-entry concept has legal approval.
+**How to apply:** Clearly distinguish neutral reference observations, the user's intended model and any offered alternative scope. Never claim a substituted model fulfills their request; explain limitations before changing scope.
+
+For automotive merchandise and truck giveaways, the company itself is the only seller. Only the marketplace has independent sellers, alongside buyers and administrators. Both products need distinct administrative views.
+
+**Why:** The user explicitly clarified the seller and administrator roles.
+
+**How to apply:** Keep company catalogue/order administration separate from marketplace seller onboarding, listing review and buyer accounts.
