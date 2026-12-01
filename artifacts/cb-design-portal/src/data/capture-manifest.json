@@ -1,0 +1,1108 @@
+[
+ {
+  "name": "store-web-home-desktop",
+  "path": "/preview/store/home",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-shop-desktop",
+  "path": "/preview/store/shop",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-apparel-desktop",
+  "path": "/preview/store/apparel",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-parts-desktop",
+  "path": "/preview/store/parts",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-product-desktop",
+  "path": "/preview/store/product",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-search-desktop",
+  "path": "/preview/store/search",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-cart-desktop",
+  "path": "/preview/store/cart",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-checkout-desktop",
+  "path": "/preview/store/checkout",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-confirmation-desktop",
+  "path": "/preview/store/confirmation",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-login-desktop",
+  "path": "/preview/store/login",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-account-desktop",
+  "path": "/preview/store/account",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-orders-desktop",
+  "path": "/preview/store/orders",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-tracking-desktop",
+  "path": "/preview/store/tracking",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-saved-desktop",
+  "path": "/preview/store/saved",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-about-desktop",
+  "path": "/preview/store/about",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-journal-desktop",
+  "path": "/preview/store/journal",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-support-desktop",
+  "path": "/preview/store/support",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-faq-desktop",
+  "path": "/preview/store/faq",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-shipping-desktop",
+  "path": "/preview/store/shipping",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-legal-desktop",
+  "path": "/preview/store/legal",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-home-tablet",
+  "path": "/preview/store/home",
+  "width": 768,
+  "height": 1024,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-home-mobile",
+  "path": "/preview/store/home",
+  "width": 390,
+  "height": 844,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-shop-tablet",
+  "path": "/preview/store/shop",
+  "width": 768,
+  "height": 1024,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-shop-mobile",
+  "path": "/preview/store/shop",
+  "width": 390,
+  "height": 844,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-product-tablet",
+  "path": "/preview/store/product",
+  "width": 768,
+  "height": 1024,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-product-mobile",
+  "path": "/preview/store/product",
+  "width": 390,
+  "height": 844,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-cart-tablet",
+  "path": "/preview/store/cart",
+  "width": 768,
+  "height": 1024,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-cart-mobile",
+  "path": "/preview/store/cart",
+  "width": 390,
+  "height": 844,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-checkout-tablet",
+  "path": "/preview/store/checkout",
+  "width": 768,
+  "height": 1024,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-checkout-mobile",
+  "path": "/preview/store/checkout",
+  "width": 390,
+  "height": 844,
+  "business": "automotive"
+ },
+ {
+  "name": "store-ios-splash",
+  "path": "/preview/store/splash?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "automotive"
+ },
+ {
+  "name": "store-android-splash",
+  "path": "/preview/store/splash?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "automotive"
+ },
+ {
+  "name": "store-ios-onboarding",
+  "path": "/preview/store/onboarding?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "automotive"
+ },
+ {
+  "name": "store-android-onboarding",
+  "path": "/preview/store/onboarding?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "automotive"
+ },
+ {
+  "name": "store-ios-home",
+  "path": "/preview/store/home?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "automotive"
+ },
+ {
+  "name": "store-android-home",
+  "path": "/preview/store/home?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "automotive"
+ },
+ {
+  "name": "store-ios-shop",
+  "path": "/preview/store/shop?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "automotive"
+ },
+ {
+  "name": "store-android-shop",
+  "path": "/preview/store/shop?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "automotive"
+ },
+ {
+  "name": "store-ios-search",
+  "path": "/preview/store/search?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "automotive"
+ },
+ {
+  "name": "store-android-search",
+  "path": "/preview/store/search?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "automotive"
+ },
+ {
+  "name": "store-ios-product",
+  "path": "/preview/store/product?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "automotive"
+ },
+ {
+  "name": "store-android-product",
+  "path": "/preview/store/product?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "automotive"
+ },
+ {
+  "name": "store-ios-cart",
+  "path": "/preview/store/cart?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "automotive"
+ },
+ {
+  "name": "store-android-cart",
+  "path": "/preview/store/cart?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "automotive"
+ },
+ {
+  "name": "store-ios-checkout",
+  "path": "/preview/store/checkout?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "automotive"
+ },
+ {
+  "name": "store-android-checkout",
+  "path": "/preview/store/checkout?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "automotive"
+ },
+ {
+  "name": "store-ios-tracking",
+  "path": "/preview/store/tracking?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "automotive"
+ },
+ {
+  "name": "store-android-tracking",
+  "path": "/preview/store/tracking?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "automotive"
+ },
+ {
+  "name": "store-ios-saved",
+  "path": "/preview/store/saved?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "automotive"
+ },
+ {
+  "name": "store-android-saved",
+  "path": "/preview/store/saved?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "automotive"
+ },
+ {
+  "name": "store-ios-notifications",
+  "path": "/preview/store/notifications?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "automotive"
+ },
+ {
+  "name": "store-android-notifications",
+  "path": "/preview/store/notifications?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "automotive"
+ },
+ {
+  "name": "store-ios-account",
+  "path": "/preview/store/account?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "automotive"
+ },
+ {
+  "name": "store-android-account",
+  "path": "/preview/store/account?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "automotive"
+ },
+ {
+  "name": "store-ios-support",
+  "path": "/preview/store/support?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "automotive"
+ },
+ {
+  "name": "store-android-support",
+  "path": "/preview/store/support?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "automotive"
+ },
+ {
+  "name": "market-web-home-desktop",
+  "path": "/preview/market/home",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-browse-desktop",
+  "path": "/preview/market/browse",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-search-desktop",
+  "path": "/preview/market/search",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-location-desktop",
+  "path": "/preview/market/location",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-listing-desktop",
+  "path": "/preview/market/listing",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-vehicle-desktop",
+  "path": "/preview/market/vehicle",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-seller-desktop",
+  "path": "/preview/market/seller",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-saved-desktop",
+  "path": "/preview/market/saved",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-sell-desktop",
+  "path": "/preview/market/sell",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-preview-desktop",
+  "path": "/preview/market/preview",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-manage-desktop",
+  "path": "/preview/market/manage",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-messages-desktop",
+  "path": "/preview/market/messages",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-report-desktop",
+  "path": "/preview/market/report",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-safety-desktop",
+  "path": "/preview/market/safety",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-help-desktop",
+  "path": "/preview/market/help",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-dashboard-desktop",
+  "path": "/preview/market/dashboard",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-settings-desktop",
+  "path": "/preview/market/settings",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-register-desktop",
+  "path": "/preview/market/register",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-notifications-desktop",
+  "path": "/preview/market/notifications",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-home-tablet",
+  "path": "/preview/market/home",
+  "width": 768,
+  "height": 1024,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-home-mobile",
+  "path": "/preview/market/home",
+  "width": 390,
+  "height": 844,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-search-tablet",
+  "path": "/preview/market/search",
+  "width": 768,
+  "height": 1024,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-search-mobile",
+  "path": "/preview/market/search",
+  "width": 390,
+  "height": 844,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-vehicle-tablet",
+  "path": "/preview/market/vehicle",
+  "width": 768,
+  "height": 1024,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-vehicle-mobile",
+  "path": "/preview/market/vehicle",
+  "width": 390,
+  "height": 844,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-sell-tablet",
+  "path": "/preview/market/sell",
+  "width": 768,
+  "height": 1024,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-sell-mobile",
+  "path": "/preview/market/sell",
+  "width": 390,
+  "height": 844,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-ios-splash",
+  "path": "/preview/market/splash?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-android-splash",
+  "path": "/preview/market/splash?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-ios-onboarding",
+  "path": "/preview/market/onboarding?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-android-onboarding",
+  "path": "/preview/market/onboarding?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-ios-register",
+  "path": "/preview/market/register?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-android-register",
+  "path": "/preview/market/register?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-ios-home",
+  "path": "/preview/market/home?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-android-home",
+  "path": "/preview/market/home?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-ios-browse",
+  "path": "/preview/market/browse?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-android-browse",
+  "path": "/preview/market/browse?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-ios-search",
+  "path": "/preview/market/search?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-android-search",
+  "path": "/preview/market/search?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-ios-location",
+  "path": "/preview/market/location?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-android-location",
+  "path": "/preview/market/location?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-ios-vehicle",
+  "path": "/preview/market/vehicle?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-android-vehicle",
+  "path": "/preview/market/vehicle?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-ios-seller",
+  "path": "/preview/market/seller?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-android-seller",
+  "path": "/preview/market/seller?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-ios-saved",
+  "path": "/preview/market/saved?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-android-saved",
+  "path": "/preview/market/saved?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-ios-sell",
+  "path": "/preview/market/sell?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-android-sell",
+  "path": "/preview/market/sell?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-ios-preview",
+  "path": "/preview/market/preview?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-android-preview",
+  "path": "/preview/market/preview?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-ios-manage",
+  "path": "/preview/market/manage?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-android-manage",
+  "path": "/preview/market/manage?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-ios-messages",
+  "path": "/preview/market/messages?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-android-messages",
+  "path": "/preview/market/messages?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-ios-notifications",
+  "path": "/preview/market/notifications?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-android-notifications",
+  "path": "/preview/market/notifications?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-ios-profile",
+  "path": "/preview/market/profile?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-android-profile",
+  "path": "/preview/market/profile?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-ios-settings",
+  "path": "/preview/market/settings?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-android-settings",
+  "path": "/preview/market/settings?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-ios-help",
+  "path": "/preview/market/help?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-android-help",
+  "path": "/preview/market/help?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "marketplace"
+ },
+ {
+  "name": "store-admin-overview",
+  "path": "/preview/store-admin/overview",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-admin-sales-analytics",
+  "path": "/preview/store-admin/sales-analytics",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-admin-products",
+  "path": "/preview/store-admin/products",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-admin-inventory",
+  "path": "/preview/store-admin/inventory",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-admin-orders",
+  "path": "/preview/store-admin/orders",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-admin-customers",
+  "path": "/preview/store-admin/customers",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-admin-discounts",
+  "path": "/preview/store-admin/discounts",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-admin-homepage-cms",
+  "path": "/preview/store-admin/homepage-cms",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-admin-app-content",
+  "path": "/preview/store-admin/app-content",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-admin-shipping",
+  "path": "/preview/store-admin/shipping",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-admin-support",
+  "path": "/preview/store-admin/support",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-admin-reports",
+  "path": "/preview/store-admin/reports",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-admin-permissions",
+  "path": "/preview/store-admin/permissions",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-admin-settings",
+  "path": "/preview/store-admin/settings",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "market-admin-overview",
+  "path": "/preview/market-admin/overview",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-admin-users",
+  "path": "/preview/market-admin/users",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-admin-sellers",
+  "path": "/preview/market-admin/sellers",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-admin-listings",
+  "path": "/preview/market-admin/listings",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-admin-categories",
+  "path": "/preview/market-admin/categories",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-admin-reported",
+  "path": "/preview/market-admin/reported",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-admin-moderation-queue",
+  "path": "/preview/market-admin/moderation-queue",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-admin-verification",
+  "path": "/preview/market-admin/verification",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-admin-disputes",
+  "path": "/preview/market-admin/disputes",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-admin-support-tickets",
+  "path": "/preview/market-admin/support-tickets",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-admin-content",
+  "path": "/preview/market-admin/content",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-admin-geography",
+  "path": "/preview/market-admin/geography",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-admin-analytics",
+  "path": "/preview/market-admin/analytics",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-admin-permissions",
+  "path": "/preview/market-admin/permissions",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-admin-configuration",
+  "path": "/preview/market-admin/configuration",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "portal-overview",
+  "path": "/",
+  "width": 1440,
+  "height": 900,
+  "business": "portal"
+ },
+ {
+  "name": "portal-automotive",
+  "path": "/automotive",
+  "width": 1440,
+  "height": 900,
+  "business": "portal"
+ },
+ {
+  "name": "portal-marketplace",
+  "path": "/marketplace",
+  "width": 1440,
+  "height": 900,
+  "business": "portal"
+ },
+ {
+  "name": "portal-brand",
+  "path": "/brand",
+  "width": 1440,
+  "height": 900,
+  "business": "portal"
+ },
+ {
+  "name": "portal-design-system",
+  "path": "/design-system",
+  "width": 1440,
+  "height": 900,
+  "business": "portal"
+ },
+ {
+  "name": "portal-flows",
+  "path": "/flows",
+  "width": 1440,
+  "height": 900,
+  "business": "portal"
+ },
+ {
+  "name": "portal-research",
+  "path": "/research",
+  "width": 1440,
+  "height": 900,
+  "business": "portal"
+ },
+ {
+  "name": "portal-documents",
+  "path": "/documents",
+  "width": 1440,
+  "height": 900,
+  "business": "portal"
+ },
+ {
+  "name": "portal-dashboards",
+  "path": "/dashboards",
+  "width": 1440,
+  "height": 900,
+  "business": "portal"
+ },
+ {
+  "name": "portal-viewer",
+  "path": "/viewer",
+  "width": 1440,
+  "height": 900,
+  "business": "portal"
+ }
+]

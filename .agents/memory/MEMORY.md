@@ -1,0 +1,1 @@
+- [C&B presentation scope](cb-presentation-scope.md) — prototype-only client presentation; preserve fixed-price commerce and regulated-activity exclusions.

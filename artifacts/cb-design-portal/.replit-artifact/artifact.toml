@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "C&B Garage — Design Blueprints"
+description = "QuickGrowth.AI client presentation portal for C&B Garage Custom Builds: interactive automotive commerce and Canadian marketplace design concepts, brand directions, user flows, dashboards and downloadable blueprints. Demonstration only."
+version = "1.0.0"
+id = "artifacts/cb-design-portal"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20433
+
+[services.development]
+run = "pnpm --filter @workspace/cb-design-portal run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/cb-design-portal", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/cb-design-portal/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20433"
+BASE_PATH = "/"

@@ -1,0 +1,30 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "AYi7XWnoXbbECypgqGj9z"
+uri = "file://artifacts/cb-design-portal/public/documents/cb-automotive-blueprint.pdf"
+type = "pdf"
+title = "C&B Automotive Design Blueprint"
+description = "25-page client-review blueprint with rendered website, iPhone, Android and dashboard concepts, flows, research and implementation recommendations."
+logical_id = "d3f2907e-4220-4737-959d-91bf39375bbe"
+content_hash = "sha256:3c58daab78e077e5f3feba31b78e0777d82136503e3afa9e935534bc086a51df"
+size = 2293695
+mtime_ms = 1796140409617
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:29169ea9-3b2d-4606-aa09-d8359c89ed1e/d3f2907e-4220-4737-959d-91bf39375bbe/c33cd2ab-1834-46f1-a68f-07a791108581"
+storage_version_token = "1796140461671824"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "k-FRcKk7SrffjZCvhFVaL"
+uri = "file://artifacts/cb-design-portal/public/documents/cb-marketplace-blueprint.pdf"
+type = "pdf"
+title = "C&B Canadian Marketplace Design Blueprint"
+description = "25-page client-review blueprint covering fixed-price marketplace discovery, seller experience, mobile concepts, moderation, Canadian localization and safety."
+logical_id = "aa3f3fb7-e0f2-4c52-9c6b-3817e8004ac1"
+content_hash = "sha256:892d2825c08924f6d4d1bb81dbcea0ad45acddf057572c9b886bb426cb0d4230"
+size = 2566912
+mtime_ms = 1796140410578
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:29169ea9-3b2d-4606-aa09-d8359c89ed1e/aa3f3fb7-e0f2-4c52-9c6b-3817e8004ac1/62d347c6-f29b-4228-8f67-11b506e5e272"
+storage_version_token = "1796140462288775"
+content_type = "application/pdf"
