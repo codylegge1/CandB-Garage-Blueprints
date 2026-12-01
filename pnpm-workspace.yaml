@@ -36,6 +36,7 @@ minimumReleaseAgeExclude:
 
 packages:
   - artifacts/*
+  - "!artifacts/cb-garage-storefront" # Next.js storefront uses its own npm lockfile
   - lib/*
   - lib/integrations/*
   - scripts

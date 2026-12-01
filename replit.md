@@ -1,45 +1,27 @@
-# [Project name]
+# C&B Garage Custom Builds
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Design blueprints (portal) plus a functional shop-to-enter storefront MVP.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- Storefront: `npm run storefront:dev` (Next.js on port 3000; install deps in `artifacts/cb-garage-storefront` first)
+- Storefront DB: `npm run storefront:db` (Prisma — requires Postgres + `DATABASE_URL`)
+- Design portal / API: `pnpm install` then `pnpm --filter @workspace/api-server run dev` (port 5000)
+- `pnpm run typecheck` / `pnpm run build` — workspace packages (storefront excluded from pnpm workspace)
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+**Storefront (`artifacts/cb-garage-storefront`)** — Next.js App Router, Prisma/Postgres, Auth.js, Stripe (demo checkout without keys), unified Entry ledger (paid + free AMOE).
 
-## Where things live
-
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
-
-## Architecture decisions
-
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+**Design portal & libs** — pnpm workspaces, Vite presentation app, Express API scaffold, Drizzle/Zod packages as configured in this repo.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
-
-## User preferences
-
-_Populate as you build — explicit user instructions worth remembering across sessions._
+1. **Automotive lifestyle brand** — C&B is the sole merchant; shop-to-enter with free AMOE.
+2. **Canada-wide marketplace** — documented in blueprints/research; numbered paid-spot concept not implemented in the storefront MVP.
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
-
-## Pointers
-
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- Official Rules / ARV are counsel placeholders.
+- Without Stripe keys, storefront checkout credits entries in demo mode.
+- Do not force the storefront through the root `pnpm` preinstall — it uses npm.
