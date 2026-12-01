@@ -1,15 +1,25 @@
 modules = ["nodejs-24", "python-base-3.13"]
 
 [deployment]
-router = "application"
 deploymentTarget = "autoscale"
+build = ["bash", "scripts/storefront-replit.sh", "build"]
+run = ["bash", "scripts/storefront-replit.sh", "start"]
 
-[deployment.postBuild]
-args = ["pnpm", "store", "prune"]
-env = { "CI" = "true" }
+[[ports]]
+localPort = 3000
+externalPort = 80
 
 [workflows]
-runButton = "Project"
+runButton = "Storefront"
+
+[[workflows.workflow]]
+name = "Storefront"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "bash scripts/storefront-replit.sh dev"
+waitForPort = 3000
 
 [agent]
 stack = "PNPM_WORKSPACE"
