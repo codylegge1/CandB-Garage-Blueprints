@@ -39,7 +39,7 @@ function seed(): DemoListing[] {
     { id: 'm2', title: 'Shop compressor 60 gal', price: 640, cat: 'Tools & Equipment', city: 'Thunder Bay', prov: 'ON', postal: 'P7B', desc: 'Single-phase, recently serviced.', img: 'merch.jpg', delivery: 'pickup', deliveryCost: 0, areas: 'Pickup in Thunder Bay, ON', transport: 'buyer', status: 'sold', history: [{ at: 'Seed', note: 'Approved, later marked sold by seller (demo)' }], owner: 'me', seller: 'You (demo seller)', posted: '2 w ago', cond: 'Used — good', photos: 2 },
     { id: 'm3', title: 'Winch bumper, needs refinish', price: 485, cat: 'Auto Parts', city: 'Thunder Bay', prov: 'ON', postal: 'P7B', desc: 'Steel bumper with mount plate. Surface rust.', img: 'build-detail.jpg', delivery: 'quote', deliveryCost: null, areas: 'Freight within Ontario, quoted after contact', transport: 'buyer', status: 'rejected', reason: 'Sample reason: describe who pays freight and the expected quote range before resubmitting.', history: [{ at: 'Seed', note: 'Rejected with reason (sample)' }], owner: 'me', seller: 'You (demo seller)', posted: '—', cond: 'Used — fair', photos: 2 },
     { id: 'm4', title: 'Winter wheels 275/65R18 — review sample', price: 780, cat: 'Auto Parts', city: 'Thunder Bay', prov: 'ON', postal: 'P7B 5E1', desc: 'Illustrative review submission: two seasons of use. Sample photos only.', img: 'billet-part.jpg', delivery: 'fixed', deliveryCost: 45, areas: 'Ontario and Manitoba', transport: 'seller', status: 'pending', history: [{ at: 'Seed', note: 'Sample submission awaiting administrator review' }], owner: 'me', seller: 'You (demo seller)', posted: 'Demo', cond: 'Used — good', photos: 2 },
-    { id: 'm5', title: 'Workshop storage cabinet — incomplete sample', price: null, cat: 'Tools & Equipment', city: 'Thunder Bay', prov: 'ON', postal: 'P7B 5E1', desc: 'Deliberately incomplete example so reviewers can inspect validation blockers.', img: 'merch.jpg', delivery: 'fixed', deliveryCost: null, areas: '', transport: null, status: 'pending', history: [{ at: 'Seed', note: 'Incomplete demo example; approval must remain blocked' }], owner: 'me', seller: 'You (demo seller)', posted: 'Demo', cond: 'Used — fair', photos: 1 },
+    { id: 'm5', title: 'Workshop storage cabinet — incomplete sample', price: null, cat: 'Tools & Equipment', city: 'Thunder Bay', prov: 'ON', postal: 'P7B 5E1', desc: 'Deliberately incomplete example so reviewers can inspect validation blockers.', img: 'cb-tool-cabinet-v3.jpg', delivery: 'fixed', deliveryCost: null, areas: '', transport: null, status: 'pending', history: [{ at: 'Seed', note: 'Incomplete demo example; approval must remain blocked' }], owner: 'me', seller: 'You (demo seller)', posted: 'Demo', cond: 'Used — fair', photos: 1 },
   ];
   return [...mine, ...community];
 }
@@ -81,7 +81,7 @@ export const PRICE_RE = /^\d{1,7}(\.\d{1,2})?$/;
 export function validateListing(l: Pick<DemoListing, 'title' | 'price' | 'prov' | 'postal' | 'delivery' | 'deliveryCost' | 'areas' | 'transport' | 'city'>, fullPostal = false): string[] {
   const e: string[] = [];
   if (!l.title || l.title.trim().length < 6) e.push('Title needs at least 6 characters');
-  if (l.price === null || !Number.isFinite(l.price) || !PRICE_RE.test(String(l.price)) || !(l.price > 0)) e.push('Fixed price above $0 with at most two decimals is required');
+  if (l.price === null || !Number.isFinite(l.price) || !PRICE_RE.test(String(l.price)) || !(l.price > 0)) e.push('Seller-stated value above $0 is required');
   if (!PROVINCES.some((p) => p.code === l.prov)) e.push('Province or territory is required');
   if (!l.city?.trim()) e.push('City is required');
   if (fullPostal ? !POSTAL_RE.test(l.postal) : !(/^[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z]$/i.test(l.postal) || POSTAL_RE.test(l.postal))) e.push('Valid Canadian postal code (A1A 1A1) is required');
@@ -94,15 +94,15 @@ export function validateListing(l: Pick<DemoListing, 'title' | 'price' | 'prov' 
 
 export type Breakdown = { known: boolean; lines: [string, string][]; total: number | null; label: string };
 export function breakdown(l: Pick<DemoListing, 'price' | 'delivery' | 'deliveryCost'>): Breakdown {
-  if (l.price === null || !Number.isFinite(l.price) || l.price <= 0) return { known: false, lines: [['Item price', 'Not stated'], ['Delivery', 'Not confirmed']], total: null, label: 'No fixed total yet' };
+  if (l.price === null || !Number.isFinite(l.price) || l.price <= 0) return { known: false, lines: [['Stated value', 'Not stated'], ['Delivery', 'Not confirmed']], total: null, label: 'No fixed total yet' };
   const price = l.price;
-  if (l.delivery === 'pickup') return { known: true, lines: [['Item price', fmt(price)], ['Local pickup', fmt(0)]], total: price, label: 'Known total before tax' };
-  if (l.delivery === 'fixed' && l.deliveryCost !== null && Number.isFinite(l.deliveryCost) && l.deliveryCost >= 0) return { known: true, lines: [['Item price', fmt(price)], ['Stated delivery', fmt(l.deliveryCost)]], total: Math.round((price + l.deliveryCost) * 100) / 100, label: 'Known total before tax' };
-  return { known: false, lines: [['Item price', fmt(price)], ['Transport', 'Not quoted']], total: null, label: 'Not a fixed delivered total' };
+  if (l.delivery === 'pickup') return { known: true, lines: [['Stated value', fmt(price)], ['Local pickup', fmt(0)]], total: price, label: 'Known total before tax' };
+  if (l.delivery === 'fixed' && l.deliveryCost !== null && Number.isFinite(l.deliveryCost) && l.deliveryCost >= 0) return { known: true, lines: [['Stated value', fmt(price)], ['Stated delivery', fmt(l.deliveryCost)]], total: Math.round((price + l.deliveryCost) * 100) / 100, label: 'Known total before tax' };
+  return { known: false, lines: [['Stated value', fmt(price)], ['Transport', 'Not quoted']], total: null, label: 'Not a fixed delivered total' };
 }
 const fmt = (n: number) => n.toLocaleString('en-CA', { style: 'currency', currency: 'CAD' });
 
-export const STATUS_LABEL: Record<ListingStatus, string> = { draft: 'Draft · not submitted', pending: 'Pending review', approved: 'Approved · public', rejected: 'Rejected · revise', sold: 'Sold' };
+export const STATUS_LABEL: Record<ListingStatus, string> = { draft: 'Draft · not submitted', pending: 'Pending review', approved: 'Approved · public', rejected: 'Rejected · revise', sold: 'Closed · archived' };
 export const now = stamp;
 
 /* ---------- Free-entry acknowledgement (automotive, local only) ---------- */

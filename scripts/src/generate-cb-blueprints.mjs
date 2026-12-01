@@ -2,6 +2,7 @@ import { chromium } from 'playwright';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { addRevisionPages, addRoleReviewPages, revisionCaptures } from './cb-blueprint-revision.mjs';
+import { createDiscoveryPages, discoveryData, discoveryCaptures, discoveryCss } from './cb-discovery-content.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 process.chdir(root);
@@ -19,13 +20,13 @@ if (!Array.isArray(manifest)) manifest = manifest.captures || manifest.screens |
 if (!Array.isArray(manifest) || !manifest.length) throw new Error('No capture entries supplied');
 const selected = new Set([
   'store-web-home-desktop','store-web-home-tablet','store-web-home-mobile',
-  'store-web-product-desktop','store-web-checkout-desktop','store-ios-home','store-android-home',
+  'store-web-product-desktop','store-ios-home','store-android-home',
   'market-web-home-desktop','market-web-home-tablet','market-web-home-mobile',
-  'market-web-listing-desktop','market-web-vehicle-desktop','market-web-sell-desktop','market-ios-home','market-android-home',
-  'store-admin-overview','market-admin-overview','portal-brand','portal-design-system','portal-flows',
+  'market-web-listing-desktop','market-ios-home','market-android-home',
+  'store-admin-overview','market-admin-overview','portal-brand','portal-design-system',
 ]);
 manifest = manifest.filter(shot=>selected.has(shot.name));
-manifest.push(...revisionCaptures);
+manifest.push(...discoveryCaptures);
 const captures = {};
 for (const shot of manifest) {
   const target = path.join(out, `${shot.name}.jpg`);
@@ -47,8 +48,8 @@ const block = (title, text) => `<div class="block"><h3>${esc(title)}</h3><p>${es
 const flow = steps => `<div class="flow">${steps.map((s,i)=>`<div><span>${String(i+1).padStart(2,'0')}</span><b>${esc(s)}</b></div>${i<steps.length-1?'<em>→</em>':''}`).join('')}</div>`;
 const researchRegistry=JSON.parse(await fs.readFile('research/sources.json','utf8'));
 const referenceKeys={
-  automotive:['cerberus-home','cerberus-subscription','giveaway-vendor','contest-guidance','opc-consent','english-shipping'],
-  marketplace:['meta-visibility','meta-admin','drip-pricing','consumer-fees','secondhand-safety','opc-consent'],
+  automotive:['cerberus-home','members-review','quick-entries-review','ccg9-rules-review','contest-guidance','opc-consent'],
+  marketplace:['meta-visibility','meta-admin','contest-guidance','opc-consent','drip-pricing','secondhand-safety'],
 };
 const sourcesFor=business=>referenceKeys[business].map((key,i)=>{
   const source=researchRegistry.find(s=>s.key===key);
@@ -215,9 +216,12 @@ const css = `
 .kicker{font-size:12px;letter-spacing:2px;color:var(--accent);font-weight:800;margin:35px 0 12px}h1{font-size:40px;letter-spacing:-1.7px;line-height:1.1;margin:0 0 30px;max-width:1080px}h3{font-size:20px;letter-spacing:-.5px;margin:0 0 14px}p{font-size:17px;line-height:1.65;margin:0}.footer{position:absolute;bottom:26px;left:64px;right:64px;border-top:1px solid #d4d8d1;display:flex;justify-content:space-between;padding-top:13px;font-size:11px;color:#65716b}.blocks{display:grid;gap:20px}.block{background:#fff;border:1px solid #dee1da;border-radius:12px;padding:23px 26px}.block h3{color:var(--accent)}.blocks>.block{min-height:147px}.cover{padding-top:10px}.cover>p:first-child{font-weight:800;font-size:20px;line-height:1.3;letter-spacing:2px}.cover h2{font-size:76px;letter-spacing:-4px;margin:36px 0 10px;max-width:1000px;line-height:1.05}.cover h3{font-size:26px;font-weight:400;color:#637068;margin:0}.cover-rule{height:7px;width:90px;background:var(--accent);margin:31px 0}.cover strong{display:block;font-size:12px;letter-spacing:1.6px;margin-top:26px;color:var(--accent)}.toc{display:grid;grid-template-columns:1fr 1fr;gap:15px 32px;margin-top:35px}.toc>div{padding:17px 0;border-bottom:1px solid #d4d8d1;font-size:17px;display:flex;gap:20px}.toc span{color:var(--accent)}.note{font-size:15px;line-height:1.6;margin-top:30px;color:#667169}.flow{display:flex;gap:9px;align-items:center;margin:30px 0 34px}.flow>div{flex:1;background:#222e29;color:#fff;border-radius:8px;padding:22px 14px;min-height:108px}.flow span{display:block;color:#bfd0bd;font-size:12px;margin-bottom:12px}.flow b{font-size:15px;line-height:1.4}.flow em{font-style:normal;color:var(--accent)}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.55}th{text-align:left;background:#23312b;color:white;font-size:13px;letter-spacing:.5px}td,th{padding:19px;border-bottom:1px solid #d4d8d1}td{background:#fff}td:first-child{font-weight:700;width:19%}td:nth-child(2){width:40%}.showcase{display:flex;align-items:flex-start;gap:28px;height:600px}.device{background:#222b26;border:7px solid #222b26;border-radius:12px;overflow:hidden;width:790px;flex-shrink:0;box-shadow:0 12px 30px #1a251414}.device img{display:block;width:100%;height:auto}.showcase aside{flex:1}.showcase .block{padding:17px 20px;margin-bottom:14px}.showcase h3{font-size:17px;margin-bottom:9px}.showcase p{font-size:14px;line-height:1.6}.showcase small{font-size:10px;line-height:1.6;color:#667169}.showcase.mobile{justify-content:center;gap:65px}.mobile .device{width:260px;border-width:9px;border-radius:30px}.mobile aside{max-width:580px}.mobile .block{padding:24px}.mobile p{font-size:17px}.mobile h3{font-size:21px}.references{display:grid;grid-template-columns:1fr 1fr;gap:14px 32px}.references p{font-size:13px;line-height:1.65;overflow-wrap:anywhere}.references a{color:var(--accent)}.final-note{margin-top:26px;padding:24px;background:white;border:1px solid #dee1da;font-size:14px;line-height:1.65}
 `;
 const compactCss = '.flow + .blocks{gap:14px}.flow + .blocks>.block{min-height:0;padding:18px 24px}.flow + .blocks p{font-size:16px}.roles td,.roles th{padding:12px;font-size:15px;line-height:1.4}';
-for (const [business, data] of [['automotive',auto],['marketplace',market]]) {
-  const pages = createPages(business,data);
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>C&B ${data.name} Blueprint</title><style>:root{--accent:${data.accent}}${css}${compactCss}</style></head><body>${pages.map((s,i)=>`<section class="page"><header class="top"><div class="agency">QuickGrowth<span>.AI</span></div><div>C&B GARAGE CUSTOM BUILDS / ${data.name.toUpperCase()}</div></header><div class="kicker">${s.kicker}</div><h1>${esc(s.title)}</h1>${s.html}<footer class="footer"><span>ROLE-CORRECTED DESIGN REVIEW · VERSION 1.2 · 01 DEC 2026 · ALTERNATIVE DEMO SCREENS</span><span>${String(i+1).padStart(2,'0')} / ${pages.length}</span></footer></section>`).join('')}</body></html>`;
+for (const [business, data] of Object.entries(discoveryData)) {
+  const coverFile=business==='automotive'?'cb-editorial-truck-v3.jpg':'cb-tool-cabinet-v3.jpg';
+  const coverImage=`data:image/jpeg;base64,${(await fs.readFile(path.join(root,'artifacts/cb-design-portal/public/img',coverFile))).toString('base64')}`;
+  const markImage=`data:image/svg+xml;base64,${(await fs.readFile(path.join(root,'artifacts/cb-design-portal/public/img/cb-turbo-refined.svg'))).toString('base64')}`;
+  const pages = createDiscoveryPages({business,captures,selectCapture,imagePage,blocks:entries=>`<div class="blocks">${entries.map(x=>block(...x)).join('')}</div>`,flow,esc,sourcesFor,coverImage,markImage});
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>C&B ${data.name} Blueprint</title><style>:root{--accent:${data.accent}}${css}${compactCss}${discoveryCss}</style></head><body>${pages.map((s,i)=>`<section class="page"><header class="top"><div class="agency">QuickGrowth<span>.AI</span></div><div>C&B GARAGE CUSTOM BUILDS / ${data.name.toUpperCase()}</div></header><div class="kicker">${s.kicker}</div><h1>${esc(s.title)}</h1>${s.html}<footer class="footer"><span>DESIGN DISCOVERY · VERSION 1.3 · 01 DEC 2026 · SAMPLE DATA · PRELIMINARY CONCEPTS</span><span>${String(i+1).padStart(2,'0')} / ${pages.length}</span></footer></section>`).join('')}</body></html>`;
   const htmlPath = path.join(out,`${business}-blueprint.html`);
   await fs.writeFile(htmlPath,html);
   await page.setViewportSize({width:1280,height:900});

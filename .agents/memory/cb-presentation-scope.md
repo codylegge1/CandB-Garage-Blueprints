@@ -9,11 +9,11 @@ The company is **C&B Garage Custom Builds**. QuickGrowth.AI prepares the client 
 
 **How to apply:** Treat the supplied badge as the original identity. Mark refinements and the marketplace product name as preliminary concepts requiring approval.
 
-This phase is visual design, product planning and client approval only: local demonstration data and simulated interactions, not production accounts, payments, messages, fulfillment or databases. Do not include development pricing.
+This phase is visual design, product discovery and client approval only: local demonstration data and simulated general-purpose interactions, not production accounts, payments, messages, fulfillment or databases. Regulated functionality is outside the current prototype: do not implement paid-chance transactions, entry purchasing, draw mechanics or gambling payment processing. Do not include development pricing.
 
 **Why:** The attached brief explicitly excludes production implementation.
 
-**How to apply:** Identify illustrative data, preserve research limitations, and distinguish actual public observations from design hypotheses. Native app frames are prototypes, not shipped iOS/Android applications.
+**How to apply:** Identify illustrative data, preserve research limitations, and distinguish public observations, proposed requirements, designed surfaces, local demonstrations and out-of-scope functionality. Native app frames are prototypes, not shipped iOS/Android applications. General marketplace surfaces must not be described as a complete representation of the intended prize-draw marketplace.
 
 The user's intended automotive model links merchandise purchases to vehicle-giveaway entries and includes entry packs and memberships. Their intended marketplace sells paid numbered spots on seller listings. Independent merchandise/free entry and fixed-price classifieds are alternatives, not a faithful representation of the requested business model.
 

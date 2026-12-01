@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, BarChart, Bar } from 'recharts';
 import { Search, Bell, Check, X, Flag, ShieldCheck, Plus, Menu } from 'lucide-react';
 import { STORE_ADMIN, MARKET_ADMIN, PRODUCTS, LISTINGS, PROVINCES, MARKET_CATS, cad } from '@/data/content';
-import { MarkC, DemoTag } from '@/components/brand';
+import { TurboIcon, DemoTag, ScopeChip } from '@/components/brand';
 import { ModerationQueue } from './market-listings';
 
 const series = ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'].map((m, i) => ({ m, a: [8420, 9710, 11280, 10340, 13915, 16480][i], b: [212, 268, 341, 309, 402, 487][i] }));
@@ -16,23 +16,22 @@ export function AdminApp({ business, initial = 'overview' }: { business: 'store'
   const [nav, setNav] = useState(false);
   const accent = business === 'store' ? '#c4622d' : '#1e5e5b';
   return (
-    <div className="min-h-[100dvh] h-full flex bg-[#ebe6dc] text-ink font-sans" data-testid={`proto-admin-${business}`}>
+    <div className="min-h-[100dvh] h-full flex bg-[#ece7dd] text-ink font-sans" data-testid={`proto-admin-${business}`}>
       <aside className={`${nav ? 'flex' : 'hidden'} lg:flex fixed lg:static z-40 inset-y-0 w-60 shrink-0 flex-col bg-ink text-bone`}>
-        <div className="flex items-center gap-2 px-4 h-14 border-b border-white/10"><MarkC size={26} bg={accent} /><div className="leading-none"><div className="font-display font-black uppercase">{business === 'store' ? 'C&B Store' : 'C&B Marketplace'}</div><div className="font-mono text-[9px] text-bone/50 tracking-widest uppercase">Admin · demo</div></div></div>
+        <div className="flex items-center gap-2 px-4 h-14 border-b border-white/10"><TurboIcon size={30} tile={accent} /><div className="leading-none"><div className="font-display font-black uppercase">{business === 'store' ? 'C&B Store' : 'C&B Marketplace'}</div><div className="font-mono text-[9px] text-bone/50 tracking-widest uppercase">Admin · local concept</div></div></div>
         <nav className="flex-1 overflow-y-auto no-scrollbar py-2">{mods.map((m) => <button key={m} data-testid={`admin-nav-${slug(m)}`} onClick={() => { setMod(m); setNav(false); }} className={`w-full text-left px-4 py-2 text-[13px] flex items-center gap-2 transition-colors ${mod === m ? 'bg-white/10 text-bone' : 'text-bone/60 hover:text-bone'}`}><span className="w-1 h-4 rounded-full" style={{ background: mod === m ? accent : 'transparent' }} />{m}</button>)}</nav>
-        <div className="p-4 text-[11px] text-bone/40 border-t border-white/10">Signed in as Owner (simulated)</div>
+        <div className="p-4 text-[11px] text-bone/45 border-t border-white/10">Simulated owner session · local design concept</div>
       </aside>
       <main className="flex-1 min-w-0 flex flex-col">
         <header className="h-14 flex items-center gap-3 px-4 md:px-6 border-b border-ink/10 bg-paper/70 backdrop-blur sticky top-0 z-30">
           <button className="lg:hidden" aria-label="Menu" onClick={() => setNav(!nav)}><Menu size={19} /></button>
           <h1 className="font-display font-black uppercase text-2xl">{mod}</h1>
-          <DemoTag className="hidden sm:inline-flex">Illustrative demonstration data</DemoTag>
+          <DemoTag className="hidden sm:inline-flex">Sample data</DemoTag><ScopeChip tone="light" label="Local design concept" className="hidden md:inline-flex" />
           <div className="ml-auto flex items-center gap-3"><div className="hidden md:flex items-center gap-2 h-9 px-3 rounded-md border border-ink/15 bg-paper"><Search size={14} className="text-ink/40" /><input placeholder="Search…" className="bg-transparent outline-none text-sm w-40" /></div><Bell size={18} /><span className="w-8 h-8 rounded-full grid place-items-center text-paper text-xs font-semibold" style={{ background: accent }}>CB</span></div>
         </header>
         <div data-testid="admin-role-boundary" className="px-4 md:px-6 py-3 text-[12px] border-b border-ink/15 bg-paper">
           <strong>{business === 'store' ? 'Company-only administration' : 'Marketplace platform administration'}</strong>
           {' · '}{business === 'store' ? 'C&B is the sole merchant. Internal staff manage catalogue, inventory and orders; no external seller accounts.' : 'Buyers and independent sellers have separate responsibilities. Administrators review listings; sellers cannot approve their own posts.'}
-          <span className="block text-ink/60 mt-1">Local dashboard concept, not a connected backend. Paid-entry/spot purchase and winner-selection systems are not implemented.</span>
         </div>
         <div key={mod} className="p-4 md:p-6 rise flex-1">{business === 'store' ? <StoreModule mod={mod} accent={accent} /> : <MarketModule mod={mod} accent={accent} />}</div>
       </main>
@@ -80,9 +79,9 @@ function StoreModule({ mod, accent }: { mod: string; accent: string }) {
     case 'Customers':
       return <Panel title="Customers"><Table head={['Name', 'Province', 'Orders', 'Lifetime', 'Consent']} rows={[['Jordan Côté', 'AB', 3, cad(412.8), 'Email'], ['Priya Singh', 'ON', 5, cad(688.15), 'Email + SMS'], ['Luc Bélanger', 'QC', 1, cad(64), 'None'], ['Sam Okpik', 'NU', 2, cad(171.75), 'Email']].map((r) => r.map((c) => String(c)))} /></Panel>;
     case 'Discounts':
-      return <Panel title="Discount codes" action={<button onClick={() => setCoupons([...coupons, ['NEW' + coupons.length, '10%', 'Draft', 0]])} className="text-[12px] flex items-center gap-1" style={{ color: accent }}><Plus size={13} />New code</button>}><Table head={['Code', 'Value', 'Status', 'Uses']} rows={coupons.map((c) => [<span key="c" className="font-mono">{c[0]}</span>, c[1], <Pill key="s" t={String(c[2])} tone={c[2] === 'Active' ? 'ok' : 'n'} />, c[3]])} /><p className="text-[11px] text-ink/50 mt-3">Discounts never attach to giveaway entries. Paid or purchase-linked entries are out of scope; the free-entry build concept is separate and pending professional review.</p></Panel>;
+      return <Panel title="Discount codes" action={<button onClick={() => setCoupons([...coupons, ['NEW' + coupons.length, '10%', 'Draft', 0]])} className="text-[12px] flex items-center gap-1" style={{ color: accent }}><Plus size={13} />New code</button>}><Table head={['Code', 'Value', 'Status', 'Uses']} rows={coupons.map((c) => [<span key="c" className="font-mono">{c[0]}</span>, c[1], <Pill key="s" t={String(c[2])} tone={c[2] === 'Active' ? 'ok' : 'n'} />, c[3]])} /><p className="text-[11px] text-ink/50 mt-3">Merchandise discount codes only. Changes stay in this browser.</p></Panel>;
     case 'Homepage CMS': case 'App content':
-      return <div className="grid lg:grid-cols-2 gap-4"><Panel title="Sections · drag to reorder (visual)">{['Hero — Drop 03', 'Collections', 'New releases', 'Parts showcase', 'Community build concept (free entry)', 'Featured builds', 'Marketplace teaser', 'App promo', 'Newsletter'].map((s, i) => <div key={s} className="flex items-center gap-3 py-2 border-b border-ink/8 text-sm"><span className="font-mono text-ink/40 w-5">{i + 1}</span>{s}<span className="ml-auto"><Pill t={i === 4 ? 'Concept' : i === 6 ? 'Hidden' : 'Live'} tone={i === 4 || i === 6 ? 'n' : 'ok'} /></span></div>)}</Panel><Panel title={mod === 'App content' ? 'Push & in-app banners' : 'Hero editor'}><input defaultValue="Built in the bay. Worn outside it." className="w-full h-10 px-3 border border-ink/15 rounded-md bg-paper" /><textarea rows={3} defaultValue="Apparel, machined parts and shop goods from a working Canadian garage." className="w-full mt-2 p-3 border border-ink/15 rounded-md bg-paper text-sm" /><div className="flex gap-2 mt-2 text-sm"><span className="px-2 py-1 rounded bg-ink/8">EN</span><span className="px-2 py-1 rounded border border-dashed border-ink/20">FR · needs translation</span></div></Panel></div>;
+      return <div className="grid lg:grid-cols-2 gap-4"><Panel title="Sections · drag to reorder (visual)">{['Hero — Drop 03', 'Collections', 'New releases', 'Parts showcase', 'Build showcase', 'Featured builds', 'Marketplace teaser', 'App promo', 'Newsletter'].map((s, i) => <div key={s} className="flex items-center gap-3 py-2 border-b border-ink/8 text-sm"><span className="font-mono text-ink/40 w-5">{i + 1}</span>{s}<span className="ml-auto"><Pill t={i === 6 ? 'Proposed' : 'Designed'} tone={i === 6 ? 'n' : 'ok'} /></span></div>)}</Panel><Panel title={mod === 'App content' ? 'Push & in-app banners' : 'Hero editor'}><input defaultValue="Built in the bay. Worn outside it." className="w-full h-10 px-3 border border-ink/15 rounded-md bg-paper" /><textarea rows={3} defaultValue="Apparel, machined parts and shop goods from a working Canadian garage." className="w-full mt-2 p-3 border border-ink/15 rounded-md bg-paper text-sm" /><div className="flex gap-2 mt-2 text-sm"><span className="px-2 py-1 rounded bg-ink/8">EN</span><span className="px-2 py-1 rounded border border-dashed border-ink/20">FR · needs translation</span></div></Panel></div>;
     case 'Shipping':
       return <Panel title="Shipping zones"><Table head={['Zone', 'Provinces / territories', 'Rate', 'ETA']} rows={[['West', 'BC, AB, SK, MB', cad(14.95), '3–6 d'], ['Central', 'ON, QC', cad(14.95), '4–7 d'], ['Atlantic', 'NB, NS, PE, NL', cad(18.5), '5–8 d'], ['North', 'YT, NT, NU', cad(32.75), '7–14 d']]} /><p className="text-[11px] text-ink/50 mt-3">Packing time single-sourced to policy page (3–5 business days).</p></Panel>;
     case 'Support':
@@ -95,7 +94,7 @@ function StoreModule({ mod, accent }: { mod: string; accent: string }) {
 }
 
 function MarketModule({ mod, accent }: { mod: string; accent: string }) {
-  const [queue, setQueue] = useState(LISTINGS.slice(0, 5).map((l, i) => ({ ...l, reason: 'Sample report: ' + ['price far below market', 'new seller, vehicle', 'keyword "raffle"', 'duplicate photos', 'possible scam'][i], state: 'Pending' })));
+  const [queue, setQueue] = useState(LISTINGS.slice(0, 5).map((l, i) => ({ ...l, reason: 'Sample report: ' + ['price far below market', 'new seller, vehicle', 'missing delivery notes', 'duplicate photos', 'possible scam'][i], state: 'Pending' })));
   const [verif, setVerif] = useState([['Aurora P.', 'YT', 'ID + phone', 'Pending'], ['Garage Lavoie', 'QC', 'Business number', 'Pending'], ['Bea M.', 'NS', 'Phone', 'Pending']]);
   switch (mod) {
     case 'Overview': case 'Analytics':
@@ -111,7 +110,7 @@ function MarketModule({ mod, accent }: { mod: string; accent: string }) {
     case 'Users': case 'Sellers':
       return <Panel title={mod}><Table head={['Name', 'Location', 'Listings', 'Verified', 'Status']} rows={LISTINGS.map((l) => [l.seller, `${l.city}, ${l.prov}`, String((l.price % 7) + 1), l.verified ? <ShieldCheck key="v" size={15} className="text-boreal" /> : '—', <Pill key="s" t="Active" tone="ok" />])} /></Panel>;
     case 'Categories':
-      return <Panel title="Category tree"><div className="grid md:grid-cols-2 gap-2">{MARKET_CATS.map((c) => <div key={c} className="flex justify-between border border-ink/10 rounded-md px-3 py-2 text-sm">{c}<span className="text-[11px] text-ink/50">EN / FR</span></div>)}<div className="flex justify-between border border-dashed border-destructive/40 rounded-md px-3 py-2 text-sm text-destructive">Raffles / paid draws<span className="text-[11px]">Blocked</span></div></div></Panel>;
+      return <Panel title="Category tree"><div className="grid md:grid-cols-2 gap-2">{MARKET_CATS.map((c) => <div key={c} className="flex justify-between border border-ink/10 rounded-md px-3 py-2 text-sm">{c}<span className="text-[11px] text-ink/50">EN / FR</span></div>)}<div className="flex justify-between border border-dashed border-ink/30 rounded-md px-3 py-2 text-sm text-ink/60">Prize-draw listings (client proposal)<span className="text-[11px] uppercase tracking-wider">Out of scope</span></div></div></Panel>;
     case 'Disputes': case 'Support tickets':
       return <Panel title={mod}><Table head={['Case', 'Parties', 'Type', 'SLA', 'Status']} rows={[['D-311', 'Dev K. / Ian R.', 'Item not as described', '18 h left', <Pill key="1" t="Open" tone="warn" />], ['D-309', 'Tom W. / Aurora P.', 'No-show at pickup', '2 d left', <Pill key="2" t="Mediating" />], ['D-302', 'Bea M. / Marlene T.', 'Shipping damage', 'Closed', <Pill key="3" t="Resolved" tone="ok" />]]} /></Panel>;
     case 'Content':
@@ -119,6 +118,6 @@ function MarketModule({ mod, accent }: { mod: string; accent: string }) {
     case 'Permissions':
       return <Panel title="Roles"><Table head={['Role', 'Moderate', 'Verify', 'Disputes', 'Config']} rows={[['Super admin', 'Yes', 'Yes', 'Yes', 'Yes'], ['Trust & safety', 'Yes', 'Yes', 'Yes', '—'], ['Support agent', 'Read', '—', 'Yes', '—'], ['Analyst', '—', '—', '—', '—']]} /></Panel>;
     default:
-      return <Panel title="Platform configuration"><Toggles items={['Fixed-price transactions only', 'Auto-flag keywords (raffle, draw, ticket)', 'Require admin approval before any listing is public', 'Block approval when price or delivery is missing', 'Show safety tips in messages', 'French interface toggle', 'Postal code partial masking (first 3 chars)']} /></Panel>;
+      return <Panel title="Platform configuration"><Toggles items={['Flag listings for manual review by keyword', 'Require admin approval before any listing is public', 'Block approval when price or delivery is missing', 'Show safety tips in messages', 'French interface toggle', 'Postal code partial masking (first 3 chars)']} /></Panel>;
   }
 }

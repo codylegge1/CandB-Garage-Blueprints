@@ -16,7 +16,7 @@ export function PortalShell({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-50 bg-background/85 backdrop-blur border-b border-ink/10">
         <div className="flex items-center gap-6 px-5 lg:px-10 h-14">
           <Link href="/" className="text-ink" data-testid="link-portal-home"><QGMark /></Link>
-          <span className="hidden xl:inline font-mono text-[10px] uppercase tracking-[0.2em] text-ink/50">for C&amp;B Garage Custom Builds · v0.9 review</span>
+          <span className="hidden xl:inline font-mono text-[10px] uppercase tracking-[0.2em] text-ink/50">for C&amp;B Garage Custom Builds · v1.3 discovery</span>
           <nav className="hidden lg:flex ml-auto gap-1">{NAV.map(([h, l]) => <Link key={h} href={h} data-testid={`nav-portal-${l.toLowerCase()}`} className={`px-2.5 py-1.5 text-[13px] rounded-sm transition-colors ${loc === h ? 'bg-ink text-bone' : 'text-ink/70 hover:text-ink'}`}>{l}</Link>)}</nav>
           <button className="lg:hidden ml-auto" aria-label="Menu" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
         </div>

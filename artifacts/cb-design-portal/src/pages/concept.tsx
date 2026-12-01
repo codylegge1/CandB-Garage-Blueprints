@@ -2,23 +2,24 @@ import { Link } from 'wouter';
 import { PortalShell, PageHead, Eyebrow, Frame, OpenLink } from '@/components/portal';
 import { DemoTag } from '@/components/brand';
 import { PROVINCES } from '@/data/content';
+import { ScopeLedger, ProductRoleMatrix } from '@/components/model-scope';
 
 const DATA = {
   store: {
-    k: 'Business one · Automotive e-commerce',
+    k: 'Business one · Automotive lifestyle brand',
     title: <>C&amp;B Garage <span className="text-copper">Store</span></>,
-    lede: 'Role correction: C&B Garage Custom Builds is the sole seller; customers shop the company catalogue and internal staff manage operations. The retained independent-merchandise/free-entry screens are alternative mockups, not the purchase-linked entry model described by the client.',
+    lede: 'C&B Garage Custom Builds is the sole seller: apparel, merchandise and parts, led by build storytelling. The intended model includes proposed promotional vehicle giveaways associated with merchandise purchases, documented in the scope notes below and outside this prototype.',
     audience: ['Truck owners and off-road crews', 'Motorsport and tuner communities', 'Customers commissioning custom parts', 'Brand fans buying apparel and goods'],
-    ia: [['Shop', ['Apparel', 'Parts', 'Accessories', 'Search & filter', 'Product detail']], ['Builds', ['Build gallery (concept renders)', 'Giveaway concept', 'Free entry (demo)', 'Proposed rules', 'Build journal']], ['Account', ['Orders', 'Tracking', 'Saved', 'Notifications']], ['Help', ['Support', 'FAQ', 'Shipping & returns', 'Privacy & legal']]],
-    web: ['home', 'giveaway', 'free-entry', 'giveaway-info', 'build-gallery', 'shop', 'parts', 'product', 'cart', 'checkout', 'tracking', 'account', 'journal', 'about', 'support', 'faq', 'shipping', 'legal', 'login', 'saved'],
-    app: ['splash', 'onboarding', 'home', 'giveaway', 'free-entry', 'build-gallery', 'search', 'product', 'cart', 'checkout', 'tracking', 'saved', 'notifications', 'account', 'support'],
+    ia: [['Shop', ['Apparel', 'Parts', 'Accessories', 'Search & filter', 'Product detail']], ['Builds', ['Build showcase', 'Build gallery', 'Shop journal']], ['Account', ['Orders', 'Tracking', 'Saved', 'Notifications']], ['Help', ['Support', 'FAQ', 'Shipping & returns', 'Privacy & legal']]],
+    web: ['home', 'giveaway', 'build-gallery', 'shop', 'parts', 'product', 'cart', 'checkout', 'tracking', 'account', 'journal', 'about', 'support', 'faq', 'shipping', 'legal', 'login', 'saved'],
+    app: ['splash', 'onboarding', 'home', 'giveaway', 'build-gallery', 'search', 'product', 'cart', 'checkout', 'tracking', 'saved', 'notifications', 'account', 'support'],
     nav: 'Home · Shop · Builds · Cart · Account',
     accent: 'bg-char',
   },
   market: {
-    k: 'Business two · Canadian marketplace',
+    k: 'Business two · Canada-wide marketplace',
     title: <>C&amp;B <span className="text-boreal">Marketplace</span></>,
-    lede: 'Role correction: this product has buyers, independent sellers and platform administrators. The client’s paid-spot listing model is documented in Research, not implemented. The retained fixed-price screens demonstrate an alternative approval and delivery-information workflow only.',
+    lede: 'Buyers, independent sellers and platform administrators. The intended model has sellers proposing items for prize draws with numbered paid spots; that model is documented in the scope notes and not represented as complete here. Designed: browsing, seller profiles, submissions, accounts, support and admin review.',
     audience: ['Private sellers moving vehicles, sleds and trailers', 'Rural and northern buyers needing ship-or-pickup clarity', 'Small dealers and garages', 'Parts hunters and collectors'],
     ia: [['Explore', ['Categories', 'Search results', 'Province & city', 'Listing / vehicle detail', 'Seller profile']], ['Sell', ['Create listing', 'Delivery & transport', 'Preview + submit for review', 'Drafts / pending / rejected', 'Seller dashboard']], ['Messages', ['Conversations', 'In-chat safety hints', 'Report']], ['Trust', ['Safety centre', 'Help centre', 'Verification', 'Settings']]],
     web: ['home', 'browse', 'search', 'location', 'listing', 'vehicle', 'seller', 'sell', 'preview', 'manage', 'messages', 'report', 'safety', 'help', 'dashboard', 'settings', 'register', 'saved'],
@@ -37,6 +38,7 @@ export default function Concept({ business }: { business: 'store' | 'market' }) 
         <div><Eyebrow>Audience</Eyebrow><ul className="mt-4 space-y-2">{d.audience.map((a) => <li key={a} className="border-b border-ink/10 pb-2">{a}</li>)}</ul></div>
         <div><Eyebrow>Information architecture</Eyebrow><div className="mt-4 grid sm:grid-cols-2 xl:grid-cols-4 gap-3">{d.ia.map(([h, items]) => <div key={h as string} className="border border-ink/15 rounded-sm bg-paper"><div className={`${d.accent} text-bone px-3 py-2 font-display font-black uppercase text-lg`}>{h as string}</div><ul className="p-3 space-y-1.5 text-sm">{(items as string[]).map((i) => <li key={i} className="flex gap-2"><span className="text-copper">└</span>{i}</li>)}</ul></div>)}</div></div>
       </section>
+      <section id="scope" className="px-5 lg:px-10 pb-14 grid xl:grid-cols-2 gap-6 scroll-mt-20"><ScopeLedger product={business} /><ProductRoleMatrix product={business} /></section>
       <section className="px-5 lg:px-10 pb-14">
         <div className="flex items-end justify-between mb-5"><div><Eyebrow>Website interface gallery</Eyebrow><h2 className="font-display font-black uppercase text-4xl mt-1">{d.web.length} web screens</h2></div><DemoTag className="text-ink">Live renders</DemoTag></div>
         <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">{d.web.map((s) => <Link key={s} href={`/preview/${business}/${s}`} className="group block" data-testid={`thumb-web-${s}`}><div className="border border-ink/15 rounded-sm overflow-hidden bg-ink pointer-events-none group-hover:border-copper transition-colors"><Frame title={s} path={`/preview/${business}/${s}`} w={1440} h={900} scale={0.215} /></div><div className="flex justify-between mt-2 text-sm"><span className="capitalize font-medium">{s}</span><span className="font-mono text-[11px] text-ink/50">/preview/{business}/{s}</span></div></Link>)}</div>

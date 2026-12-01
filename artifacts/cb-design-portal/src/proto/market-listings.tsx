@@ -26,9 +26,9 @@ export function DeliveryBreakdown({ l, compact = false }: { l: Pick<DemoListing,
   const b = breakdown(l);
   return (
     <div data-testid="panel-delivery-breakdown" className={`border rounded-xl bg-white/60 ${b.known ? 'border-boreal/30' : 'border-signal/50'} ${compact ? 'p-3' : 'p-4'}`}>
-      <div className="font-mono text-[10px] uppercase tracking-widest text-boreal flex items-center gap-1.5"><Truck size={12} />Price & delivery breakdown</div>
+      <div className="font-mono text-[10px] uppercase tracking-widest text-boreal flex items-center gap-1.5"><Truck size={12} />Stated value & delivery notes</div>
       <div className="mt-2 space-y-1 text-sm">{b.lines.map(([a, v]) => <div key={a} className="flex justify-between"><span className="text-ink/60">{a}</span><span className="font-mono">{v}</span></div>)}</div>
-      <div className="flex justify-between items-baseline mt-2 pt-2 border-t border-ink/10"><span className="text-[12px] font-semibold">{b.label}</span><span data-testid="text-known-total" className="font-display font-black text-2xl text-boreal">{b.total === null ? 'Ask seller' : cad(b.total)}</span></div>
+      <div className="flex justify-between items-baseline mt-2 pt-2 border-t border-ink/10"><span className="text-[12px] font-semibold">Seller-stated value · sample</span><span data-testid="text-known-total" className="font-display font-black text-2xl text-boreal">{l.price === null ? 'Not stated' : cad(l.price)}</span></div>
       {!compact && <div className="mt-2 text-[12px] text-ink/60 space-y-0.5"><div>Covered areas: {l.areas || 'Not stated'}</div><div>Transport responsibility: <strong>{l.transport === 'seller' ? 'Seller ships or delivers' : l.transport === 'buyer' ? 'Buyer collects or arranges transport' : 'Not stated'}</strong></div>{!b.known && <div className="text-ink/70">Transport is unquoted, so no fixed delivered total is shown. Agree any cost in writing before paying.</div>}<div>Taxes, if any, are not included.</div></div>}
     </div>
   );
@@ -59,10 +59,10 @@ export function SellForm({ draft, setDraft, editingId, go, app }: { draft: Draft
         {step === 1 && <>
           <select aria-label="Listing category" className={f} value={draft.cat} onChange={(e) => set({ cat: e.target.value })}>{MARKET_CATS.map((c) => <option key={c}>{c}</option>)}</select>
           <input aria-label="Listing title" className={f} value={draft.title} onChange={(e) => set({ title: e.target.value })} placeholder="Title" data-testid="input-listing-title" />
-          <div className="flex items-center gap-2"><span className="font-mono text-ink/50">CA$</span><input aria-label="Fixed item price in CAD" inputMode="decimal" className={`${f} font-mono ${touched && priceErr ? 'border-destructive' : ''}`} value={draft.price} onChange={(e) => set({ price: e.target.value.replace(/[^\d.]/g, '') })} placeholder="Fixed price" data-testid="input-listing-price" /></div>
-          {err(priceErr, 'Enter a fixed price above $0, up to two decimals')}
+          <div className="flex items-center gap-2"><span className="font-mono text-ink/50">CA$</span><input aria-label="Seller-stated item value in CAD" inputMode="decimal" className={`${f} font-mono ${touched && priceErr ? 'border-destructive' : ''}`} value={draft.price} onChange={(e) => set({ price: e.target.value.replace(/[^\d.]/g, '') })} placeholder="Fixed price" data-testid="input-listing-price" /></div>
+          {err(priceErr, 'Enter a value above $0, up to two decimals')}
           <textarea aria-label="Item description" rows={4} className={`${f} h-auto py-2`} value={draft.desc} onChange={(e) => set({ desc: e.target.value })} />
-          <p className="text-[12px] text-ink/50">Fixed price only. No offers-as-entries, raffles, paid draws or sellout conditions.</p>
+          <p className="text-[12px] text-ink/50">Illustrative seller-stated value for the listing page. Content is reviewed before publication.</p>
         </>}
         {step === 2 && <>
           <div className="grid grid-cols-2 gap-3"><input className={f} value={draft.city} onChange={(e) => set({ city: e.target.value })} placeholder="City" data-testid="input-listing-city" /><select data-testid="select-listing-prov" className={f} value={draft.prov} onChange={(e) => set({ prov: e.target.value })}><option value="">Province / territory</option>{PROVINCES.map((p) => <option key={p.code} value={p.code}>{p.name}</option>)}</select></div>
@@ -107,13 +107,13 @@ export function PreviewSubmit({ draft, editingId, go, flash, onDone }: { draft: 
       <div className="rounded-lg bg-signal/20 border border-signal/40 px-3 py-2 text-sm flex items-center gap-2"><Eye size={15} />Preview. Buyers will only see this after an administrator approves it.</div>
       <img src={img('market-rural.jpg')} alt="" className="w-full aspect-[16/9] object-cover rounded-xl mt-4" />
       <h1 className="font-display font-black uppercase text-4xl mt-4">{draft.title || 'Untitled'}</h1>
-      <div className="font-display font-black text-3xl text-boreal">{l.price === null ? 'Price missing' : cad(l.price)}</div>
+      <div className="font-display font-black text-3xl text-boreal">{l.price === null ? 'Value not stated' : cad(l.price)}</div>
       <div className="text-sm text-ink/60 flex items-center gap-1 mt-1"><MapPin size={14} />{draft.city}, {draft.prov} {draft.postal.slice(0, 3)}</div>
       <p className="mt-3 text-ink/75">{draft.desc}</p>
       <div className="mt-4"><DeliveryBreakdown l={l} /></div>
       {errs.length > 0 && <ul className="mt-4 text-[12px] text-destructive bg-destructive/5 border border-destructive/20 rounded-lg p-3">{errs.map((e) => <li key={e}>{e}</li>)}</ul>}
       <div className="flex flex-wrap gap-2 mt-6"><button onClick={() => go('sell')} className={`${btn} border border-ink/20`}><Pencil size={15} />Edit</button><button data-testid="button-save-draft" onClick={() => persist('draft')} className={`${btn} border border-ink/20`}>Save draft</button><button data-testid="button-submit-review" disabled={errs.length > 0} onClick={() => persist('pending')} className={`${btn} bg-copper text-paper flex-1 disabled:opacity-40`}><Send size={15} />Submit for admin review</button></div>
-      <p className="text-[12px] text-ink/50 mt-3">Pending listings cannot be messaged, bought or marked sold. Everything stays in this browser.</p>
+      <p className="text-[12px] text-ink/50 mt-3">Submissions wait for content review. Everything stays in this browser.</p>
     </div>
   );
 }
@@ -132,15 +132,15 @@ export function ManageListings({ go, flash, edit }: { go: Go; flash: (t: string)
           <div key={m.id} data-testid={`row-mine-${m.id}`} className="border border-ink/10 rounded-xl p-3 bg-white/50 rise">
             <div className="flex items-center gap-3">
               <img src={img(m.img)} alt="" className="w-16 h-16 rounded-lg object-cover" />
-              <div className="flex-1 min-w-0"><div className="font-medium truncate">{m.title}</div><div className="text-[12px] text-ink/55 font-mono">{m.price === null ? 'No price' : cad(m.price)} · {breakdown(m).known ? `Known total ${cad(breakdown(m).total ?? 0)}` : 'Transport unquoted'}</div><div className="mt-1"><StatusPill s={m.status} /></div></div>
+              <div className="flex-1 min-w-0"><div className="font-medium truncate">{m.title}</div><div className="text-[12px] text-ink/55 font-mono">{m.price === null ? 'No value' : cad(m.price)} · {breakdown(m).known ? `Known total ${cad(breakdown(m).total ?? 0)}` : 'Transport unquoted'}</div><div className="mt-1"><StatusPill s={m.status} /></div></div>
             </div>
             {m.status === 'rejected' && m.reason && <div className="mt-2 text-[12px] bg-destructive/10 rounded-lg p-2"><strong>Reason:</strong> {m.reason}</div>}
-            {m.status === 'pending' && <div className="mt-2 text-[12px] text-ink/60 flex items-center gap-1"><Clock size={12} />Waiting for admin review. Not visible publicly; contact and purchase disabled.</div>}
+            {m.status === 'pending' && <div className="mt-2 text-[12px] text-ink/60 flex items-center gap-1"><Clock size={12} />Waiting for admin review. Not visible publicly; shown to admins only.</div>}
             <div className="flex flex-wrap gap-1.5 mt-3 text-[12px]">
               {m.status === 'approved' && <button data-testid={`button-view-${m.id}`} onClick={() => go('listing', m.id)} className="px-2.5 h-8 rounded-md border border-ink/15 flex items-center gap-1"><Eye size={13} />View public</button>}
               {m.status !== 'sold' && <button data-testid={`button-edit-${m.id}`} onClick={() => { edit(m); go('sell'); }} className="px-2.5 h-8 rounded-md border border-ink/15 flex items-center gap-1"><Pencil size={13} />{m.status === 'rejected' ? 'Revise' : 'Edit'}</button>}
               {(m.status === 'draft' || m.status === 'rejected') && <button data-testid={`button-resubmit-${m.id}`} onClick={() => { const e = validateListing(m); if (e.length) { flash('Fix: ' + e[0]); edit(m); go('sell'); return; } set(m.id, { status: 'pending', reason: undefined }, m.status === 'rejected' ? 'Resubmitted' : 'Submitted for admin review'); flash('Submitted. Pending admin review'); }} className="px-2.5 h-8 rounded-md bg-boreal text-frost flex items-center gap-1"><Send size={13} />Submit for review</button>}
-              <button data-testid={`button-sold-${m.id}`} disabled={m.status !== 'approved'} title={m.status !== 'approved' ? 'Only approved listings can be marked sold' : ''} onClick={() => { set(m.id, { status: 'sold' }, 'Marked sold by seller'); flash('Marked as sold (local)'); }} className="px-2.5 h-8 rounded-md border border-ink/15 flex items-center gap-1 disabled:opacity-35"><Check size={13} />Mark sold</button>
+              <button data-testid={`button-sold-${m.id}`} disabled={m.status !== 'approved'} title={m.status !== 'approved' ? 'Only approved listings can be archived' : ''} onClick={() => { set(m.id, { status: 'sold' }, 'Archived by seller'); flash('Archived (local)'); }} className="px-2.5 h-8 rounded-md border border-ink/15 flex items-center gap-1 disabled:opacity-35"><Check size={13} />Archive</button>
               {confirm === m.id ? <><button onClick={() => { updateListings((a) => a.filter((y) => y.id !== m.id)); setConfirm(null); flash('Listing deleted locally'); }} className="px-2.5 h-8 rounded-md bg-destructive text-paper">Confirm delete</button><button onClick={() => setConfirm(null)} className="px-2.5 h-8 rounded-md border border-ink/15">Cancel</button></> : <button aria-label="Delete" data-testid={`button-delete-${m.id}`} onClick={() => setConfirm(m.id)} className="px-2.5 h-8 rounded-md border border-ink/15 hover:text-destructive"><Trash2 size={13} /></button>}
             </div>
           </div>
@@ -152,7 +152,7 @@ export function ManageListings({ go, flash, edit }: { go: Go; flash: (t: string)
 }
 
 /* ---------------- Admin moderation queue (shares the same local source) ---------------- */
-const REASONS = ['Delivery cost or covered areas unclear', 'Price missing or not fixed', 'Prohibited item or paid-draw wording', 'Photos do not match description', 'Other (see note)'];
+const REASONS = ['Delivery cost or covered areas unclear', 'Seller-stated value missing', 'Prohibited item or policy wording', 'Photos do not match description', 'Other (see note)'];
 
 export function ModerationQueue({ accent }: { accent: string }) {
   const all = useDemoListings();
@@ -174,7 +174,7 @@ export function ModerationQueue({ accent }: { accent: string }) {
         {rows.length === 0 && <div className="border border-dashed border-ink/20 rounded-md p-8 text-center text-sm text-ink/55">Queue clear. Submit a listing from <span className="font-mono">/preview/market/sell</span> to see it here.</div>}
         {rows.map((l) => { const blockers = validateListing(l); return (
           <div key={l.id} data-testid={`row-mod-${l.id}`} className="border border-ink/10 rounded-md p-3 grid md:grid-cols-[1fr_260px] gap-4 rise">
-            <div className="flex gap-3 min-w-0"><img src={img(l.img)} alt="" className="w-20 h-20 rounded object-cover shrink-0" /><div className="min-w-0"><div className="flex flex-wrap gap-2 items-center"><span className="font-medium">{l.title}</span><StatusPill s={l.status} /></div><div className="text-[12px] text-ink/55">{l.seller} · {l.city}, {l.prov} {l.postal.slice(0, 3)} · {l.cat}</div><div className="text-[12px] mt-1 font-mono">{l.price === null ? 'Price missing' : cad(l.price)} · {l.delivery ?? 'no delivery option'}{l.delivery === 'fixed' && l.deliveryCost !== null ? ` ${cad(l.deliveryCost)}` : ''} · {l.transport ? `${l.transport} transports` : 'transport not stated'}</div>
+            <div className="flex gap-3 min-w-0"><img src={img(l.img)} alt="" className="w-20 h-20 rounded object-cover shrink-0" /><div className="min-w-0"><div className="flex flex-wrap gap-2 items-center"><span className="font-medium">{l.title}</span><StatusPill s={l.status} /></div><div className="text-[12px] text-ink/55">{l.seller} · {l.city}, {l.prov} {l.postal.slice(0, 3)} · {l.cat}</div><div className="text-[12px] mt-1 font-mono">{l.price === null ? 'Value not stated' : cad(l.price)} · {l.delivery ?? 'no delivery option'}{l.delivery === 'fixed' && l.deliveryCost !== null ? ` ${cad(l.deliveryCost)}` : ''} · {l.transport ? `${l.transport} transports` : 'transport not stated'}</div>
               {blockers.length > 0 && <div className="mt-1.5 text-[11px] text-destructive flex items-start gap-1"><Ban size={12} className="mt-0.5 shrink-0" />Cannot approve: {blockers.join('; ')}</div>}
               {l.reason && <div className="mt-1.5 text-[11px] text-ink/70">Reason on file: {l.reason}</div>}
               <div className="mt-1.5 text-[10.5px] text-ink/45">{l.history.slice(-2).map((h) => `${h.at}: ${h.note}`).join(' · ')}</div></div></div>
