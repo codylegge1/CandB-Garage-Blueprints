@@ -23,7 +23,7 @@ npm run dev
 
 Demo accounts (seeded):
 
-- Admin: `admin@cbgarage.local` / `admin1234`
+- Admin: `admin@cbgarage.local` / `admin1234` (change before going live)
 - Crew: `crew@cbgarage.local` / `crew1234`
 
 ## Key routes
@@ -41,7 +41,13 @@ Demo accounts (seeded):
 | `/members` | Bronze–Platinum memberships |
 | `/account` | Orders + membership |
 | `/account/entries` | My Entries dashboard |
-| `/admin` | Admin + CSV export of paid+free entries |
+| `/admin` | Control room overview (stats, system checks, top entrants) |
+| `/admin/entries` | Unified ledger: filter, participants and odds, manual add, void and restore, CSV export |
+| `/admin/draw` | Winner draw: CSPRNG pick, alternates, skill-question confirm or forfeit, void and redraw, draw record export |
+| `/admin/giveaways`, `/admin/products`, `/admin/orders` | Catalog, status changes, refund or cancel voids entries |
+| `/admin/amoe` | Approve or reject free entries, log mail-ins |
+| `/admin/members`, `/admin/customers`, `/admin/settings` | Plans, monthly credits, roles, site settings |
+| `/admin/activity` | Audit log of every admin action |
 
 ## Secrets to bind
 

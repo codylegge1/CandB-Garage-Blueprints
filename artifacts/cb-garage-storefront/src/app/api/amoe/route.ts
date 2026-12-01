@@ -2,8 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { getActiveGiveaway } from "@/lib/catalog";
-import { creditAmoeEntries } from "@/lib/entries";
+import { creditAmoeEntries, getOpenGiveaway, isFreeSource } from "@/lib/entries";
 
 const schema = z.object({
   method: z.enum(["form", "mail"]),
@@ -26,12 +25,28 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Invalid AMOE submission" }, { status: 400 });
   }
 
-  const giveaway = await getActiveGiveaway();
+  const giveaway = await getOpenGiveaway();
   if (!giveaway) {
-    return NextResponse.json({ error: "No active giveaway" }, { status: 400 });
+    return NextResponse.json({ error: "No giveaway is open for entries right now." }, { status: 400 });
   }
 
   const data = parsed.data;
+  const email = data.email.toLowerCase().trim();
+
+  const [freeUnits, pendingMail] = await Promise.all([
+    prisma.entry.findMany({ where: { giveawayId: giveaway.id, email, voidedAt: null } }),
+    prisma.amoeRequest.count({ where: { giveawayId: giveaway.id, email, status: "pending" } }),
+  ]);
+  const usedFree = freeUnits.filter((e) => isFreeSource(e.source)).reduce((s, e) => s + e.quantity, 0) + pendingMail;
+  if (usedFree >= giveaway.amoeLimitPerEmail) {
+    return NextResponse.json(
+      {
+        error: `Free entry limit reached for this e-mail (${giveaway.amoeLimitPerEmail} per person for ${giveaway.code}).`,
+      },
+      { status: 429 },
+    );
+  }
+
   if (data.method === "form") {
     const answer = (data.skillAnswer ?? "").trim();
     if (answer !== giveaway.skillAnswer) {
@@ -48,7 +63,7 @@ export async function POST(req: Request) {
       userId: session?.user?.id,
       method: data.method,
       fullName: data.fullName,
-      email: data.email.toLowerCase().trim(),
+      email,
       address1: data.address1,
       address2: data.address2,
       city: data.city,

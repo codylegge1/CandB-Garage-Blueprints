@@ -82,7 +82,7 @@ export function SiteHeader({ collections }: { collections: Col[] }) {
               "Official Rules linked on every giveaway page",
             ].map((t) => (
               <span key={k + t}>
-                {t} //
+                {t} {"//"}
               </span>
             )),
           )}

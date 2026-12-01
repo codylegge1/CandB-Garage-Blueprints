@@ -3,8 +3,7 @@ import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getStripe, stripeConfigured } from "@/lib/stripe";
-import { creditEntriesFromPurchase } from "@/lib/entries";
-import { getActiveGiveaway } from "@/lib/catalog";
+import { fulfillOrder } from "@/lib/orders";
 
 const lineSchema = z.object({
   productId: z.string(),
@@ -42,6 +41,12 @@ export async function POST(req: Request) {
   for (const line of parsed.data.lines) {
     const p = byId.get(line.productId);
     if (!p) return NextResponse.json({ error: "Unknown product" }, { status: 400 });
+    if (p.isMembership && !session?.user) {
+      return NextResponse.json({ error: "Sign in to buy a membership." }, { status: 401 });
+    }
+    if (p.isMembership && line.quantity !== 1) {
+      return NextResponse.json({ error: "Memberships are one per order." }, { status: 400 });
+    }
     if (p.inventory < line.quantity) {
       return NextResponse.json({ error: `Insufficient inventory for ${p.name}` }, { status: 400 });
     }
@@ -123,68 +128,4 @@ export async function POST(req: Request) {
   });
 
   return NextResponse.json({ mode: "stripe", orderId: order.id, url: stripeSession.url });
-}
-
-export async function fulfillOrder(orderId: string) {
-  const order = await prisma.order.findUnique({
-    where: { id: orderId },
-    include: { items: { include: { product: true } }, user: true },
-  });
-  if (!order || order.status === "PAID") return order;
-
-  const giveaway = await getActiveGiveaway();
-
-  await prisma.$transaction(async (tx) => {
-    await tx.order.update({
-      where: { id: orderId },
-      data: { status: "PAID" },
-    });
-    for (const item of order.items) {
-      await tx.product.update({
-        where: { id: item.productId },
-        data: { inventory: { decrement: item.quantity } },
-      });
-      if (item.product.isMembership && item.product.membershipTier && order.userId) {
-        const plan = await tx.membershipPlan.findUnique({
-          where: { tier: item.product.membershipTier },
-        });
-        if (plan) {
-          const renews = new Date();
-          renews.setMonth(renews.getMonth() + 1);
-          await tx.membership.upsert({
-            where: { userId: order.userId },
-            create: {
-              userId: order.userId,
-              planId: plan.id,
-              status: "active",
-              renewsAt: renews,
-            },
-            update: {
-              planId: plan.id,
-              status: "active",
-              renewsAt: renews,
-            },
-          });
-        }
-      }
-    }
-  });
-
-  if (giveaway) {
-    await creditEntriesFromPurchase({
-      giveawayId: giveaway.id,
-      orderId: order.id,
-      userId: order.userId,
-      email: order.email,
-      fullName: order.user?.name,
-      items: order.items.map((i) => ({
-        entryValue: i.entryValue,
-        quantity: i.quantity,
-        name: i.name,
-        isQuickEntry: i.product.isQuickEntry,
-      })),
-    });
-  }
-
-  return prisma.order.findUnique({ where: { id: orderId }, include: { items: true } });
 }

@@ -1,56 +1,49 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
-import { requireAdmin } from "@/lib/auth";
+import Image from "next/image";
+import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
-import { PageHero } from "@/components/ui-bits";
 import { money } from "@/lib/utils";
-import { btnCls } from "@/lib/styles";
+import { toggleProduct } from "../actions/catalog";
+import { Submit } from "@/components/admin/controls";
+import { AdminTitle, Card, Field, Flash, LinkBtn, Pill, Table, adminInput } from "@/components/admin/ui";
 
-export default async function AdminProductsPage() {
-  const session = await requireAdmin();
-  if (!session) redirect("/account/login");
-  const products = await prisma.product.findMany({ orderBy: { name: "asc" } });
+export const metadata = { title: "Products" };
+
+export default async function AdminProductsPage({ searchParams }: { searchParams: Promise<{ q?: string; ok?: string; err?: string }> }) {
+  const sp = await searchParams;
+  const q = (sp.q ?? "").trim();
+  const where: Prisma.ProductWhereInput = q ? { OR: [{ name: { contains: q, mode: "insensitive" } }, { slug: { contains: q, mode: "insensitive" } }] } : {};
+  const products = await prisma.product.findMany({ where, orderBy: [{ isMembership: "asc" }, { isQuickEntry: "asc" }, { name: "asc" }] });
 
   return (
     <>
-      <PageHero eyebrow="Admin" title="Products" sub="Entry values, inventory, pricing" />
-      <div className="mx-auto max-w-7xl px-5 py-12">
-        <Link href="/admin" className={btnCls("ghost")}>
-          ← Admin home
-        </Link>
-        <div className="mt-8 overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-              <tr>
-                <th className="py-2">Name</th>
-                <th>Price</th>
-                <th>Entries</th>
-                <th>Inv</th>
-                <th>Flags</th>
-              </tr>
-            </thead>
-            <tbody>
-              {products.map((p) => (
-                <tr key={p.id} className="border-t border-border">
-                  <td className="py-3">
-                    <Link href={`/products/${p.slug}`} className="hover:text-ember">
-                      {p.name}
-                    </Link>
-                  </td>
-                  <td className="font-mono">{money(p.priceCents)}</td>
-                  <td className="font-mono text-ember">{p.entryValue}</td>
-                  <td className="font-mono">{p.inventory}</td>
-                  <td className="font-mono text-xs">
-                    {p.isQuickEntry ? "QE " : ""}
-                    {p.isMembership ? "MEM " : ""}
-                    {!p.active ? "OFF" : ""}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <AdminTitle
+        title="Products"
+        sub="Pricing, entry value, stock and visibility. Entry value is the base number of ledger entries per unit sold."
+        actions={<LinkBtn href="/admin/products/new" variant="ember">+ New product</LinkBtn>}
+      />
+      <Flash ok={sp.ok} err={sp.err} />
+      <form className="mb-6 flex items-end gap-3">
+        <Field label="Search" className="min-w-[260px]"><input name="q" defaultValue={q} className={adminInput} /></Field>
+        <button className="border border-border px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] hover:border-ember hover:text-ember">Search</button>
+      </form>
+      <Card>
+        <Table head={["", "Name", "Price", "Entries", "Stock", "Flags", ""]} empty={products.length === 0 ? "No products." : undefined}>
+          {products.map((p) => (
+            <tr key={p.id} className={p.active ? "" : "opacity-50"}>
+              <td className="w-14 px-2 py-2"><div className="relative h-12 w-12 overflow-hidden bg-ink"><Image src={p.image} alt="" fill sizes="48px" className="object-cover" /></div></td>
+              <td className="px-2 py-3"><Link className="font-semibold hover:text-ember" href={`/admin/products/${p.id}`}>{p.name}</Link><span className="block font-mono text-[11px] text-muted-foreground">{p.type}</span></td>
+              <td className="px-2 py-3 font-mono">{money(p.priceCents)}</td>
+              <td className="px-2 py-3 font-mono text-ember">+{p.entryValue}</td>
+              <td className={`px-2 py-3 font-mono ${p.inventory <= 10 && !p.isMembership && !p.isQuickEntry ? "text-amber-300" : ""}`}>{p.inventory}</td>
+              <td className="px-2 py-3"><span className="flex flex-wrap gap-1">{p.isQuickEntry && <Pill tone="ember">Quick</Pill>}{p.isMembership && <Pill tone="ember">{p.membershipTier ?? "Member"}</Pill>}{!p.active && <Pill tone="red">Hidden</Pill>}</span></td>
+              <td className="px-2 py-3 text-right">
+                <form action={toggleProduct}><input type="hidden" name="id" value={p.id} /><input type="hidden" name="returnTo" value="/admin/products" /><Submit variant="ghost">{p.active ? "Hide" : "Show"}</Submit></form>
+              </td>
+            </tr>
+          ))}
+        </Table>
+      </Card>
     </>
   );
 }

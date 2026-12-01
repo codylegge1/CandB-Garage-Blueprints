@@ -22,6 +22,9 @@ const IMG = {
 const APP = ["S", "M", "L", "XL", "2XL", "3XL"];
 
 async function main() {
+  await prisma.drawWinner.deleteMany();
+  await prisma.draw.deleteMany();
+  await prisma.auditLog.deleteMany();
   await prisma.entry.deleteMany();
   await prisma.amoeRequest.deleteMany();
   await prisma.orderItem.deleteMany();
@@ -286,12 +289,101 @@ Informed by Competition Bureau of Canada promotional-contest guidance (disclose 
     });
   }
 
-  // Seed some demo entries for crew (paid + free) so My Entries / export look real
+  // Demo data so the admin ledger, AMOE queue, orders and draw all have something real to work with
+  const demoHash = await bcrypt.hash("demo1234", 10);
+  const people = [
+    { name: "Jordan Blake", email: "jordan.blake@example.com" },
+    { name: "Priya Nair", email: "priya.nair@example.com" },
+    { name: "Sam Tremblay", email: "sam.tremblay@example.com" },
+    { name: "Morgan Reid", email: "morgan.reid@example.com" },
+    { name: "Casey Dunphy", email: "casey.dunphy@example.com" },
+    { name: "Riley Hollett", email: "riley.hollett@example.com" },
+  ];
+  const demoUsers: Record<string, { id: string; name: string | null; email: string }> = {};
+  for (const p of people) {
+    demoUsers[p.email] = await prisma.user.create({
+      data: { email: p.email, name: p.name, passwordHash: demoHash, role: Role.CUSTOMER },
+    });
+  }
+  const u = (email: string) => demoUsers[email];
+
+  async function demoOrder(
+    user: { id: string; name: string | null; email: string },
+    lines: { slug: string; qty: number }[],
+    status: "PAID" | "FULFILLED" | "PENDING",
+    mult: number,
+  ) {
+    const prods = await prisma.product.findMany({ where: { slug: { in: lines.map((l) => l.slug) } } });
+    const total = lines.reduce((s, l) => s + (prods.find((p) => p.slug === l.slug)?.priceCents ?? 0) * l.qty, 0);
+    const order = await prisma.order.create({
+      data: {
+        userId: user.id,
+        email: user.email,
+        status,
+        subtotalCents: total,
+        totalCents: total,
+        demoCheckout: true,
+        items: {
+          create: lines.map((l) => {
+            const p = prods.find((x) => x.slug === l.slug)!;
+            return { productId: p.id, name: p.name, color: p.colors[0], size: p.sizes[0], quantity: l.qty, unitCents: p.priceCents, entryValue: p.entryValue };
+          }),
+        },
+      },
+    });
+    if (status !== "PENDING") {
+      for (const l of lines) {
+        const p = prods.find((x) => x.slug === l.slug)!;
+        if (p.entryValue <= 0) continue;
+        await prisma.entry.create({
+          data: {
+            giveawayId: giveaway.id,
+            userId: user.id,
+            email: user.email,
+            fullName: user.name,
+            quantity: Math.round(p.entryValue * l.qty * mult),
+            source: p.isQuickEntry ? EntrySource.QUICK_ENTRY : EntrySource.PURCHASE,
+            orderId: order.id,
+            note: `${p.name} ×${l.qty}; mult ${mult}x`,
+          },
+        });
+      }
+    }
+    return order;
+  }
+
+  const firstTee = (await prisma.product.findFirst({ where: { isQuickEntry: false, isMembership: false, entryValue: { gt: 0 } }, orderBy: { name: "asc" } }))!;
+  const secondItem = (await prisma.product.findFirst({ where: { isQuickEntry: false, isMembership: false, entryValue: { gt: 0 }, id: { not: firstTee.id } }, orderBy: { name: "desc" } }))!;
+
+  await demoOrder(u("jordan.blake@example.com"), [{ slug: firstTee.slug, qty: 2 }], "FULFILLED", 20);
+  await demoOrder(u("priya.nair@example.com"), [{ slug: "quick-entries-gold", qty: 1 }], "PAID", 20);
+  await demoOrder(u("sam.tremblay@example.com"), [{ slug: secondItem.slug, qty: 1 }, { slug: "quick-entries-bronze", qty: 1 }], "PAID", 20);
+  await demoOrder(u("morgan.reid@example.com"), [{ slug: firstTee.slug, qty: 1 }], "PENDING", 20);
+
   await prisma.entry.createMany({
     data: [
       { giveawayId: giveaway.id, userId: crew.id, email: crew.email, fullName: crew.name, quantity: 40, source: EntrySource.PURCHASE, note: "Demo seed: Badge Tee" },
-      { giveawayId: giveaway.id, userId: crew.id, email: crew.email, fullName: crew.name, quantity: 1, source: EntrySource.AMOE_FORM, note: "Demo seed: free AMOE" },
-      { giveawayId: giveaway.id, userId: admin.id, email: admin.email, fullName: admin.name, quantity: 100, source: EntrySource.QUICK_ENTRY, note: "Demo seed: Silver pack" },
+      { giveawayId: giveaway.id, userId: crew.id, email: crew.email, fullName: crew.name, quantity: 1, source: EntrySource.AMOE_FORM, note: "Free AMOE (form) — equal dignity with paid entries" },
+      { giveawayId: giveaway.id, userId: admin.id, email: admin.email, fullName: admin.name, quantity: 100, source: EntrySource.QUICK_ENTRY, note: "Demo seed: staff test purchase (excluded from draw by default)" },
+      { giveawayId: giveaway.id, userId: u("casey.dunphy@example.com").id, email: "casey.dunphy@example.com", fullName: "Casey Dunphy", quantity: 1, source: EntrySource.AMOE_FORM, note: "Free AMOE (form) — equal dignity with paid entries" },
+      { giveawayId: giveaway.id, userId: u("riley.hollett@example.com").id, email: "riley.hollett@example.com", fullName: "Riley Hollett", quantity: 1, source: EntrySource.AMOE_MAIL, note: "Free AMOE (mail) — equal dignity with paid entries" },
+      { giveawayId: giveaway.id, userId: u("riley.hollett@example.com").id, email: "riley.hollett@example.com", fullName: "Riley Hollett", quantity: 60, source: EntrySource.MEMBERSHIP, note: "Membership monthly credit" },
+    ],
+  });
+
+  const silver = await prisma.membershipPlan.findUnique({ where: { tier: MembershipTier.SILVER } });
+  if (silver) {
+    const renews = new Date();
+    renews.setMonth(renews.getMonth() + 1);
+    await prisma.membership.create({
+      data: { userId: u("riley.hollett@example.com").id, planId: silver.id, status: "active", renewsAt: renews, lastCreditedAt: new Date() },
+    });
+  }
+
+  await prisma.amoeRequest.createMany({
+    data: [
+      { giveawayId: giveaway.id, method: "mail", fullName: "Taylor Fudge", email: "taylor.fudge@example.com", address1: "12 Water St", city: "St. John's", region: "NL", postalCode: "A1C 1A1", country: "CA", status: "pending", notes: "Mail-in recorded. Entry credited when mail is verified by admin." },
+      { giveawayId: giveaway.id, method: "mail", fullName: "Chris Pardy", email: "chris.pardy@example.com", address1: "88 Kenmount Rd", city: "Mount Pearl", region: "NL", postalCode: "A1N 1X1", country: "CA", status: "pending", notes: "Mail-in recorded. Entry credited when mail is verified by admin." },
     ],
   });
 

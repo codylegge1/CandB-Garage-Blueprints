@@ -45,19 +45,19 @@ enum GiveawayStatus {
 }
 
 model User {
-  id             String           @id @default(cuid())
-  email          String           @unique
-  name           String?
-  passwordHash   String
-  role           Role             @default(CUSTOMER)
-  createdAt      DateTime         @default(now())
-  updatedAt      DateTime         @updatedAt
-  orders         Order[]
-  entries        Entry[]
-  membership     Membership?
-  amoeRequests   AmoeRequest[]
-  accounts       Account[]
-  sessions       Session[]
+  id           String        @id @default(cuid())
+  email        String        @unique
+  name         String?
+  passwordHash String
+  role         Role          @default(CUSTOMER)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  orders       Order[]
+  entries      Entry[]
+  membership   Membership?
+  amoeRequests AmoeRequest[]
+  accounts     Account[]
+  sessions     Session[]
 }
 
 model Account {
@@ -95,38 +95,38 @@ model VerificationToken {
 }
 
 model Collection {
-  id          String    @id @default(cuid())
-  slug        String    @unique
-  title       String
-  blurb       String
-  groupName   String
-  sortOrder   Int       @default(0)
-  products    ProductCollection[]
+  id        String              @id @default(cuid())
+  slug      String              @unique
+  title     String
+  blurb     String
+  groupName String
+  sortOrder Int                 @default(0)
+  products  ProductCollection[]
 }
 
 model Product {
-  id          String    @id @default(cuid())
-  slug        String    @unique
-  name        String
-  description String    @db.Text
-  priceCents  Int
+  id             String              @id @default(cuid())
+  slug           String              @unique
+  name           String
+  description    String              @db.Text
+  priceCents     Int
   compareAtCents Int?
-  image       String
-  gallery     String[]
-  type        String
-  tag         String?
-  colors      String[]
-  sizes       String[]
-  entryValue  Int       @default(0)
-  inventory   Int       @default(100)
-  active      Boolean   @default(true)
-  isQuickEntry Boolean  @default(false)
-  isMembership Boolean  @default(false)
+  image          String
+  gallery        String[]
+  type           String
+  tag            String?
+  colors         String[]
+  sizes          String[]
+  entryValue     Int                 @default(0)
+  inventory      Int                 @default(100)
+  active         Boolean             @default(true)
+  isQuickEntry   Boolean             @default(false)
+  isMembership   Boolean             @default(false)
   membershipTier MembershipTier?
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
-  collections ProductCollection[]
-  orderItems  OrderItem[]
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+  collections    ProductCollection[]
+  orderItems     OrderItem[]
 }
 
 model ProductCollection {
@@ -139,31 +139,33 @@ model ProductCollection {
 }
 
 model Giveaway {
-  id              String         @id @default(cuid())
-  slug            String         @unique
-  code            String         @unique
-  title           String
-  subtitle        String?
-  description     String         @db.Text
-  vehicle         String
-  image           String
-  status          GiveawayStatus @default(DRAFT)
-  startsAt        DateTime
-  endsAt          DateTime
-  drawAt          DateTime
-  multiplier      Int            @default(1)
-  multiplierLabel String?
-  multiplierEndsAt DateTime?
-  officialRules   String         @db.Text
-  skillQuestion   String         @default("What is 5 + 3?")
-  skillAnswer     String         @default("8")
-  winnerName      String?
-  winnerTown      String?
-  createdAt       DateTime       @default(now())
-  updatedAt       DateTime       @updatedAt
-  entries         Entry[]
-  amoeRequests    AmoeRequest[]
-  winners         PastWinner[]
+  id                String         @id @default(cuid())
+  slug              String         @unique
+  code              String         @unique
+  title             String
+  subtitle          String?
+  description       String         @db.Text
+  vehicle           String
+  image             String
+  status            GiveawayStatus @default(DRAFT)
+  startsAt          DateTime
+  endsAt            DateTime
+  drawAt            DateTime
+  multiplier        Int            @default(1)
+  multiplierLabel   String?
+  multiplierEndsAt  DateTime?
+  officialRules     String         @db.Text
+  skillQuestion     String         @default("What is 5 + 3?")
+  skillAnswer       String         @default("8")
+  winnerName        String?
+  winnerTown        String?
+  amoeLimitPerEmail Int            @default(1)
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+  entries           Entry[]
+  amoeRequests      AmoeRequest[]
+  winners           PastWinner[]
+  draws             Draw[]
 }
 
 model PastWinner {
@@ -198,14 +200,15 @@ model MembershipPlan {
 }
 
 model Membership {
-  id        String         @id @default(cuid())
-  userId    String         @unique
-  planId    String
-  status    String         @default("active")
-  startedAt DateTime       @default(now())
-  renewsAt  DateTime?
-  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
-  plan      MembershipPlan @relation(fields: [planId], references: [id])
+  id             String         @id @default(cuid())
+  userId         String         @unique
+  planId         String
+  status         String         @default("active")
+  startedAt      DateTime       @default(now())
+  renewsAt       DateTime?
+  lastCreditedAt DateTime?
+  user           User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan           MembershipPlan @relation(fields: [planId], references: [id])
 }
 
 model Order {
@@ -227,63 +230,129 @@ model Order {
 }
 
 model OrderItem {
-  id           String  @id @default(cuid())
-  orderId      String
-  productId    String
-  name         String
-  color        String
-  size         String
-  quantity     Int
-  unitCents    Int
-  entryValue   Int
-  order        Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  product      Product @relation(fields: [productId], references: [id])
+  id         String  @id @default(cuid())
+  orderId    String
+  productId  String
+  name       String
+  color      String
+  size       String
+  quantity   Int
+  unitCents  Int
+  entryValue Int
+  order      Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product    Product @relation(fields: [productId], references: [id])
 }
 
 /// Unified entry ledger — paid + free share this table for exportable draws
 model Entry {
-  id            String      @id @default(cuid())
+  id            String       @id @default(cuid())
   giveawayId    String
   userId        String?
   email         String
   fullName      String?
-  quantity      Int         @default(1)
+  quantity      Int          @default(1)
   source        EntrySource
   orderId       String?
   amoeRequestId String?
   note          String?
-  createdAt     DateTime    @default(now())
-  giveaway      Giveaway    @relation(fields: [giveawayId], references: [id])
-  user          User?       @relation(fields: [userId], references: [id])
-  order         Order?      @relation(fields: [orderId], references: [id])
+  voidedAt      DateTime?
+  voidReason    String?
+  createdBy     String?
+  createdAt     DateTime     @default(now())
+  giveaway      Giveaway     @relation(fields: [giveawayId], references: [id])
+  user          User?        @relation(fields: [userId], references: [id])
+  order         Order?       @relation(fields: [orderId], references: [id])
   amoeRequest   AmoeRequest? @relation(fields: [amoeRequestId], references: [id])
 
   @@index([giveawayId, source])
+  @@index([giveawayId, voidedAt])
   @@index([email])
   @@index([createdAt])
 }
 
 model AmoeRequest {
-  id           String   @id @default(cuid())
-  giveawayId   String
-  userId       String?
-  method       String
-  fullName     String
+  id          String    @id @default(cuid())
+  giveawayId  String
+  userId      String?
+  method      String
+  fullName    String
+  email       String
+  address1    String?
+  address2    String?
+  city        String?
+  region      String?
+  postalCode  String?
+  country     String?   @default("US")
+  skillAnswer String?
+  status      String    @default("pending")
+  notes       String?
+  createdAt   DateTime  @default(now())
+  processedAt DateTime?
+  giveaway    Giveaway  @relation(fields: [giveawayId], references: [id])
+  user        User?     @relation(fields: [userId], references: [id])
+  entries     Entry[]
+}
+
+enum DrawStatus {
+  COMPLETED
+  VOIDED
+}
+
+enum DrawWinnerStatus {
+  SELECTED
+  CONFIRMED
+  FORFEITED
+}
+
+/// One audited random draw over the unified (paid + free) entry ledger
+model Draw {
+  id                   String       @id @default(cuid())
+  giveawayId           String
+  status               DrawStatus   @default(COMPLETED)
+  method               String
+  totalTickets         Int
+  eligibleParticipants Int
+  excludedEmails       String[]
+  ledgerHash           String
+  drawnBy              String
+  notes                String?
+  voidReason           String?
+  drawnAt              DateTime     @default(now())
+  giveaway             Giveaway     @relation(fields: [giveawayId], references: [id])
+  winners              DrawWinner[]
+
+  @@index([giveawayId, status])
+}
+
+model DrawWinner {
+  id           String           @id @default(cuid())
+  drawId       String
+  rank         Int
+  ticketNumber Int
+  entryId      String
   email        String
-  address1     String?
-  address2     String?
-  city         String?
-  region       String?
-  postalCode   String?
-  country      String?  @default("US")
-  skillAnswer  String?
-  status       String   @default("pending")
+  fullName     String?
+  source       EntrySource
+  entryCount   Int
+  status       DrawWinnerStatus @default(SELECTED)
+  skillPassed  Boolean?
   notes        String?
-  createdAt    DateTime @default(now())
-  processedAt  DateTime?
-  giveaway     Giveaway @relation(fields: [giveawayId], references: [id])
-  user         User?    @relation(fields: [userId], references: [id])
-  entries      Entry[]
+  updatedAt    DateTime         @updatedAt
+  draw         Draw             @relation(fields: [drawId], references: [id], onDelete: Cascade)
+
+  @@unique([drawId, rank])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorEmail String
+  action     String
+  targetType String?
+  targetId   String?
+  detail     String?  @db.Text
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
 }
 
 model SiteSetting {

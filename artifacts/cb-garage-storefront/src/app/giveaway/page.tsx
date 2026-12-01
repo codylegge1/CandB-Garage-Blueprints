@@ -11,11 +11,30 @@ import { btnCls } from "@/lib/styles";
 export default async function GiveawayPage() {
   const giveaway = await getActiveGiveaway();
   if (!giveaway) {
-    return <PageHero eyebrow="Giveaway" title="No active giveaway" sub="Check back soon." />;
+    const drawn = await prisma.giveaway.findFirst({
+      where: { status: "DRAWN", winnerName: { not: null } },
+      orderBy: { drawAt: "desc" },
+    });
+    return (
+      <>
+        <PageHero
+          eyebrow="Giveaway"
+          title={drawn ? `${drawn.code} winner announced` : "No active giveaway"}
+          sub={drawn ? `${drawn.winnerName}${drawn.winnerTown ? ` · ${drawn.winnerTown}` : ""} — ${drawn.vehicle}` : "Check back soon."}
+          image={drawn?.image}
+        />
+        <div className="mx-auto max-w-3xl px-5 py-12">
+          <ComplianceNote />
+          <Link href="/winners" className={`${btnCls("ghost")} mt-8`}>
+            Past winners
+          </Link>
+        </div>
+      </>
+    );
   }
 
   const [entryAgg, products] = await Promise.all([
-    prisma.entry.aggregate({ where: { giveawayId: giveaway.id }, _sum: { quantity: true }, _count: true }),
+    prisma.entry.aggregate({ where: { giveawayId: giveaway.id, voidedAt: null }, _sum: { quantity: true }, _count: true }),
     prisma.product.findMany({
       where: { active: true, isQuickEntry: false, isMembership: false },
       take: 6,

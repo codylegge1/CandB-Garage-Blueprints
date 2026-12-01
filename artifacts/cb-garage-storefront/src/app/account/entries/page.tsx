@@ -19,9 +19,10 @@ export default async function MyEntriesPage() {
     orderBy: { createdAt: "desc" },
     include: { giveaway: true },
   });
-  const total = entries.reduce((s, e) => s + e.quantity, 0);
-  const free = entries.filter((e) => e.source === "AMOE_FORM" || e.source === "AMOE_MAIL");
-  const paid = entries.filter((e) => !free.includes(e));
+  const live = entries.filter((e) => !e.voidedAt);
+  const total = live.reduce((s, e) => s + e.quantity, 0);
+  const free = live.filter((e) => e.source === "AMOE_FORM" || e.source === "AMOE_MAIL");
+  const paid = live.filter((e) => !free.includes(e));
 
   return (
     <>
@@ -59,7 +60,10 @@ export default async function MyEntriesPage() {
         </div>
         <ul className="divide-y divide-border">
           {entries.map((e) => (
-            <li key={e.id} className="flex flex-wrap items-center justify-between gap-3 py-4">
+            <li
+              key={e.id}
+              className={`flex flex-wrap items-center justify-between gap-3 py-4 ${e.voidedAt ? "opacity-50" : ""}`}
+            >
               <div>
                 <p className="font-semibold">
                   +{e.quantity} · {e.source}
@@ -68,6 +72,7 @@ export default async function MyEntriesPage() {
                   {e.giveaway.code} ·{" "}
                   {e.createdAt.toLocaleString("en-CA", { timeZone: "America/St_Johns" })} NST
                   {e.note ? ` · ${e.note}` : ""}
+                  {e.voidedAt ? ` · VOIDED${e.voidReason ? `: ${e.voidReason}` : ""}` : ""}
                 </p>
               </div>
               {(e.source === "AMOE_FORM" || e.source === "AMOE_MAIL") && (
