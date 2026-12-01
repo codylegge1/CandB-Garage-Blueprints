@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'wouter';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { QGMark } from './brand';
+import { ModelScopeNotice } from './model-scope';
 
 const NAV = [['/', 'Overview'], ['/automotive', 'Automotive'], ['/marketplace', 'Marketplace'], ['/brand', 'Brand'], ['/design-system', 'System'], ['/flows', 'Flows'], ['/viewer', 'Viewer'], ['/dashboards', 'Dashboards'], ['/research', 'Research'], ['/documents', 'Documents']];
 
@@ -21,7 +22,7 @@ export function PortalShell({ children }: { children: ReactNode }) {
         </div>
         {open && <nav className="lg:hidden grid px-5 pb-4 rise">{NAV.map(([h, l]) => <Link key={h} href={h} onClick={() => setOpen(false)} className="py-2 font-display font-black uppercase text-2xl">{l}</Link>)}</nav>}
       </header>
-      <main key={loc} className="rise">{children}</main>
+      <main key={loc} className="rise"><ModelScopeNotice />{children}</main>
       <footer className="border-t border-ink/10 px-5 lg:px-10 py-8 flex flex-wrap gap-4 justify-between text-[11px] font-mono uppercase tracking-wider text-ink/50">
         <span>Prepared by QuickGrowth.AI for C&amp;B Garage Custom Builds</span>
         <span>Design prototype · all metrics, reviews, listings are demo data · no development pricing</span>

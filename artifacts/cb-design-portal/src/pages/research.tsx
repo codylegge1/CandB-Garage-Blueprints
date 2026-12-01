@@ -1,6 +1,8 @@
 import { ExternalLink, Eye, Lightbulb, FileDown } from 'lucide-react';
 import { PortalShell, PageHead, Eyebrow, base } from '@/components/portal';
 import { RESEARCH, RESEARCH_DATE, RESEARCH_LIMITS, RESEARCH_REPORT } from '@/data/content';
+import { REFERENCE_REVIEW } from '@/data/product-roles';
+import { ProductRoleMatrix } from '@/components/model-scope';
 
 const MATRIX = [
   ['Geographic discovery', 'Location-based browsing common', 'Postal + km radius', 'Province → city → radius, with pickup/ship toggle'],
@@ -16,7 +18,15 @@ const MATRIX = [
 export default function Research() {
   return (
     <PortalShell>
-      <PageHead k={`Competitor research · verified ${RESEARCH_DATE}`} title={<>What we <span className="text-copper">saw.</span><br />What we think.</>} lede="Observations are what was publicly visible. Hypotheses are design proposals requiring validation. No conversion or traffic figures are claimed." />
+      <PageHead k={`Reference review · accessed ${RESEARCH_DATE}`} title={<>What the references<br /><span className="text-copper">actually advertise.</span></>} lede="The entry-led Cerberus presentation and numbered community allocations are acknowledged here. Observation is not implementation, financial verification or legal approval. The client’s intended model is distinct from the retained alternative screens." />
+      <section id="reference-review" className="px-5 lg:px-10 pt-10" data-testid="section-reference-review">
+        <Eyebrow>Client screenshots + public-page review · v1.2</Eyebrow>
+        <div className="grid lg:grid-cols-2 gap-4 mt-5">{REFERENCE_REVIEW.map(item=><article key={item.title} className="p-6 border border-ink/15 rounded-sm bg-paper">
+          <h2 className="font-display font-black uppercase text-2xl">{item.title}</h2><p className="text-sm mt-3">{item.evidence}</p><p className="mt-3 text-xs text-ink/60">{item.status}</p>
+          {item.url && <a className="mt-4 inline-flex gap-2 items-center text-xs text-boreal underline" href={item.url} target="_blank" rel="noreferrer">Public source<ExternalLink size={12} /></a>}
+        </article>)}</div>
+        <p className="mt-5 text-sm text-ink/70">Review scope: descriptive reference findings and role corrections only. No entry-allocation formulas, paid-pack checkout, spot reservation/purchase or draw-selection tools are specified. Client-provided participant names and faces are not republished.</p>
+      </section>
       <section className="px-5 lg:px-10 py-12 grid md:grid-cols-2 gap-4">
         {RESEARCH.map((r) => (
           <article key={r.url} className="border border-ink/15 rounded-sm bg-paper p-6" data-testid={`card-research-${r.name}`}>
@@ -35,12 +45,13 @@ export default function Research() {
       </section>
       <section className="px-5 lg:px-10 pb-12" data-testid="section-operating-model">
         <Eyebrow>Operating model · observed vs proposed</Eyebrow>
-        <h2 className="font-display font-black uppercase text-4xl md:text-5xl mt-2">How C&amp;B would actually run.</h2>
+        <h2 className="font-display font-black uppercase text-4xl md:text-5xl mt-2">Reference intent vs retained alternatives.</h2>
         <div className="grid lg:grid-cols-3 gap-4 mt-6">
-          {[['Observed elsewhere', 'Cerberus publicly pairs merchandise with promotion navigation and advertised entry offers. Vendor stories describe giveaway and Shopify inventory tooling. None of this includes audited revenue or profit, and none of it is copied.', 'border-ink/20'], ['Proposed for the store', 'Merchandise sold on its own merits. A community build shown as a vehicle story. If approved, one free-entry path for everyone; purchases never add entries or improve chances. Rules draft pending professional review; no-purchase alone is not legal approval.', 'border-copper'], ['Proposed for the marketplace', 'Fixed-price listings, admin approval before public, stated delivery cost and covered areas, buyer or seller transport responsibility, known total before tax or clearly unquoted transport. Community-group practices described by the client were not verified.', 'border-boreal']].map(([t, d, c]) => <div key={t} className={`border-t-4 ${c} bg-paper border-x border-b border-x-ink/10 border-b-ink/10 p-6 rounded-sm`}><div className="font-display font-black uppercase text-2xl">{t}</div><p className="text-sm text-ink/70 mt-2">{d}</p></div>)}
+          {[['Reference / client intent', 'Cerberus advertises purchase-linked entries, quick-entry offers and memberships. The client describes marketplace listings selling numbered paid spots. These are distinct from the alternative demos; no audited financial results or independently verified group operating procedures were established.', 'border-ink/20'], ['Retained automotive alternative', 'The existing sample screens sell merchandise independently and demonstrate a separate free-entry acknowledgement. They do not implement purchase-linked benefits or represent the client’s requested raffle system. C&B remains the only merchant in this product.', 'border-copper'], ['Retained marketplace alternative', 'The existing sample screens use fixed prices, administrator approval and delivery disclosures. They are not a paid-spot marketplace. Buyer, independent-seller and platform-admin responsibilities are now explicit.', 'border-boreal']].map(([t, d, c]) => <div key={t} className={`border-t-4 ${c} bg-paper border-x border-b border-x-ink/10 border-b-ink/10 p-6 rounded-sm`}><div className="font-display font-black uppercase text-2xl">{t}</div><p className="text-sm text-ink/70 mt-2">{d}</p></div>)}
         </div>
         <a href={`${base}${RESEARCH_REPORT}`} data-testid="link-research-report" className="mt-6 inline-flex items-center gap-2 h-12 px-6 bg-ink text-bone rounded-sm uppercase tracking-[0.1em] text-[12px] font-semibold hover:bg-copper transition-colors"><FileDown size={16} />Download full reference research report</a>
       </section>
+      <section className="px-5 lg:px-10 pb-12 grid xl:grid-cols-2 gap-6"><ProductRoleMatrix product="store" /><ProductRoleMatrix product="market" /></section>
       <section className="px-5 lg:px-10 pb-16"><div className="bg-ink text-bone rounded-sm p-8"><Eyebrow className="text-copper-soft">Research limits</Eyebrow><ul className="mt-4 grid md:grid-cols-2 gap-3 text-sm text-bone/80">{RESEARCH_LIMITS.map((l) => <li key={l} className="flex gap-2"><span className="text-copper">—</span>{l}</li>)}</ul></div></section>
     </PortalShell>
   );

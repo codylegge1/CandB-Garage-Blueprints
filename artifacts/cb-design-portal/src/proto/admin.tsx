@@ -29,6 +29,11 @@ export function AdminApp({ business, initial = 'overview' }: { business: 'store'
           <DemoTag className="hidden sm:inline-flex">Illustrative demonstration data</DemoTag>
           <div className="ml-auto flex items-center gap-3"><div className="hidden md:flex items-center gap-2 h-9 px-3 rounded-md border border-ink/15 bg-paper"><Search size={14} className="text-ink/40" /><input placeholder="Search…" className="bg-transparent outline-none text-sm w-40" /></div><Bell size={18} /><span className="w-8 h-8 rounded-full grid place-items-center text-paper text-xs font-semibold" style={{ background: accent }}>CB</span></div>
         </header>
+        <div data-testid="admin-role-boundary" className="px-4 md:px-6 py-3 text-[12px] border-b border-ink/15 bg-paper">
+          <strong>{business === 'store' ? 'Company-only administration' : 'Marketplace platform administration'}</strong>
+          {' · '}{business === 'store' ? 'C&B is the sole merchant. Internal staff manage catalogue, inventory and orders; no external seller accounts.' : 'Buyers and independent sellers have separate responsibilities. Administrators review listings; sellers cannot approve their own posts.'}
+          <span className="block text-ink/60 mt-1">Local dashboard concept, not a connected backend. Paid-entry/spot purchase and winner-selection systems are not implemented.</span>
+        </div>
         <div key={mod} className="p-4 md:p-6 rise flex-1">{business === 'store' ? <StoreModule mod={mod} accent={accent} /> : <MarketModule mod={mod} accent={accent} />}</div>
       </main>
     </div>

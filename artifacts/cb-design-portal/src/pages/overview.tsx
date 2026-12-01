@@ -13,7 +13,7 @@ export default function Overview() {
           <div>
             <div className="flex flex-wrap gap-2 items-center"><Eyebrow>Client presentation · Dec 2026</Eyebrow><DemoTag className="text-ink">For approval</DemoTag></div>
             <h1 className="font-display font-black uppercase leading-[0.82] mt-4 text-[64px] sm:text-[96px] xl:text-[132px]">One garage.<br /><span className="text-copper">Two</span> products.</h1>
-            <p className="text-lg text-ink/70 mt-6 max-w-xl">A design blueprint for <strong className="text-ink">C&amp;B Garage Custom Builds</strong> — a Canadian custom-vehicle community where ambitious builds and original merchandise belong together, plus a separate, admin-reviewed fixed-price marketplace. One identity, one design system.</p>
+            <p className="text-lg text-ink/70 mt-6 max-w-xl">A role-corrected design review for <strong className="text-ink">C&amp;B Garage Custom Builds</strong>. The company is the only automotive seller; the marketplace has buyers, independent sellers and admins. Research documents the requested entry-led references. Existing transaction screens remain clearly identified alternatives.</p>
             <div className="flex flex-wrap gap-3 mt-8">
               <Link href="/viewer" data-testid="button-open-viewer" className="inline-flex items-center gap-2 h-12 px-6 bg-ink text-bone font-semibold uppercase tracking-[0.1em] text-[12px] rounded-sm hover:bg-copper transition-colors">Open the prototypes<ArrowRight size={16} /></Link>
               <Link href="/documents" className="inline-flex items-center gap-2 h-12 px-6 border border-ink/30 font-semibold uppercase tracking-[0.1em] text-[12px] rounded-sm hover:border-copper transition-colors"><FileDown size={16} />Blueprints (PDF)</Link>

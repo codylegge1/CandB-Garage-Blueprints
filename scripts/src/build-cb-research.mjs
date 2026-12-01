@@ -33,6 +33,9 @@ const entries = [
   ['wcag22','W3C WCAG 2.2 Recommendation: snippet identity only','https://www.w3.org/TR/WCAG22/?ce=20261019closer','canada-guidance-snippets.md',1,'2024-12-12'],
   ['drip-pricing','Competition Bureau: drip pricing','https://competition-bureau.canada.ca/en/deceptive-marketing-practices/drip-pricing','canada-guidance-04-drip-pricing.md',1,'2026-08-24'],
   ['consumer-fees','Office of Consumer Affairs: junk fees','https://ised-isde.canada.ca/site/office-consumer-affairs/en/business-practices-and-consumer-concerns/junk-fees','canada-guidance-snippets.md',1],
+  ['members-review','Cerberus Members page: recurring advertised benefits','https://www.cerberuscollective.com/pages/members','role-review-01.md',3],
+  ['quick-entries-review','Cerberus Quick Entries collection: advertised one-time packs','https://www.cerberuscollective.com/collections/quickentries','role-review-02.md',3],
+  ['ccg9-rules-review','Cerberus CCG9 published rules: stated terms, not compliance verification','https://www.cerberuscollective.com/pages/contest-rules-ccg9','role-review-03.md',3],
 ];
 
 const registry = entries.map(([key,title,url,file,tier,publicationDate])=>({
@@ -101,7 +104,7 @@ for(const line of lines){
 flush();
 const document=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>C&amp;B Reference Review · QuickGrowth.AI</title><style>
 :root{color-scheme:light}*{box-sizing:border-box}body{margin:0;color:#202824;background:#f2f0e9;font:17px/1.75 system-ui,-apple-system,sans-serif}header{background:#172522;color:#f6f4eb;padding:28px max(5vw,20px)}header b{font-size:22px}header span{display:block;font-size:13px;opacity:.8}main{max-width:1060px;margin:auto;padding:45px 25px 90px}h1{font-size:clamp(32px,5vw,52px);letter-spacing:-1.5px;line-height:1.13}h2{font-size:29px;margin-top:55px;border-top:1px solid #c7ccc3;padding-top:25px;line-height:1.3}h3{font-size:22px;line-height:1.4;margin-top:35px}p{margin:17px 0}a{color:#844322;overflow-wrap:anywhere;text-underline-offset:3px}.cite{font-size:.8em;white-space:nowrap;font-weight:700}table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}th,td{padding:16px;border:1px solid #d5d9cf;text-align:left;vertical-align:top}th{background:#1e3931;color:#fff}.table-scroll{overflow-x:auto}code{font-size:.85em;background:#e2e5dc;padding:2px 5px}.source{font-size:13px;line-height:1.6}footer{border-top:1px solid #c7ccc3;padding:25px;font-size:13px;text-align:center}@media print{body{background:white}h2,h3{break-after:avoid}tr{break-inside:avoid}header{padding:10px}main{padding:5px}a{color:#202824}}
-</style></head><body><header><b>QuickGrowth.AI / C&amp;B Garage Custom Builds</b><span>Public-reference research · Version 1.1 · Concept review only</span></header><main>${html}</main><footer>Design recommendations are not legal advice or authorization. No paid-entry systems are specified.</footer></body></html>`;
+</style></head><body><header><b>QuickGrowth.AI / C&amp;B Garage Custom Builds</b><span>Reference and role review · Version 1.2 · Existing transaction screens are alternatives</span></header><main>${html}</main><footer>Descriptive reference review is not implementation, legal advice or authorization. No paid-entry systems are specified.</footer></body></html>`;
 await fs.mkdir('artifacts/cb-design-portal/public/documents',{recursive:true});
 await fs.writeFile('artifacts/cb-design-portal/public/documents/cb-reference-research.html',document);
 console.log(`Rendered research report with ${used.length} verified citation keys and self-contained HTML.`);

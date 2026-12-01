@@ -317,5 +317,38 @@
     "evidencePath": "research/sources/canada-guidance-snippets.md",
     "evidenceType": "search snippet",
     "qualification": "Government or standards guidance; applicability requires context"
+  },
+  {
+    "key": "members-review",
+    "title": "Cerberus Members page: recurring advertised benefits",
+    "url": "https://www.cerberuscollective.com/pages/members",
+    "tier": 3,
+    "publicationDate": "Not stated in retrieved evidence",
+    "accessed": "2026-12-01",
+    "evidencePath": "research/sources/role-review-01.md",
+    "evidenceType": "fetched page",
+    "qualification": "First-party or vendor statement; not independent performance evidence"
+  },
+  {
+    "key": "quick-entries-review",
+    "title": "Cerberus Quick Entries collection: advertised one-time packs",
+    "url": "https://www.cerberuscollective.com/collections/quickentries",
+    "tier": 3,
+    "publicationDate": "Not stated in retrieved evidence",
+    "accessed": "2026-12-01",
+    "evidencePath": "research/sources/role-review-02.md",
+    "evidenceType": "fetched page",
+    "qualification": "First-party or vendor statement; not independent performance evidence"
+  },
+  {
+    "key": "ccg9-rules-review",
+    "title": "Cerberus CCG9 published rules: stated terms, not compliance verification",
+    "url": "https://www.cerberuscollective.com/pages/contest-rules-ccg9",
+    "tier": 3,
+    "publicationDate": "Not stated in retrieved evidence",
+    "accessed": "2026-12-01",
+    "evidencePath": "research/sources/role-review-03.md",
+    "evidenceType": "fetched page",
+    "qualification": "First-party or vendor statement; not independent performance evidence"
   }
 ]

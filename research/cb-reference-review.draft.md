@@ -1,8 +1,10 @@
-# C&B Garage Custom Builds: Reference Review and Revised Product Direction
+# C&B Garage Custom Builds: Reference Review and Corrected Product Roles
 
 **Research Date:** 1 December 2026  
-**Depth:** Deep, bounded to public evidence and the agreed permitted concepts  
+**Depth:** Deep public-evidence snapshot with a focused reference/role correction  
 **Sources Consulted:** rendered from the verified registry
+
+**Version 1.2 scope correction:** The client’s intended automotive model links purchases to giveaway entries and includes packs/memberships; their intended marketplace sells paid numbered spots. The retained independent-merchandise/free-entry and fixed-price interfaces are alternatives, not that requested operating model. This update supplies a neutral reference review and corrects roles only. It does not implement or specify paid-chance transactions or winner selection.
 
 ## Executive Summary
 
@@ -10,11 +12,51 @@ Cerberus Collective is not presented publicly as a conventional apparel store al
 
 Its public subscription offering and a giveaway-software vendor's case study describe paid products, memberships and entry-related promotional benefits. These are evidence of what is advertised and what a supplier claims, not independently verified sales, revenue, profit, customer retention or legal compliance. The research did not identify audited financial statements. A government page about obtaining corporate records is a route to further due diligence, not a financial disclosure about this company. [@cerberus-subscription] [@giveaway-vendor] [@registry-guidance]
 
-The revised C&B presentation therefore takes the reference seriously without claiming to reproduce its operating model. The user-approved direction is an automotive merchandise business with a separate **free-entry vehicle-giveaway concept, with no purchase advantage**, alongside an **administrator-approved fixed-price marketplace with clear delivery costs**. This is a design decision for the prototype, not a conclusion that a real promotion is lawful. Canadian public guidance supports prominent disclosures, meaningful consent and clear pricing, but the applicable structure and jurisdictions still need qualified review. [@contest-guidance] [@opc-consent] [@drip-pricing]
+The client clarified that purchase-linked entries and paid-spot listings are central to their intended model. The latest agreed work is **neutral reference review and role correction**, not implementation of those transactions. The existing free-entry and fixed-price screens remain labelled alternative mockups. Canadian disclosure, privacy and pricing guidance is contextual evidence, not legal approval of either the reference or a C&B launch. [@contest-guidance] [@opc-consent] [@drip-pricing]
+
+## Reference Clarification and Role Architecture
+
+### What the supplied Cerberus images and public pages establish
+
+The client's homepage screenshot presents a vehicle promotion as the primary destination, with promotional entry language and Rules, Winners and My Entries navigation. The merchandise screenshot shows entry-award labels beside products; the quick-entry and membership screenshots show two separately advertised offer categories. They confirm that the reference is entry-led, not simply a retail brand with an unrelated free-entry page. These are observations of advertising; no purchase or account testing was performed. [@cerberus-home] [@quick-entries-review] [@members-review]
+
+The current public Quick Entries collection corroborates that packs are advertised, and the Members page corroborates recurring entry benefits and store discounts. The report does not translate those offers into a C&B pricing schedule, entry formula, subscription-billing specification or purchase funnel. Promotional values can change between pages and captures, so exact quantities are not presented as a stable operating contract. [@quick-entries-review] [@members-review]
+
+The linked CCG9 rules include no-purchase/no-improved-chances wording and also describe qualifying purchases as an entry route. Both parts matter when describing the reference. A promotional multiplier, a rule statement and actual treatment of participants are different evidence questions. No conclusion is made that the published terms prove legal compliance, how equal treatment works in practice or that another operator can reuse the model. This is a descriptive finding, not instructions to administer a paid chance system. [@ccg9-rules-review]
+
+| Evidence | Supported observation | Not established |
+|---|---|---|
+| Cerberus homepage/product screenshots and public store | Vehicle promotion and merchandise entry labels are prominent. [@cerberus-home] [@cerberus-product] | Real entries awarded, transactions, chances or commercial performance. |
+| Quick-entry screenshot and collection | Separately priced entry-oriented packs are advertised. [@quick-entries-review] | Fulfilled purchases, allocation logic or a C&B implementation design. |
+| Membership screenshot and Members page | Recurring entry benefits and store discounts are advertised. [@members-review] | Actual subscriptions, cancellations, retention or billing quality. |
+| CCG9 published rules | Stated no-purchase wording and a qualifying-purchase entry route coexist in the published text. [@ccg9-rules-review] | Operational compliance, equal treatment, independent audit or launch authorization. |
+
+### What the supplied Western Waffles image establishes
+
+The client-provided image shows a post with numbered participant allocations, comments requesting particular/random numbers, and a visible “FULL” comment. It is now evidence of the visible allocation-style presentation, unlike the earlier search-only record. The client describes the intended listings as selling spots for a stated price.
+
+The supplied image does not itself show the relevant price, complete listing terms, payment records, moderation rule, shipping obligation or winner-selection method. It is not independent verification of the group's identity, current policies or actual operation. Participant names and faces are deliberately not republished in the portal or PDFs. General Meta documentation remains evidence only of Meta's tools, not this group's procedures. [@meta-visibility] [@meta-admin]
+
+The five client-provided screenshots were reviewed as user-supplied visual evidence, not counted as independently authenticated public sources. Their filenames are retained in the project evidence record. No attempt was made to join a group, authenticate to Facebook or bypass access controls.
+
+### Corrected roles for the two C&B products
+
+| Product / role | Responsibility in the design architecture | Boundary |
+|---|---|---|
+| Automotive customer | Browse company products, manage their own sample cart/orders and request support. | No seller onboarding, catalogue authoring or staff access. |
+| Automotive company staff | Maintain C&B catalogue, inventory, company orders, fulfilment, editorial content and support. | Internal operators; C&B Garage Custom Builds is the sole merchant. |
+| Automotive administrator | Manage company/staff settings and oversee operations. | No independent merchant accounts in this product. |
+| Marketplace buyer | Browse available listings, save items and make their own enquiries. | No edits to seller content or publication approval. |
+| Marketplace independent seller | Own draft/listing content, delivery information, review submissions and buyer enquiries. | Cannot approve their own posts or manage another seller's records. |
+| Marketplace administrator | Review listings, record reasons, handle reports and manage platform policy/staff permissions. | Separate from seller ownership; production authority must be server-enforced. |
+
+These are client-defined product responsibilities, not findings about Cerberus or the Facebook group. A marketplace account might act as both buyer and seller, but capabilities and record ownership remain distinct. The role correction is shown in both console concepts and the presentation's role matrices.
+
+The current admin dashboards are local front-end concepts with sample records. They are not connected backends, authenticated staff accounts or a production permission system. A future ordinary account service would need identity, ownership checks, staff access controls and audit records, but those are not implemented by this update. No paid-entry ledger, paid-spot checkout, allocation engine or winner-selection service is designed here.
 
 ## Background
 
-The original C&B brief asked for design-only web, mobile and administrative concepts. A subsequent request described purchase-linked entries and paid numbered marketplace slots. After scope clarification, the user expressly chose research and revision of the permitted alternatives. The report distinguishes four things throughout: what the reference visibly publishes, what vendors assert about it, what the user described, and what C&B proposes.
+The original C&B brief asked for design-only web, mobile and administrative concepts. A subsequent request described purchase-linked entries and paid numbered marketplace slots. An earlier revision used alternative free-entry/fixed-price concepts. The client then clarified that these did not represent their intended business. The current accepted scope is reference review and role correction. The report distinguishes reference observations, vendor claims, client intent and retained alternative recommendations.
 
 The research used public web searches, fetched pages, indexed official snippets and a rendered desktop reference screenshot. No purchase, live entry, account login, group membership, payment or private analytics access was attempted. Company pages are strong evidence of their displayed wording but weak evidence of commercial effectiveness. A vendor customer story is not independent corroboration simply because it is hosted outside the merchant's domain. The source registry preserves those distinctions.
 
@@ -22,7 +64,9 @@ The named Facebook URL was treated as an exact identifier, not as permission to 
 
 The intended audience is the C&B client and future product/operations team. The purpose is to improve a presentation and clarify decisions, not to conduct acquisition due diligence, certify a competitor or establish a real promotion's terms. Where a record could not be verified, the limitation is part of the finding.
 
-## Key Findings
+## Retained Alternative Design Findings
+
+The following findings preserve the earlier design analysis. Any free-entry, independent-merchandise or fixed-price recommendation is an alternative—not a representation of the client's requested paid-entry business.
 
 ### 1. The visual reference is vehicle-led, with a conventional retail foundation
 
@@ -151,13 +195,15 @@ The exact Facebook group's identity, visibility, rules and actual operation were
 
 No production checkout, paid promotion, membership account, native app binary, mobile reference rendering or assistive-technology audit was tested. The report is not legal advice, a contest authorization, a complete provincial/territorial review or a determination that free entry makes a promotion compliant. Sources that support only an organization's own statement are intentionally identified as single-source observations.
 
-## Recommendations
+## Retained Alternative Recommendations
+
+The following recommendations document the earlier alternative presentation. They are not the client's requested paid-entry model and must not be represented as its implementation. The current revision changes reference interpretation, role boundaries and scope labelling only.
 
 Revise the automotive presentation around original build storytelling, independent merchandise and a separate, prominently labelled free-entry vehicle concept. Keep every merchandise price attached to an actual sample product rather than a chance; show no purchase advantage at the product, cart and confirmation touchpoints. Use concept build stories rather than fabricated winner testimonials. Proposed disclosures and delivery responsibilities should be accessible before any demo acknowledgement.
 
 Revise the marketplace into an approval-gated community catalogue. Demonstrate draft, pending, approved and rejected states across seller, administrator and public views. Prevent pending/rejected listings from appearing as available. Capture known delivery amounts or an explicit unquoted transport state, and present the buyer's known total honestly. Require re-review after substantive listing edits.
 
-Before any live launch, obtain qualified review of the actual promotion, eligibility, marketing, privacy, vehicle and consumer arrangements; provide real catalogue and operational policies; and validate both journeys with representative customers. The PDFs should include fresh interface captures and this evidence trail, not merely new narrative over old screenshots. These recommendations implement the agreed permitted scope and do not provide instructions for paid draws, entry packs, numbered slots or random winner selection.
+Before any live launch, obtain qualified review of the actual promotion, eligibility, marketing, privacy, vehicle and consumer arrangements; provide real catalogue and operational policies; and validate the actual proposed experience with representative customers. The PDFs include fresh captures and this evidence trail. The retained alternative recommendations are not implementation of the client's intended model and provide no instructions for paid draws, entry packs, numbered slots or random winner selection.
 
 ## Sources
 

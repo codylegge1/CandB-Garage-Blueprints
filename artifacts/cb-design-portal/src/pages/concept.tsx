@@ -7,7 +7,7 @@ const DATA = {
   store: {
     k: 'Business one · Automotive e-commerce',
     title: <>C&amp;B Garage <span className="text-copper">Store</span></>,
-    lede: 'A custom-vehicle community with a store attached. Builds lead with full-bleed vehicle stories; merchandise is sold independently; a free-entry giveaway concept sits apart from checkout with no purchase requirement or advantage.',
+    lede: 'Role correction: C&B Garage Custom Builds is the sole seller; customers shop the company catalogue and internal staff manage operations. The retained independent-merchandise/free-entry screens are alternative mockups, not the purchase-linked entry model described by the client.',
     audience: ['Truck owners and off-road crews', 'Motorsport and tuner communities', 'Customers commissioning custom parts', 'Brand fans buying apparel and goods'],
     ia: [['Shop', ['Apparel', 'Parts', 'Accessories', 'Search & filter', 'Product detail']], ['Builds', ['Build gallery (concept renders)', 'Giveaway concept', 'Free entry (demo)', 'Proposed rules', 'Build journal']], ['Account', ['Orders', 'Tracking', 'Saved', 'Notifications']], ['Help', ['Support', 'FAQ', 'Shipping & returns', 'Privacy & legal']]],
     web: ['home', 'giveaway', 'free-entry', 'giveaway-info', 'build-gallery', 'shop', 'parts', 'product', 'cart', 'checkout', 'tracking', 'account', 'journal', 'about', 'support', 'faq', 'shipping', 'legal', 'login', 'saved'],
@@ -18,7 +18,7 @@ const DATA = {
   market: {
     k: 'Business two · Canadian marketplace',
     title: <>C&amp;B <span className="text-boreal">Marketplace</span></>,
-    lede: 'Fixed-price community buying and selling from St. John’s to Whitehorse. Every listing is admin-approved before it is public, with stated delivery costs or clearly unquoted transport. Proposed sub-name pending approval; visually tied to the parent badge, tuned lighter and calmer for trust.',
+    lede: 'Role correction: this product has buyers, independent sellers and platform administrators. The client’s paid-spot listing model is documented in Research, not implemented. The retained fixed-price screens demonstrate an alternative approval and delivery-information workflow only.',
     audience: ['Private sellers moving vehicles, sleds and trailers', 'Rural and northern buyers needing ship-or-pickup clarity', 'Small dealers and garages', 'Parts hunters and collectors'],
     ia: [['Explore', ['Categories', 'Search results', 'Province & city', 'Listing / vehicle detail', 'Seller profile']], ['Sell', ['Create listing', 'Delivery & transport', 'Preview + submit for review', 'Drafts / pending / rejected', 'Seller dashboard']], ['Messages', ['Conversations', 'In-chat safety hints', 'Report']], ['Trust', ['Safety centre', 'Help centre', 'Verification', 'Settings']]],
     web: ['home', 'browse', 'search', 'location', 'listing', 'vehicle', 'seller', 'sell', 'preview', 'manage', 'messages', 'report', 'safety', 'help', 'dashboard', 'settings', 'register', 'saved'],

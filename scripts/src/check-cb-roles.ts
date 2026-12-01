@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import { PRODUCT_ROLES, REFERENCE_REVIEW } from '../../artifacts/cb-design-portal/src/data/product-roles';
+import { STORE_SCREENS, MARKET_SCREENS, STORE_ADMIN, MARKET_ADMIN } from '../../artifacts/cb-design-portal/src/data/content';
+
+let checks=0;
+const check=(condition:unknown)=>{assert.ok(condition);checks++;};
+check(PRODUCT_ROLES.store.length===3);
+check(!PRODUCT_ROLES.store.some(r=>r.role.includes('Independent seller')));
+check(PRODUCT_ROLES.store.some(r=>r.boundary.includes('sole merchant')));
+check(PRODUCT_ROLES.market.some(r=>r.role==='Buyer'));
+check(PRODUCT_ROLES.market.some(r=>r.role==='Independent seller'));
+check(PRODUCT_ROLES.market.some(r=>r.role==='Marketplace administrator'));
+check(PRODUCT_ROLES.market.find(r=>r.role==='Independent seller')?.boundary.includes('Cannot approve their own'));
+check(!(STORE_SCREENS as readonly string[]).includes('sell'));
+check(!(STORE_SCREENS as readonly string[]).includes('manage'));
+check((MARKET_SCREENS as readonly string[]).includes('sell') && (MARKET_SCREENS as readonly string[]).includes('manage'));
+check(!STORE_ADMIN.includes('Sellers') && MARKET_ADMIN.includes('Sellers'));
+check(REFERENCE_REVIEW.length===5);
+check(REFERENCE_REVIEW.some(r=>r.url?.includes('/collections/quickentries')));
+check(REFERENCE_REVIEW.some(r=>r.url?.includes('/pages/members')));
+check(REFERENCE_REVIEW.some(r=>r.url?.includes('/pages/contest-rules-ccg9')));
+console.log(`PASS: ${checks} role-architecture/reference checks. These check presentation contracts, not production authorization.`);

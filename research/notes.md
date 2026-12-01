@@ -35,7 +35,7 @@
 
 Registry keys reference research/sources.json. Saved full pages and search snippets are the verification record.
 
-The final report cites 29 registry sources and is available as `research/cb-reference-review.md` and the self-contained HTML report in the portal’s Documents section. All citation keys were resolved mechanically; evidence paths were checked before rendering.
+Version 1.2 cites 32 public registry sources plus a separate review of five client-supplied screenshots. The update corrects company-only automotive selling versus marketplace buyer/seller/admin roles. Retained free-entry and fixed-price screens are alternatives, not the requested paid-entry model. The report is available as `research/cb-reference-review.md` and the self-contained HTML report in Documents. Citation keys and evidence paths are checked mechanically.
 
 ### Initial orientation
 
@@ -76,3 +76,6 @@ The final report cites 29 registry sources and is available as `research/cb-refe
 - **Limitations:** No audited financials, actual unit economics or fulfillment throughput identified; no estimates fabricated.
 - **Limitations:** Full WCAG standard fetch was rate-limited; accessible forms guidance reviewed, no conformance audit claimed.
 - **Freshness sweep:** Cerberus vendor case study surfaced again; no independently verified new financial disclosure found. Unrelated restaurant Waffle House news excluded.
+- **Client clarification:** Cerberus screenshots explicitly show merchandise entry awards, quick-entry packs and recurring membership benefits. Refreshed Members, Quick Entries and CCG9 rules pages were fetched. [@members-review] [@quick-entries-review] [@ccg9-rules-review]
+- **Client visual evidence:** Western Waffles image shows numbered allocations and number requests. Price, full rules, payment records and winner procedure remain unverified; participant identities are not republished.
+- **Current accepted scope:** neutral reference review and role corrections only. Do not claim the existing alternative transaction mockups implement the client's requested model.
