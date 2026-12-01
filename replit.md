@@ -4,6 +4,7 @@ Design blueprints (portal) plus a functional shop-to-enter storefront MVP.
 
 ## Run & Operate
 
+- **Replit:** the Run button starts the `Storefront` workflow (`scripts/storefront-replit.sh dev`): installs deps, applies migrations, seeds an empty DB, serves on port 3000. Required secrets: `DATABASE_URL` (Replit Postgres) and `AUTH_SECRET`; Stripe keys optional (demo checkout without them). Deployment builds and starts the storefront via the same script.
 - Storefront: `npm run storefront:dev` (Next.js on port 3000; install deps in `artifacts/cb-garage-storefront` first)
 - Storefront DB: `npm run storefront:db` (Prisma — requires Postgres + `DATABASE_URL`)
 - Design portal / API: `pnpm install` then `pnpm --filter @workspace/api-server run dev` (port 5000)
