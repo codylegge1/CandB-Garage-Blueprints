@@ -61,7 +61,7 @@ export const RESEARCH = [
   },
   {
     name: 'Cerberus — product page & cart', url: 'https://www.cerberuscollective.com/products/dog-head-hoodie', role: 'Product detail / cart reference',
-    observed: ['Front and back product photos, colour and size selection, size guide, quantity', 'Out-of-stock indicator and delivery estimate', 'Description and shipping content on the product page', 'Product text states packing in 2–3 business days while /policies/shipping-policy states 3–5 — an observed content inconsistency', 'Public empty /cart shows CAD subtotal, tax/shipping disclosure and terms acknowledgement'],
+    observed: ['Front and back product photos, colour and size selection, size guide, quantity', 'Out-of-stock indicator and delivery estimate', 'Description and shipping content on the product page', 'One product page viewed stated packing in 2–3 business days while the English /policies/shipping-policy page stated 3–5; wording may vary by locale/page (a French policy uses generic processing wording). Recorded as an observed copy variation, not a service failure', 'Public empty /cart shows CAD subtotal, tax/shipping disclosure and terms acknowledgement'],
     note: 'Checkout was not exercised. A guessed /pages/faq URL returned 404; their actual FAQ route was not located, so no claim is made that it is broken.',
     hypotheses: ['Single-sourcing shipping timelines from policy data would prevent conflicting copy (applied in C&B design system)'],
   },
@@ -95,19 +95,55 @@ export const RESEARCH = [
     hypotheses: ['A clear pickup-vs-ship choice per listing addresses remote and rural communities'],
   },
 ];
+RESEARCH.splice(1, 0, {
+  name: 'Cerberus — promotion-led home (third-party observation)', url: 'https://www.cerberuscollective.com/', role: 'Promotional model observation',
+  observed: ['Large full-bleed vehicle story in the first viewport', 'Prominent promotion navigation alongside product collections', 'Editorial uppercase headlines and social proof', 'Publicly advertised membership and entry-pack style offers tied to purchases'],
+  note: 'Described only as a sourced third-party observation. No revenue, profit or conversion figures were verified; vendor case studies (e.g. giveaway or inventory app vendors) are unaudited marketing claims. C&B does not copy purchase-linked entry, paid slot or chance mechanics.',
+  hypotheses: ['A vehicle-story-led home can give the community real weight without tying it to merchandise sales', 'A free-entry concept fully separated from checkout keeps the brand energy while staying inside the approved scope'],
+});
+RESEARCH.push(
+  {
+    name: 'Competition Bureau — Promotional contests', url: 'https://competition-bureau.canada.ca/en/deceptive-marketing-practices/types-deceptive-marketing-practices/promotional-contests', role: 'Canadian regulator guidance',
+    observed: ['Material contest disclosures should be accessible without a purchase or providing personal information', 'Other federal, provincial and Criminal Code requirements may still apply'],
+    note: 'A no-purchase structure alone is not legal approval. All C&B giveaway content is a concept pending professional review.',
+    hypotheses: ['Publishing a plain-language rules draft before any entry step supports transparent review'],
+  },
+  {
+    name: 'OPC — Guidelines for obtaining meaningful consent', url: 'https://www.priv.gc.ca/en/privacy-topics/privacy-for-businesses/appropriate-handling-of-personal-information/collecting-personal-information-and-consent/consent/gl_omc_201805', role: 'Privacy regulator guidance',
+    observed: ['Purposes should be understandable to individuals', 'Individuals should have a meaningful choice for collection or uses not integral to the service'],
+    hypotheses: ['Marketing consent kept separate, optional and off by default in the free-entry flow'],
+  },
+  {
+    name: 'Competition Bureau — Drip pricing guidance', url: 'https://competition-bureau.canada.ca/en/deceptive-marketing-practices/drip-pricing', role: 'Price disclosure guidance',
+    observed: ['Headline prices should be attainable; known mandatory fees belong in the displayed price'],
+    note: 'Applied as a design principle only, not a compliance determination.',
+    hypotheses: ['Marketplace shows item + stated delivery = known total before tax, $0 for local pickup, and labels unquoted transport as not a fixed delivered total'],
+  },
+  {
+    name: 'Meta — Group admin tools (general)', url: 'https://www.facebook.com/help/436275657385753', role: 'Community moderation pattern',
+    observed: ['General help content describes admin tools such as post approval queues'],
+    note: 'General guidance only. The specific community group referenced by the client (Western Waffle House) could not be matched to verifiable public rules or identity; no claim is made about its rules, privacy setting or operating model.',
+    hypotheses: ['A pre-publication approval queue fits a trusted community marketplace'],
+  },
+);
+export const RESEARCH_REPORT = '/documents/cb-reference-research.html';
 export const RESEARCH_DATE = 'December 1, 2026';
 export const RESEARCH_LIMITS = [
   'Public pages only. No private analytics, accounts or transactions were tested.',
   'No conversion or traffic statistics are claimed for any competitor.',
   'Observations describe what was visible; hypotheses are design proposals requiring validation.',
   'Competitor imagery, text and branding were not copied. All imagery in this portal is original.',
+  'No competitor financials (revenue, profit, conversion) were verified. Vendor claims are treated as unaudited.',
+  'No access to private Facebook group rules. Operations described by the client were not independently verified.',
 ];
 
 export const ASSUMPTIONS = [
   'Both businesses operate under the C&B Garage Custom Builds parent brand.',
   '"C&B Marketplace" is a proposed sub-name pending client approval.',
   'English-first launch with French-ready string architecture (Quebec and federal bilingual contexts).',
-  'Fixed-price commerce only. Giveaways and raffle concepts are excluded pending independent Canadian legal review.',
+  'Merchandise is sold independently of any giveaway. A free-entry vehicle giveaway is shown as a concept only, with no purchase requirement and no purchase advantage, pending professional review.',
+  'Paid entries, entry packs, purchase-linked entries, chance multipliers, sellout-triggered draws and automated winner selection are excluded.',
+  'Marketplace listings are fixed-price and published only after administrator approval, with stated delivery costs or clearly unquoted transport.',
   'All metrics, reviews, users and listings shown are illustrative demonstration data.',
 ];
 
@@ -122,11 +158,15 @@ export const DELIVERABLES = [
   { k: '08', t: 'Design system', d: 'Tokens, type, components and states.', href: '/design-system' },
   { k: '09', t: 'Flows & architecture', d: 'Buyer, seller, order, moderation diagrams.', href: '/flows' },
   { k: '10', t: 'Competitor research', d: 'Sourced, dated, observations vs hypotheses.', href: '/research' },
-  { k: '11', t: 'PDF blueprints', d: 'Two client-ready design documents.', href: '/documents' },
+  { k: '11', t: 'PDF blueprints v1.1', d: 'Two client-ready design documents, revised scope.', href: '/documents' },
+  { k: '12', t: 'Free-entry build concept', d: 'Vehicle showcase, free entry, rules draft.', href: '/preview/store/giveaway' },
+  { k: '13', t: 'Listing approval loop', d: 'Seller submit, admin review, approved feed.', href: '/preview/market-admin/moderation-queue' },
 ];
 
 export const RECOMMENDATIONS = [
   'Lead the store with builds, not just merch — the workshop is the brand’s proof of authenticity.',
+  'Keep the community build and free-entry concept fully separate from checkout: no purchase required, no purchase advantage.',
+  'Publish marketplace listings only after admin approval, showing item price plus stated delivery as a known total before tax.',
   'Separate apparel sizing from parts fitment as distinct, structured data on product pages.',
   'Put marketplace safety guidance inside the flow (messages, meet-up, payment) rather than a separate page only.',
   'VIN-first vehicle listings with a manual fallback and metric (km) specifications.',
@@ -135,11 +175,11 @@ export const RECOMMENDATIONS = [
 ];
 
 export const BLUEPRINT_OUTLINES = {
-  automotive: ['Cover', 'Table of contents', 'Executive summary', 'Business concept', 'Target audience', 'Competitor research', 'Reference website evaluation', 'Strengths and weaknesses of existing retail interfaces', 'Recommended improvements', 'Brand identity and logo concepts', 'Colour and typography system', 'Website information architecture', 'Homepage design', 'Product discovery experience', 'Product detail layouts', 'Shopping cart and checkout concepts', 'Mobile application designs', 'Customer account designs', 'Administration dashboard designs', 'Responsive design strategy', 'Accessibility and usability considerations', 'Recommended technical architecture', 'Future development roadmap', 'Regulatory dependencies and excluded functionality', 'Final recommendations'],
-  marketplace: ['Cover', 'Table of contents', 'Executive summary', 'Business concept', 'Canadian market overview', 'Competitor analysis', 'Target audience', 'Brand identity', 'Marketplace information architecture', 'Website design', 'Mobile application design', 'Search and discovery', 'Category structure', 'Listing detail interfaces', 'Seller experience', 'Buyer experience', 'Customer communication', 'User verification and marketplace safety', 'Administration dashboard', 'Canadian localization requirements', 'Accessibility considerations', 'Recommended technical architecture', 'Future development roadmap', 'Regulatory dependencies and excluded functionality', 'Final recommendations'],
+  automotive: ['Cover', 'Table of contents', 'Executive summary', 'Business concept', 'Target audience', 'Competitor research', 'Reference website evaluation', 'Strengths and weaknesses of existing retail interfaces', 'Recommended improvements', 'Brand identity and logo concepts', 'Colour and typography system', 'Website information architecture', 'Homepage design', 'Product discovery experience', 'Product detail layouts', 'Shopping cart and checkout concepts', 'Community build and free-entry concept', 'Mobile application designs', 'Customer account designs', 'Administration dashboard designs', 'Responsive design strategy', 'Accessibility and usability considerations', 'Recommended technical architecture', 'Future development roadmap', 'Regulatory dependencies and permitted scope', 'Final recommendations'],
+  marketplace: ['Cover', 'Table of contents', 'Executive summary', 'Business concept', 'Canadian market overview', 'Competitor analysis', 'Target audience', 'Brand identity', 'Marketplace information architecture', 'Website design', 'Mobile application design', 'Search and discovery', 'Category structure', 'Listing detail interfaces', 'Seller experience', 'Listing approval and delivery disclosure', 'Buyer experience', 'Customer communication', 'User verification and marketplace safety', 'Administration dashboard', 'Canadian localization requirements', 'Accessibility considerations', 'Recommended technical architecture', 'Future development roadmap', 'Regulatory dependencies and permitted scope', 'Final recommendations'],
 };
 
-export const STORE_SCREENS = ['splash', 'onboarding', 'home', 'shop', 'apparel', 'parts', 'accessories', 'search', 'product', 'cart', 'checkout', 'confirmation', 'login', 'account', 'orders', 'tracking', 'saved', 'notifications', 'about', 'journal', 'support', 'faq', 'shipping', 'legal'] as const;
+export const STORE_SCREENS = ['splash', 'onboarding', 'home', 'shop', 'apparel', 'parts', 'accessories', 'search', 'product', 'cart', 'checkout', 'confirmation', 'login', 'account', 'orders', 'tracking', 'saved', 'notifications', 'about', 'journal', 'support', 'faq', 'shipping', 'legal', 'giveaway', 'free-entry', 'giveaway-info', 'build-gallery'] as const;
 export const MARKET_SCREENS = ['splash', 'onboarding', 'register', 'home', 'browse', 'search', 'location', 'listing', 'vehicle', 'seller', 'saved', 'sell', 'preview', 'manage', 'messages', 'report', 'safety', 'help', 'notifications', 'profile', 'dashboard', 'settings'] as const;
 export const STORE_ADMIN = ['Overview', 'Sales analytics', 'Products', 'Inventory', 'Orders', 'Customers', 'Discounts', 'Homepage CMS', 'App content', 'Shipping', 'Support', 'Reports', 'Permissions', 'Settings'];
 export const MARKET_ADMIN = ['Overview', 'Users', 'Sellers', 'Listings', 'Categories', 'Reported', 'Moderation queue', 'Verification', 'Disputes', 'Support tickets', 'Content', 'Geography', 'Analytics', 'Permissions', 'Configuration'];

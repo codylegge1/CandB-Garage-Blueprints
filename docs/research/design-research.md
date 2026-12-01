@@ -1,5 +1,7 @@
 # C&B Garage Custom Builds — research record
 
+> Historical first-version notes. Superseded for the revised operating concept by `research/cb-reference-review.md` and the 29-source report in the portal’s Documents section. Version 1.1 includes a free-entry/no-purchase-advantage concept and connected fixed-price approval flows; no paid chances are implemented.
+
 Prepared by QuickGrowth.AI · 1 December 2026 · preliminary client-review concepts.
 
 ## Method and limits

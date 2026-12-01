@@ -19,10 +19,10 @@ const FLOWS: Record<string, { label: string; biz: 'store' | 'market' | 'market-a
     { id: 's2', t: 'Photos', d: 'Up to 6, cover selection', screen: 'sell' },
     { id: 's3', t: 'Vehicle?', d: 'VIN-first or manual fields', screen: 'sell', kind: 'decision' },
     { id: 's4', t: 'Price & location', d: 'CAD, postal (masked), pickup / ship', screen: 'sell' },
-    { id: 's5', t: 'Preview', d: 'Buyer view before publish', screen: 'preview' },
-    { id: 's6', t: 'Moderation', d: 'Automated + human review', screen: 'manage', kind: 'safety' },
-    { id: 's7', t: 'Manage', d: 'Edit, mark sold, delete', screen: 'manage' },
-    { id: 's8', t: 'Messages', d: 'Respond to buyers', screen: 'messages', kind: 'end' },
+    { id: 's5', t: 'Delivery & preview', d: 'Stated cost or $0 pickup or unquoted; submit for admin review', screen: 'preview' },
+    { id: 's6', t: 'Pending review', d: 'Not public; cannot be contacted, bought or marked sold', screen: 'manage', kind: 'safety' },
+    { id: 's7', t: 'Approved or rejected', d: 'Reason shown; revise and resubmit; edits return to review', screen: 'manage', kind: 'decision' },
+    { id: 's8', t: 'Arrange purchase', d: 'Approved feed, buyer messages seller', screen: 'listing', kind: 'end' },
   ] },
   order: { label: 'Store order', biz: 'store', color: '#c4622d', nodes: [
     { id: 'o1', t: 'Discover', d: 'Home, collections, builds', screen: 'home', kind: 'start' },
@@ -34,13 +34,23 @@ const FLOWS: Record<string, { label: string; biz: 'store' | 'market' | 'market-a
     { id: 'o7', t: 'Confirmation', d: 'Order number, email', screen: 'confirmation' },
     { id: 'o8', t: 'Track', d: 'Timeline to delivery', screen: 'tracking', kind: 'end' },
   ] },
+  entry: { label: 'Free-entry concept', biz: 'store', color: '#c4622d', nodes: [
+    { id: 'e1', t: 'Vehicle story', d: 'Home spotlight, concept render', screen: 'home', kind: 'start' },
+    { id: 'e2', t: 'Concept page', d: 'No purchase necessary; purchases add nothing', screen: 'giveaway' },
+    { id: 'e3', t: 'Rules draft', d: 'Pending professional review', screen: 'giveaway-info' },
+    { id: 'e4', t: 'Understand', d: 'Demo acknowledgement, no personal info', screen: 'free-entry', kind: 'decision' },
+    { id: 'e5', t: 'Consent', d: 'Rules required; marketing optional, off by default', screen: 'free-entry', kind: 'safety' },
+    { id: 'e6', t: 'Confirm', d: 'Local demo reference only', screen: 'free-entry' },
+    { id: 'e7', t: 'Build gallery', d: 'Concept renders, no past winners', screen: 'build-gallery' },
+    { id: 'e8', t: 'Merch, separately', d: 'Shop on its own merits', screen: 'shop', kind: 'end' },
+  ] },
   moderation: { label: 'Moderation', biz: 'market-admin', color: '#d8a227', nodes: [
     { id: 'm1', t: 'Signal', d: 'User report, keyword, price anomaly', screen: 'reported', kind: 'start' },
     { id: 'm2', t: 'Queue', d: 'Prioritised by risk', screen: 'moderation-queue' },
     { id: 'm3', t: 'Review', d: 'Listing, seller history, messages', screen: 'listings' },
-    { id: 'm4', t: 'Violation?', d: 'Policy check incl. raffle/draw block', screen: 'moderation-queue', kind: 'decision' },
-    { id: 'm5', t: 'Approve', d: 'Listing stays live', screen: 'moderation-queue' },
-    { id: 'm6', t: 'Remove + notify', d: 'Reason sent to seller', screen: 'moderation-queue', kind: 'safety' },
+    { id: 'm4', t: 'Complete & permitted?', d: 'Price and delivery present; no paid-draw wording', screen: 'moderation-queue', kind: 'decision' },
+    { id: 'm5', t: 'Approve', d: 'Listing enters public feed', screen: 'moderation-queue' },
+    { id: 'm6', t: 'Reject with reason', d: 'Seller sees reason, can revise', screen: 'moderation-queue', kind: 'safety' },
     { id: 'm7', t: 'Escalate', d: 'Verification or dispute', screen: 'verification' },
     { id: 'm8', t: 'Close', d: 'Audit log entry', screen: 'disputes', kind: 'end' },
   ] },
@@ -81,7 +91,7 @@ export default function Flows() {
       </section>
       <section className="px-5 lg:px-10 pb-16 grid lg:grid-cols-2 gap-6">
         <div className="border border-ink/15 rounded-sm p-6 bg-paper"><div className="font-display font-black uppercase text-2xl">Recommended architecture (proposal)</div><div className="mt-4 grid gap-2 font-mono text-[12px]">{[['Clients', 'Web (React) · iOS · Android (shared design tokens)'], ['Commerce', 'Headless commerce platform for store catalogue, cart, tax'], ['Marketplace', 'Listings, messaging, moderation services'], ['Trust', 'Phone/ID verification provider, keyword + anomaly rules'], ['Data', 'Canadian-hosted storage where feasible (privacy review)'], ['Admin', 'Role-based dashboards per business']].map(([a, b]) => <div key={a} className="flex gap-3 border-t border-ink/10 pt-2"><span className="w-28 text-copper uppercase">{a}</span><span className="text-ink/75 flex-1">{b}</span></div>)}</div></div>
-        <div className="border border-dashed border-destructive/40 rounded-sm p-6"><div className="font-display font-black uppercase text-2xl text-destructive">Excluded functionality</div><ul className="mt-3 text-sm space-y-2 text-ink/75">{['Paid raffles, ticket purchases, purchase-linked entries', 'Random prize allocation and draw management', 'Real payments, live auth, live messaging, fulfilment', 'Any representation of regulated activity as legally approved'].map((x) => <li key={x}>— {x}</li>)}</ul><p className="text-[12px] text-ink/55 mt-3">Promotional giveaways and a raffle-oriented concept are recorded as proposed ideas requiring independent Canadian legal and regulatory assessment.</p></div>
+        <div className="border border-dashed border-destructive/40 rounded-sm p-6"><div className="font-display font-black uppercase text-2xl text-destructive">Excluded functionality</div><p className="text-[12px] text-ink/60 mt-1">The free-entry giveaway concept (no purchase necessary, no purchase advantage) is in scope as a concept only.</p><ul className="mt-3 text-sm space-y-2 text-ink/75">{['Paid raffles, entry packs, paid slots, purchase-linked entries, chance multipliers', 'Sellout-triggered draws, random or automated winner selection', 'Real payments, live auth, live messaging, fulfilment', 'Any representation of regulated activity as legally approved'].map((x) => <li key={x}>— {x}</li>)}</ul><p className="text-[12px] text-ink/55 mt-3">Promotional giveaways and a raffle-oriented concept are recorded as proposed ideas requiring independent Canadian legal and regulatory assessment.</p></div>
       </section>
     </PortalShell>
   );

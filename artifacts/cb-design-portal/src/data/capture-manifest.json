@@ -1104,5 +1104,75 @@
   "width": 1440,
   "height": 900,
   "business": "portal"
+ },
+ {
+  "name": "store-web-giveaway-desktop",
+  "path": "/preview/store/giveaway",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-app-giveaway-ios",
+  "path": "/preview/store/giveaway?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "automotive"
+ },
+ {
+  "name": "store-app-giveaway-android",
+  "path": "/preview/store/giveaway?device=android",
+  "width": 412,
+  "height": 892,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-free-entry-desktop",
+  "path": "/preview/store/free-entry",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-app-free-entry-ios",
+  "path": "/preview/store/free-entry?device=ios",
+  "width": 390,
+  "height": 844,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-giveaway-rules-desktop",
+  "path": "/preview/store/giveaway-info",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "store-web-build-gallery-desktop",
+  "path": "/preview/store/build-gallery",
+  "width": 1440,
+  "height": 900,
+  "business": "automotive"
+ },
+ {
+  "name": "market-web-submit-preview-desktop",
+  "path": "/preview/market/preview",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-delivery-detail-desktop",
+  "path": "/preview/market/listing?id=l4",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
+ },
+ {
+  "name": "market-web-unquoted-transport-detail-desktop",
+  "path": "/preview/market/listing?id=l2",
+  "width": 1440,
+  "height": 900,
+  "business": "marketplace"
  }
 ]

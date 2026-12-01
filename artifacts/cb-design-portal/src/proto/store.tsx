@@ -2,6 +2,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { Search, ShoppingBag, Heart, User, Home, Grid3x3, Bell, ChevronRight, ChevronLeft, Check, Truck, Package, Minus, Plus, X, Menu, Ruler, Wrench, MapPin, Lock, MessageSquare, ArrowRight, Star, Instagram, Youtube } from 'lucide-react';
 import { PRODUCTS, type Product, cad, img, PROVINCES } from '@/data/content';
 import { Wordmark, MarkC, DemoTag } from '@/components/brand';
+import { GiveawayConcept, FreeEntry, GiveawayRules, BuildGallery, CommunitySpotlight, NoEntryNote } from './automotive';
 
 export type AppMode = 'web' | 'ios' | 'android';
 type Line = { id: string; qty: number; size?: string; color?: string };
@@ -50,6 +51,10 @@ export function StoreApp({ initial = 'home', mode = 'web' }: { initial?: string;
       case 'faq': return <Faq />;
       case 'shipping': return <Policy kind="shipping" />;
       case 'legal': return <Policy kind="legal" />;
+      case 'giveaway': return <GiveawayConcept go={go} app={app} />;
+      case 'free-entry': return <FreeEntry go={go} app={app} flash={flash} />;
+      case 'giveaway-info': case 'rules': return <GiveawayRules go={go} app={app} />;
+      case 'build-gallery': return <BuildGallery go={go} app={app} />;
       default: return <HomeScreen {...ctx} />;
     }
   })();
@@ -65,7 +70,7 @@ export function StoreApp({ initial = 'home', mode = 'web' }: { initial?: string;
       </div>
       {!chromeless && (
         <nav className={`${app ? 'flex' : 'flex md:hidden'} sticky bottom-0 z-30 border-t border-white/10 bg-char/95 backdrop-blur ${mode === 'ios' ? 'pb-5' : 'pb-1'}`} aria-label="Store app navigation">
-          {[['home', 'Home', Home], ['shop', 'Shop', Grid3x3], ['saved', 'Saved', Heart], ['cart', 'Cart', ShoppingBag], ['account', 'Account', User]].map(([k, l, I]) => {
+          {[['home', 'Home', Home], ['shop', 'Shop', Grid3x3], ['giveaway', 'Builds', Wrench], ['cart', 'Cart', ShoppingBag], ['account', 'Account', User]].map(([k, l, I]) => {
             const Icon = I as typeof Home; const on = screen === k;
             return (
               <button key={k as string} data-testid={`tab-${k}`} onClick={() => go(k as string)} className={`flex-1 flex flex-col items-center gap-1 pt-2.5 pb-1.5 text-[10px] tracking-wide transition-colors ${on ? 'text-copper' : 'text-bone/55'}`}>
@@ -94,7 +99,7 @@ export function StatusBar({ mode, light = false }: { mode: AppMode; light?: bool
 }
 
 function AppHeader({ go, screen, count }: { go: (s: string) => void; screen: string; count: number }) {
-  const root = ['home', 'shop', 'saved', 'cart', 'account'].includes(screen);
+  const root = ['home', 'shop', 'giveaway', 'cart', 'account'].includes(screen);
   return (
     <header className="flex items-center justify-between px-4 h-12 border-b border-white/5">
       {root ? <Wordmark dark className="scale-90 origin-left" /> : <button data-testid="button-back" onClick={() => go('home')} className="flex items-center gap-1 text-sm text-bone/80"><ChevronLeft size={18} />Back</button>}
@@ -110,12 +115,12 @@ function AppHeader({ go, screen, count }: { go: (s: string) => void; screen: str
 function WebHeader({ go, count, menu, setMenu, q, setQ }: { go: (s: string) => void; count: number; menu: boolean; setMenu: (b: boolean) => void; q: string; setQ: (s: string) => void }) {
   return (
     <header className="sticky top-0 z-40 bg-char/90 backdrop-blur border-b border-white/10">
-      <div className="bg-copper text-paper text-center text-[11px] tracking-[0.18em] uppercase py-1.5 font-mono">Free Canada-wide shipping over $150 CAD · Demo offer</div>
+      <div className="bg-copper text-paper text-[11px] tracking-[0.16em] uppercase font-mono flex flex-wrap justify-center gap-x-6 py-1.5 px-3"><span>Free Canada-wide shipping over $150 CAD · demo offer</span><button data-testid="link-promo-giveaway" onClick={() => go('giveaway')} className="underline underline-offset-2 hover:text-ink">Bay Build 01 concept · free entry · no purchase necessary</button></div>
       <div className="flex items-center gap-6 px-5 lg:px-10 h-16">
         <button className="md:hidden" aria-label="Open menu" data-testid="button-menu" onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</button>
         <button onClick={() => go('home')} data-testid="link-store-home"><Wordmark dark /></button>
         <nav className="hidden md:flex items-center gap-6 text-[13px] uppercase tracking-[0.12em] text-bone/75">
-          {[['shop', 'Shop all'], ['apparel', 'Apparel'], ['parts', 'Parts'], ['accessories', 'Accessories'], ['journal', 'Builds'], ['about', 'About']].map(([k, l]) => (
+          {[['shop', 'Shop all'], ['apparel', 'Apparel'], ['parts', 'Parts'], ['accessories', 'Accessories'], ['build-gallery', 'Builds'], ['giveaway', 'Free entry'], ['about', 'About']].map(([k, l]) => (
             <button key={k} data-testid={`nav-${k}`} onClick={() => go(k)} className="hover:text-copper transition-colors">{l}</button>
           ))}
         </nav>
@@ -131,8 +136,8 @@ function WebHeader({ go, count, menu, setMenu, q, setQ }: { go: (s: string) => v
       </div>
       {menu && (
         <div className="md:hidden border-t border-white/10 px-5 py-4 grid gap-3 rise">
-          {['shop', 'apparel', 'parts', 'accessories', 'journal', 'about', 'support', 'faq'].map((k) => (
-            <button key={k} onClick={() => go(k)} className="flex justify-between font-display text-2xl uppercase">{k === 'journal' ? 'Builds' : k}<ChevronRight /></button>
+          {['shop', 'apparel', 'parts', 'accessories', 'build-gallery', 'giveaway', 'journal', 'about', 'account', 'support', 'faq'].map((k) => (
+            <button key={k} onClick={() => go(k)} className="flex justify-between font-display text-2xl uppercase">{({ journal: 'Journal', 'build-gallery': 'Builds', giveaway: 'Free entry concept' } as Record<string, string>)[k] ?? k}<ChevronRight /></button>
           ))}
         </div>
       )}
@@ -187,7 +192,7 @@ function HomeScreen(ctx: Ctx) {
       <div className="overflow-hidden border-y border-white/10 py-3"><div className="marquee flex gap-10 whitespace-nowrap w-max font-display uppercase text-xl text-bone/40">{Array.from({ length: 2 }).map((_, i) => <span key={i} className="flex gap-10">{['Made in a real garage', 'Ships across all 13 provinces & territories', 'Machined parts made to order', 'EST. 2026', 'Fitment checked by humans'].map((t) => <span key={t} className="flex items-center gap-10">{t}<span className="text-copper">/</span></span>)}</span>)}</div></div>
 
       <section className={app ? 'px-4 py-8' : 'px-6 lg:px-14 py-16'}>
-        <SectionHead k="Collections" t="Pick your lane" />
+        <SectionHead k="Merchandise · sold on its own" t="Pick your lane" />
         <div className={`grid gap-3 ${app ? 'grid-cols-2' : 'md:grid-cols-[1.4fr_1fr_1fr]'}`}>
           {[['apparel', 'Apparel', 'hoodie.jpg', 'Heavyweight, shop-tested'], ['parts', 'Machined parts', 'billet-part.jpg', 'Made to order'], ['accessories', 'Shop goods', 'merch.jpg', 'Caps, pins, tags']].map(([k, t, i, s], idx) => (
             <button key={k} data-testid={`card-collection-${k}`} onClick={() => go(k)} className={`group relative overflow-hidden rounded-sm text-left ${app ? (idx === 0 ? 'col-span-2 h-44' : 'h-36') : 'h-80'}`}>
@@ -204,6 +209,8 @@ function HomeScreen(ctx: Ctx) {
         <div className={`grid gap-4 ${app ? 'grid-cols-2' : 'grid-cols-2 lg:grid-cols-4'}`}>{PRODUCTS.filter((p) => p.cat === 'apparel' || p.tag).slice(0, 4).map((p) => <ProductCard key={p.id} p={p} ctx={ctx} compact={app} />)}</div>
       </section>
 
+      <CommunitySpotlight go={go} app={app} />
+
       <section className={`bg-bone text-ink ${app ? 'px-4 py-10' : 'px-6 lg:px-14 py-20'} grid md:grid-cols-2 gap-10 items-center`}>
         <div className="relative"><img src={img('billet-part.jpg')} alt="Machined billet part" className="w-full aspect-[4/3] object-cover rounded-sm" /><span className="absolute -bottom-3 left-4 bg-ink text-bone font-mono text-[10px] tracking-widest uppercase px-3 py-1.5">6061-T6 · Type III anodized</span></div>
         <div>
@@ -216,9 +223,9 @@ function HomeScreen(ctx: Ctx) {
       </section>
 
       <section className={app ? 'px-4 py-10' : 'px-6 lg:px-14 py-20'}>
-        <SectionHead k="Featured builds" t="From the bay" action="Build journal" onAction={() => go('journal')} />
+        <SectionHead k="Featured builds" t="From the bay" action="Build gallery" onAction={() => go('build-gallery')} />
         <div className={`grid gap-4 ${app ? '' : 'md:grid-cols-[2fr_1fr]'}`}>
-          <button onClick={() => go('journal')} className="relative h-80 md:h-[420px] overflow-hidden rounded-sm group text-left"><img src={img('build-detail.jpg')} alt="" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" /><div className="absolute inset-0 bg-gradient-to-t from-char to-transparent" /><div className="absolute bottom-5 left-5"><div className="font-mono text-[10px] text-copper-soft uppercase tracking-widest">Build 014 · Red Deer, AB</div><div className="font-display font-black uppercase text-3xl md:text-5xl">The Compound Turbo Ram</div></div></button>
+          <button onClick={() => go('build-gallery')} className="relative h-80 md:h-[420px] overflow-hidden rounded-sm group text-left"><img src={img('build-detail.jpg')} alt="" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" /><div className="absolute inset-0 bg-gradient-to-t from-char to-transparent" /><div className="absolute bottom-5 left-5"><div className="font-mono text-[10px] text-copper-soft uppercase tracking-widest">Shop study 014 · design reference</div><div className="font-display font-black uppercase text-3xl md:text-5xl">The Compound Turbo Study</div></div></button>
           <div className="grid gap-4">
             <div className="border border-white/10 p-5 rounded-sm"><div className="flex items-center justify-between"><div className="font-mono text-[10px] uppercase tracking-widest text-bone/50">Customer reviews</div><DemoTag>Sample reviews</DemoTag></div>
               {[['Kyle B., Lethbridge AB', 'Hoodie survived a full winter of shop work and still looks right.'], ['Annie L., Rimouski QC', 'Hitch cap fit perfectly — they confirmed my receiver size first.']].map(([n, t]) => <div key={n} className="mt-4"><div className="flex text-copper gap-0.5">{Array.from({ length: 5 }).map((_, i) => <Star key={i} size={12} fill="currentColor" />)}</div><p className="text-sm mt-1.5">"{t}"</p><div className="text-[11px] text-bone/50 mt-1">{n}</div></div>)}
@@ -229,7 +236,7 @@ function HomeScreen(ctx: Ctx) {
       </section>
 
       <section className={`${app ? 'mx-4 p-6' : 'mx-6 lg:mx-14 p-10'} rounded-sm bg-boreal text-bone grid md:grid-cols-[1fr_auto] gap-6 items-center`}>
-        <div><div className="font-mono text-[10px] uppercase tracking-[0.25em] text-boreal-soft">Proposed · Pending approval</div><h3 className="font-display font-black uppercase text-3xl md:text-5xl mt-1">C&amp;B Marketplace</h3><p className="text-bone/80 mt-2 max-w-lg">Buy and sell trucks, parts, sleds and tools coast to coast to coast — fixed-price, verified sellers, safety built into every message.</p></div>
+        <div><div className="font-mono text-[10px] uppercase tracking-[0.25em] text-boreal-soft">Proposed · Pending approval</div><h3 className="font-display font-black uppercase text-3xl md:text-5xl mt-1">C&amp;B Marketplace</h3><p className="text-bone/80 mt-2 max-w-lg">Buy and sell trucks, parts, sleds and tools coast to coast to coast. Fixed prices, every listing admin-reviewed before it goes public, delivery costs stated up front.</p></div>
         <div className="flex gap-3"><span className={`${btn} bg-bone text-boreal`}>Coming soon</span></div>
       </section>
 
@@ -322,6 +329,7 @@ function ProductDetail(ctx: Ctx) {
             <button data-testid="button-add-to-cart" onClick={() => ctx.add({ id: p.id, qty, size, color })} className={`${btn} bg-copper text-paper flex-1`}>Add to cart</button>
             <button aria-label="Save" onClick={() => ctx.toggleSave(p.id)} className={`w-11 h-11 border rounded-sm grid place-items-center ${on ? 'text-copper border-copper' : 'border-white/15'}`}><Heart size={17} fill={on ? 'currentColor' : 'none'} /></button>
           </div>
+          <NoEntryNote className="mt-4" />
           <div className="mt-3 text-[12px] text-bone/55 flex items-center gap-2"><Truck size={14} />Estimated delivery to T4N (Red Deer, AB): 4–6 business days · single-sourced from shipping policy</div>
           <div className="mt-6 border-t border-white/10">
             <div className="flex gap-5 text-[12px] uppercase tracking-wider">{[['size', 'Sizing'], ['fitment', 'Compatibility'], ['ship', 'Shipping']].map(([k, l]) => <button key={k} onClick={() => setTab(k)} className={`py-3 border-b-2 transition-colors ${tab === k ? 'border-copper text-bone' : 'border-transparent text-bone/50'}`}>{l}</button>)}</div>
@@ -363,7 +371,7 @@ function Cart(ctx: Ctx) {
             </div>); })}
         </div>
       </div>
-      <Summary t={t}><button data-testid="button-checkout" onClick={() => ctx.go('checkout')} className={`${btn} bg-copper text-paper w-full mt-5`}><Lock size={14} />Checkout</button><p className="text-[11px] text-bone/45 mt-3">By continuing you acknowledge the demo terms. Taxes estimated at 5% GST; HST/QST/PST applied by province at checkout.</p></Summary>
+      <Summary t={t}><button data-testid="button-checkout" onClick={() => ctx.go('checkout')} className={`${btn} bg-copper text-paper w-full mt-5`}><Lock size={14} />Checkout</button><p className="text-[11px] text-bone/45 mt-3">By continuing you acknowledge the demo terms. Taxes estimated at 5% GST; HST/QST/PST applied by province at checkout.</p><NoEntryNote className="mt-3" /></Summary>
     </div>
   );
 }
@@ -393,7 +401,7 @@ function Checkout(ctx: Ctx) {
           {step === 0 && <><input required type="email" placeholder="Email" className={field} defaultValue="driver@example.ca" /><input placeholder="Phone (optional)" className={field} /><label className="text-sm flex gap-2 text-bone/70"><input type="checkbox" className="accent-[#c4622d]" />Email me drop alerts (CASL consent)</label></>}
           {step === 1 && <><div className="grid grid-cols-2 gap-3"><input placeholder="First name" className={field} defaultValue="Jordan" /><input placeholder="Last name" className={field} defaultValue="Côté" /></div><input placeholder="Street address" className={field} defaultValue="4812 Gaetz Ave" /><div className="grid grid-cols-3 gap-3"><input placeholder="City" className={field} defaultValue="Red Deer" /><select className={`${field} bg-char`} defaultValue="AB">{PROVINCES.map((p) => <option key={p.code} value={p.code}>{p.code}</option>)}</select><input placeholder="A1A 1A1" pattern="[A-Za-z]\d[A-Za-z] ?\d[A-Za-z]\d" title="Canadian postal code, e.g. T4N 1A1" className={`${field} uppercase font-mono`} defaultValue="T4N 1A1" /></div>
             {[['Canada Post Expedited', '4–6 business days', t.ship], ['Courier Priority', '2–3 business days', 24.5]].map(([a, b, c], i) => <label key={a as string} className="flex items-center gap-3 border border-white/15 rounded-sm p-3 has-[:checked]:border-copper"><input type="radio" name="ship" defaultChecked={i === 0} className="accent-[#c4622d]" /><div className="flex-1"><div className="text-sm">{a}</div><div className="text-[12px] text-bone/50">{b}</div></div><span className="font-mono text-sm">{c === 0 ? 'Free' : cad(c as number)}</span></label>)}</>}
-          {step === 2 && <><input placeholder="Card number" className={`${field} font-mono`} defaultValue="4242 4242 4242 4242" /><div className="grid grid-cols-2 gap-3"><input placeholder="MM / YY" className={`${field} font-mono`} defaultValue="08 / 29" /><input placeholder="CVC" className={`${field} font-mono`} defaultValue="•••" /></div><p className="text-[12px] text-bone/50 flex items-center gap-2"><Lock size={12} />Prototype only — production would use a PCI-compliant hosted payment field.</p></>}
+          {step === 2 && <><input placeholder="Card number" className={`${field} font-mono`} defaultValue="4242 4242 4242 4242" /><div className="grid grid-cols-2 gap-3"><input placeholder="MM / YY" className={`${field} font-mono`} defaultValue="08 / 29" /><input placeholder="CVC" className={`${field} font-mono`} defaultValue="•••" /></div><p className="text-[12px] text-bone/50 flex items-center gap-2"><Lock size={12} />Prototype only — production would use a PCI-compliant hosted payment field.</p><NoEntryNote /></>}
           <div className="flex gap-3 mt-2">{step > 0 && <button type="button" onClick={() => setStep(step - 1)} className={`${btn} border border-bone/25`}>Back</button>}<button data-testid="button-checkout-next" className={`${btn} bg-copper text-paper flex-1`}>{step < 2 ? 'Continue' : `Place demo order · ${cad(t.total)}`}</button></div>
         </form>
       </div>
@@ -403,7 +411,7 @@ function Checkout(ctx: Ctx) {
 }
 
 function Confirmation({ go }: { go: (s: string) => void }) {
-  return <div className="px-6 py-20 text-center max-w-lg mx-auto"><div className="w-16 h-16 rounded-full bg-copper grid place-items-center mx-auto"><Check size={30} className="text-paper" /></div><div className="font-mono text-[11px] uppercase tracking-widest text-bone/50 mt-6">Demo order CB-20461</div><h1 className="font-display font-black uppercase text-5xl mt-2">It's on the bench.</h1><p className="text-bone/65 mt-3">A confirmation would be emailed in production. Nothing was charged.</p><div className="flex gap-3 justify-center mt-6"><button onClick={() => go('tracking')} className={`${btn} bg-copper text-paper`}>Track order</button><button onClick={() => go('home')} className={`${btn} border border-bone/25`}>Keep shopping</button></div></div>;
+  return <div className="px-6 py-20 text-center max-w-lg mx-auto"><div className="w-16 h-16 rounded-full bg-copper grid place-items-center mx-auto"><Check size={30} className="text-paper" /></div><div className="font-mono text-[11px] uppercase tracking-widest text-bone/50 mt-6">Demo order CB-20461</div><h1 className="font-display font-black uppercase text-5xl mt-2">It's on the bench.</h1><p className="text-bone/65 mt-3">A confirmation would be emailed in production. Nothing was charged.</p><NoEntryNote className="mt-5 text-left" /><div className="flex gap-3 justify-center mt-6"><button onClick={() => go('tracking')} className={`${btn} bg-copper text-paper`}>Track order</button><button onClick={() => go('home')} className={`${btn} border border-bone/25`}>Keep shopping</button></div></div>;
 }
 
 function Login({ go }: { go: (s: string) => void }) {
@@ -431,7 +439,7 @@ function Account({ go }: { go: (s: string) => void }) {
       <div className="flex items-center gap-4"><div className="w-14 h-14 rounded-full bg-copper grid place-items-center font-display font-black text-2xl text-paper">JC</div><div><h1 className="font-display font-black uppercase text-3xl">Jordan Côté</h1><div className="text-[12px] text-bone/50">Member since 2026 · Red Deer, AB · <DemoTag>Sample account</DemoTag></div></div></div>
       <div className="grid grid-cols-3 gap-px bg-white/10 mt-6 border border-white/10">{[['3', 'Orders'], ['2', 'Saved rigs'], ['$412.80', 'Lifetime']].map(([a, b]) => <div key={b} className="bg-char p-4"><div className="font-display font-black text-2xl">{a}</div><div className="text-[10px] uppercase tracking-wider text-bone/50">{b}</div></div>)}</div>
       <div className="mt-6 divide-y divide-white/10 border-y border-white/10">
-        {[['orders', 'Order history', Package], ['tracking', 'Track an order', Truck], ['saved', 'Saved products', Heart], ['notifications', 'Notifications', Bell], ['support', 'Customer support', MessageSquare], ['shipping', 'Shipping & returns', MapPin], ['legal', 'Privacy & legal', Lock], ['login', 'Sign out', User]].map(([k, l, I]) => { const Icon = I as typeof Home; return <button key={k as string} data-testid={`link-account-${k}`} onClick={() => go(k as string)} className="w-full flex items-center gap-3 py-4 hover:text-copper transition-colors"><Icon size={18} /><span className="flex-1 text-left">{l as string}</span><ChevronRight size={16} className="text-bone/40" /></button>; })}
+        {[['orders', 'Order history', Package], ['free-entry', 'Free-entry demo (separate from orders)', Wrench], ['build-gallery', 'Build gallery', Star], ['tracking', 'Track an order', Truck], ['saved', 'Saved products', Heart], ['notifications', 'Notifications', Bell], ['support', 'Customer support', MessageSquare], ['shipping', 'Shipping & returns', MapPin], ['legal', 'Privacy & legal', Lock], ['login', 'Sign out', User]].map(([k, l, I]) => { const Icon = I as typeof Home; return <button key={k as string} data-testid={`link-account-${k}`} onClick={() => go(k as string)} className="w-full flex items-center gap-3 py-4 hover:text-copper transition-colors"><Icon size={18} /><span className="flex-1 text-left">{l as string}</span><ChevronRight size={16} className="text-bone/40" /></button>; })}
       </div>
     </div>
   );
@@ -494,9 +502,9 @@ function Onboarding({ go }: { go: (s: string) => void }) {
 function Footer({ go }: { go: (s: string) => void }) {
   return (
     <footer className="border-t border-white/10 px-6 lg:px-14 pt-14 pb-24 md:pb-10 mt-10">
-      <div className="grid md:grid-cols-[1.5fr_1fr_1fr_1fr] gap-10">
-        <div><Wordmark dark /><p className="text-bone/50 text-sm mt-4 max-w-xs">A working Canadian garage. Apparel, machined parts and shop goods.</p></div>
-        {[['Shop', ['shop', 'apparel', 'parts', 'accessories']], ['Help', ['support', 'faq', 'shipping', 'tracking']], ['Company', ['about', 'journal', 'legal', 'account']]].map(([h, ks]) => <div key={h as string}><div className="font-mono text-[10px] uppercase tracking-widest text-bone/40 mb-3">{h as string}</div>{(ks as string[]).map((k) => <button key={k} onClick={() => go(k)} className="block text-sm text-bone/75 hover:text-copper capitalize py-1">{k === 'journal' ? 'Builds' : k}</button>)}</div>)}
+      <div className="grid md:grid-cols-[1.5fr_1fr_1fr_1fr_1fr] gap-10">
+        <div><Wordmark dark /><p className="text-bone/50 text-sm mt-4 max-w-xs">A working Canadian garage and custom-vehicle community. Merchandise is sold independently; the free-entry build concept never requires or rewards a purchase.</p></div>
+        {[['Shop', ['shop', 'apparel', 'parts', 'accessories']], ['Community', ['build-gallery', 'giveaway', 'free-entry', 'giveaway-info']], ['Help', ['support', 'faq', 'shipping', 'tracking']], ['Company', ['about', 'journal', 'legal', 'account']]].map(([h, ks]) => <div key={h as string}><div className="font-mono text-[10px] uppercase tracking-widest text-bone/40 mb-3">{h as string}</div>{(ks as string[]).map((k) => <button key={k} onClick={() => go(k)} className="block text-sm text-bone/75 hover:text-copper capitalize py-1">{({ journal: 'Journal', 'build-gallery': 'Build gallery', giveaway: 'Giveaway concept', 'free-entry': 'Free entry (demo)', 'giveaway-info': 'Proposed rules' } as Record<string, string>)[k] ?? k}</button>)}</div>)}
       </div>
       <div className="mt-12 pt-6 border-t border-white/10 flex flex-wrap justify-between gap-3 text-[11px] text-bone/40 font-mono uppercase tracking-wider"><span>© 2026 C&amp;B Garage Custom Builds · Prototype</span><span>CAD · EN / FR-ready · Ships to 13 provinces &amp; territories</span></div>
     </footer>

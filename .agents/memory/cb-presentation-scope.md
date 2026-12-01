@@ -15,8 +15,8 @@ This phase is visual design, product planning and client approval only: local de
 
 **How to apply:** Identify illustrative data, preserve research limitations, and distinguish actual public observations from design hypotheses. Native app frames are prototypes, not shipped iOS/Android applications.
 
-Only conventional fixed-price marketplace commerce is in scope. Paid raffles, ticket purchases, purchase-linked entries, random prize allocation and draw management are excluded.
+The user accepted revising the permitted concepts: merchandise sold independently of entries, free-entry vehicle-giveaway concepts with no purchase advantage, and fixed-price marketplace listings with administrator approval and clear delivery costs. Paid raffles, ticket purchases, purchase-linked entries, paid numbered slots, sell-out-triggered draws and winner selection for paid transactions remain excluded.
 
-**Why:** The client brief requires independent Canadian legal and regulatory assessment for any proposed regulated activities.
+**Why:** After requesting a paid-entry model, the user explicitly chose “Research and revise permitted concepts” in the scope clarification. The original brief also requires independent Canadian legal and regulatory assessment.
 
-**How to apply:** Do not add these mechanics or imply they have legal approval.
+**How to apply:** Research may describe publicly advertised promotional models neutrally with attribution and financial uncertainty. Do not build or optimize excluded mechanics or imply that either competitor activity or a free-entry concept has legal approval.

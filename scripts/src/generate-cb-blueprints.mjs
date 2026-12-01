@@ -1,8 +1,10 @@
 import { chromium } from 'playwright';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { addRevisionPages, revisionCaptures } from './cb-blueprint-revision.mjs';
 
-const root = process.cwd();
+const root = path.resolve(import.meta.dirname, '../..');
+process.chdir(root);
 const out = path.join(root, 'generated-artifacts/cb-blueprints');
 const pub = path.join(root, 'artifacts/cb-design-portal/public/documents');
 await fs.mkdir(out, { recursive: true });
@@ -23,6 +25,7 @@ const selected = new Set([
   'store-admin-overview','market-admin-overview','portal-brand','portal-design-system','portal-flows',
 ]);
 manifest = manifest.filter(shot=>selected.has(shot.name));
+manifest.push(...revisionCaptures);
 const captures = {};
 for (const shot of manifest) {
   const target = path.join(out, `${shot.name}.jpg`);
@@ -42,17 +45,16 @@ for (const shot of manifest) {
 const esc = x => String(x).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const block = (title, text) => `<div class="block"><h3>${esc(title)}</h3><p>${esc(text)}</p></div>`;
 const flow = steps => `<div class="flow">${steps.map((s,i)=>`<div><span>${String(i+1).padStart(2,'0')}</span><b>${esc(s)}</b></div>${i<steps.length-1?'<em>→</em>':''}`).join('')}</div>`;
-const sources = [
-  ['Cerberus retail reference', 'https://www.cerberuscollective.com/'],
-  ['Representative product', 'https://www.cerberuscollective.com/products/dog-head-hoodie'],
-  ['Shipping policy', 'https://www.cerberuscollective.com/policies/shipping-policy'],
-  ['Empty cart', 'https://www.cerberuscollective.com/cart'],
-  ['Kijiji indexed safety guidance', 'https://help.kijiji.ca/safety/safety-at-kijiji'],
-  ['AutoTrader indexed safety guidance', 'https://www.autotrader.ca/FraudProtectionTips/'],
-  ['AutoTrader indexed selling interface', 'https://www.autotrader.ca/sell-my-car/marketplace'],
-  ['Meta indexed safety overview', 'https://www.meta.com/safety/scam-prevention/marketplace-safety/'],
-  ['eBay Canada local pickup', 'https://pages.ebay.ca/local-pickup'],
-];
+const researchRegistry=JSON.parse(await fs.readFile('research/sources.json','utf8'));
+const referenceKeys={
+  automotive:['cerberus-home','cerberus-subscription','giveaway-vendor','contest-guidance','opc-consent','english-shipping'],
+  marketplace:['meta-visibility','meta-admin','drip-pricing','consumer-fees','secondhand-safety','opc-consent'],
+};
+const sourcesFor=business=>referenceKeys[business].map((key,i)=>{
+  const source=researchRegistry.find(s=>s.key===key);
+  if(!source)throw new Error(`Missing research source ${key}`);
+  return [`${business==='automotive'?'A':'M'}${i+1} — ${source.title} (${source.evidenceType})`,source.url];
+});
 const common = {
   brand: [
     ['Preserve recognition', 'The original circular badge, crossed tools and turbocharger communicate a workshop identity suited to apparel and vehicle culture. The supplied image is tall with substantial empty space; a close crop improves practical presentation without claiming to redesign the original artwork.'],
@@ -70,8 +72,8 @@ const common = {
     ['Implementation decision gates', 'Confirm operating policies before choosing vendors. Future authentication should use a managed identity provider, payments a supported physical-goods provider, and media a secure storage service. Specify auditing, retention, backups, rate limits, observability and test coverage as production requirements—not claims about this prototype.'],
   ],
   regulatory: [
-    ['Strict exclusions', 'No paid raffle transactions, ticket purchases, purchase-linked entries, random prize allocation, gambling payments or draw-management functions are part of this presentation. Ordinary fixed-price goods and classifieds are the only commerce model illustrated.'],
-    ['Independent Canadian assessment', 'Promotional giveaways and a separate raffle-oriented business remain unapproved ideas requiring independent Canadian legal and regulatory advice. The prototype does not establish compliance, authorization or permission to launch any regulated activity.'],
+    ['Agreed permitted concepts', 'Ordinary merchandise is independent of a separate free-entry vehicle-giveaway concept, with no purchase advantage. The marketplace uses administrator-approved fixed prices and delivery disclosures. No real promotion, transaction or entry is live.'],
+    ['Strict exclusions and legal dependency', 'No paid raffles, ticket purchases, entry packs, purchase-linked entries, multipliers, paid numbered slots, sellout-triggered draws or automated winner allocation are included. No-purchase wording alone does not establish legality; qualified Canadian review of the actual proposal and eligible jurisdictions is required before launch.'],
     ['Other launch dependencies', 'Review applicable privacy, consumer protection, marketing consent, product safety, tax and French-language obligations with qualified advisers. Confirm refund/dispute ownership, prohibited items, retention periods, support escalation and the legal entity before drafting final policies. Sample interface copy is not legal advice.'],
   ],
   roadmap: [
@@ -81,18 +83,18 @@ const common = {
   ],
 };
 const auto = {
-  name:'Automotive Commerce', subtitle:'Website & mobile application design blueprint', accent:'#b45332',
+  name:'Automotive & Vehicle Community', subtitle:'Website & mobile application design blueprint', accent:'#b45332',
   summary:[
-    ['The business', 'C&B Garage Custom Builds brings apparel, merchandise, custom-manufactured parts and automotive accessories into a single Canadian lifestyle catalogue. The responsive store and dedicated mobile concepts share the same product truth, inventory expectations and customer-service principles.'],
+    ['The business', 'C&B Garage Custom Builds brings original custom-vehicle stories, independent apparel, custom-manufactured parts and automotive accessories together. A separate free-entry vehicle-giveaway concept gives no purchase advantage. The responsive store and mobile concepts keep merchandise orders and local entry acknowledgements distinct.'],
     ['The audience', 'Truck owners, custom-build enthusiasts, off-road and motorsport communities need both emotional brand connection and precise buying information. Apparel shoppers need clear sizing and fabric detail; parts buyers need explicit vehicle compatibility and installation information.'],
     ['What this package proves', 'The rendered prototype demonstrates the intended visual language, navigation, product discovery, mobile interaction and operator experience. All products, reviews, prices, order examples and analytics are illustrative. Real inventory, taxes, shipping coverage and policies remain client decisions.'],
   ],
   research:[
-    ['Observed retail strengths', 'The reference homepage uses automotive photography, clear apparel categories and new-release merchandising. Its representative hoodie page exposes alternate photos, colour/size controls, a size guide, quantity, stock information and shipping copy. These are useful retail patterns, not evidence of conversion performance.'],
-    ['Observed inconsistency', 'The fetched product description says packing takes 2–3 business days; the public shipping policy says 3–5. C&B should use one maintained fulfillment source and distinguish dispatch estimates from carrier transit estimates. The reference’s actual shipping performance was not measured.'],
-    ['Recommendations, not proven outcomes', 'Make ordinary products and craftsmanship the first-view priority. Add vehicle-specific fitment, cleaner stock and delivery messaging, direct support and product-specific sample review labels. Validate these hypotheses with customers rather than inventing commercial uplift.'],
+    ['Observed brand and retail structure', 'Cerberus combines a vehicle-led homepage and promotional messaging with a conventional product catalogue, variants and mobile-app marketing. Its paid/promotional offerings are described neutrally in the companion report, not copied into C&B. These are public-page observations, not conversion evidence. [A1–A3]'],
+    ['Policy differences, not service accusations', 'The captured English shipping page gives a typical 3–5-business-day dispatch window and peak-period exception; the French page uses open-ended processing wording. The later fetched exchange policy is more specific than an older indexed summary. Actual service performance was not measured. [A6; full report]'],
+    ['A distinct C&B recommendation', 'Use original build storytelling, independently valuable merchandise and an explicitly separate free-entry concept. Preserve product fitment, sizing and customer service. No audited competitor revenue or profit was found; no uplift, prize-funding model or legal approval is inferred.'],
   ],
-  ia:['Home / Shop / Apparel / Parts / Accessories','Search / Filters / Product details / Size or fitment','Cart / Demonstration checkout / Confirmation','Account / Orders / Tracking / Saved','Garage stories / About / Support / Policies'],
+  ia:['Home / Vehicle showcase / Free-entry concept','Shop / Apparel / Parts / Product detail','Independent cart / Demo checkout / Confirmation','Account / Orders / Saved / Build gallery','Proposed disclosures / Support / Policies'],
   journey:['Discover','Filter','Confirm fitment','Choose variant','Review cart','Demo checkout'],
   mobile:['Home','Shop','Saved','Cart','Account'],
   detail:[
@@ -109,26 +111,26 @@ const auto = {
 const market = {
   name:'Canadian Marketplace', subtitle:'Website & mobile application design blueprint', accent:'#16756a',
   summary:[
-    ['The business', 'C&B Marketplace is a proposed companion identity under C&B Garage Custom Builds. The Canada-wide platform helps people discover, list and discuss fixed-price vehicles, parts and permitted consumer goods. It is separate from the automotive retail catalogue, with a clear product relationship rather than a confusing mixed checkout.'],
+    ['The business', 'C&B Marketplace is a proposed companion identity under C&B Garage Custom Builds. Sellers submit ordinary fixed-price vehicles, parts and permitted goods for administrator approval before public availability. Clear item and delivery costs replace paid slots, sales targets and winner selection.'],
     ['The audience', 'Private sellers, vehicle enthusiasts, buyers of used tools and equipment, and everyday Canadian households need relevant local discovery, transparent item details and safe communication. Begin with strong automotive categories while keeping a scalable structure for broader goods.'],
-    ['What this package proves', 'The prototype demonstrates discovery, location filters, listing detail, seller contact, listing creation and operator moderation using sample data. It does not verify identities, guarantee items, provide escrow, process purchases or send live messages.'],
+    ['What this package demonstrates', 'Discovery, location filters, fixed-price detail, delivery disclosure and a shared local seller/admin/public approval workflow use sample data. The browser demo does not verify identities, guarantee items, provide escrow, take payment, send messages or enforce production access control.'],
   ],
   research:[
-    ['Canadian classifieds and vehicles', 'Kijiji’s indexed official safety guidance recommends public, well-lit local meetings and inspection. AutoTrader’s indexed selling interface supports VIN or manual vehicle data. Direct Kijiji safety content was unavailable and AutoTrader safety fetch was blocked; these are indexed observations, not hands-on account tests.'],
-    ['General marketplace patterns', 'Meta’s indexed safety overview describes scam prevention and policies; signed-in Marketplace was not reviewed. eBay Canada’s fetched local-pickup guide shows postal-code location, pickup/radius filters, seller contact and a collection code after purchase. C&B does not inherit eBay’s protection programme.'],
-    ['Differentiation to test', 'Combine category-specific required fields, visible approximate location, explicit pickup/shipping and contextual report/block guidance. The hypothesis is clearer buyer-seller expectations; no competitor conversion, fraud-reduction or performance metrics were accessed or invented.'],
+    ['Exact group remains unverified', 'The Western Waffle House group URL and user-described operating model could not be independently verified from matching public rules. No claim is made that the group is private or follows a particular payment procedure. Similar-name groups and restaurant results were excluded.'],
+    ['General moderation is separately supported', 'Meta documentation describes group visibility and Admin Assist review tools. This supports approval queues as a recognizable pattern, not a statement about the named group. The proposed C&B queue uses fixed-price goods only. [M1–M2]'],
+    ['Delivery and safety context', 'Canadian public guidance supports clear price information and warns about unexpected fees. The design shows known delivered totals or explicitly unquoted transport, with category-specific goods information and reporting. These are design recommendations, not guaranteed fraud prevention or a complete legal review. [M3–M5]'],
   ],
   ia:['Explore / Categories / Location / Search','Listing details / Seller profile / Saved','Sell / Photos / Preview / Manage listings','Messages / Reports / Safety centre','Profile / Settings / Help / Staff moderation'],
   journey:['Choose location','Search & filter','Inspect listing','Review seller','Message safely','Arrange inspection'],
   mobile:['Explore','Saved','Sell','Messages','Profile'],
   detail:[
     ['Category-specific listing truth', 'Vehicles need year, make, model, kilometres, transmission, drivetrain, condition and ownership/history disclosures. Parts need part number, compatibility and quantity. General goods need condition, dimensions and pickup/shipping. Fields are seller-provided unless an actual verified source is identified.'],
-    ['Seller and delivery context', 'Show approximate city/province rather than a private home address. Clearly label fixed CAD asking price, condition, listing status and delivery choices. Contact-method verification must never imply proof of mechanical condition, legal ownership or a safe transaction.'],
+    ['Seller and delivery context', 'Show approximate city/province, fixed CAD price, approval status and delivery responsibility. If delivery is mandatory and known, prominently show the combined total and breakdown. If transport is unquoted, explicitly say the price is not a delivered total. A badge cannot prove condition, ownership or safety.'],
     ['Trust and reporting', 'Keep report, block and safe-meeting guidance accessible from listing and messaging. Recommend independent vehicle inspection and title/lien checks. Add review reasons, appeal paths and human moderation to the future service; local prototype actions are illustrative only.'],
   ],
   operations:[
     ['Marketplace operator coverage', 'The console concept covers platform overview, users, sellers, listings, categories, reported items, moderation, verification, disputes, support, content and geographic activity. All counts and records are illustrative; verified badges in mockups are not actual checks.'],
-    ['Moderation lifecycle', 'Proposed lifecycle: draft, pending review, published, reserved, sold, expired and removed. Queue decisions require reasons, evidence, staff attribution and appeal handling. Prevent prohibited items, impersonation and misleading duplicate listings in the future production policy.'],
+    ['Connected approval lifecycle', 'The local demonstration shares submitted listings between seller management, administrator queue and public discovery. Valid approved items become public; rejected items have reasons; substantive edits return to review. Pending/rejected items are unavailable. Production still needs server-side authorization, history and appeal handling.'],
     ['Permissions and measurement', 'Proposed roles: owner, moderator, trust-and-safety reviewer, support and read-only analyst. Restrict identity documents and sensitive disputes. Measure real listing completion, stale items, report response times and regional search coverage only after launch.'],
   ],
 };
@@ -156,11 +158,12 @@ function createPages(business, d) {
   const b = entries=>`<div class="blocks">${entries.map(x=>block(...x)).join('')}</div>`;
   const pages = [];
   const add=(title,kicker,html)=>pages.push({title,kicker,html});
-  add('Built for what comes next.','DESIGN BLUEPRINT / 01 DECEMBER 2026',`<div class="cover"><p>C&B GARAGE<br/>CUSTOM BUILDS</p><h2>${d.name}</h2><h3>${d.subtitle}</h3><div class="cover-rule"></div><p>Prepared for C&B Garage Custom Builds<br/>Prepared by QuickGrowth.AI<br/>Version 1.0 · Preliminary concepts for approval</p><strong>DESIGN PROTOTYPE ONLY · NO PRODUCTION TRANSACTIONS</strong></div>`);
-  add('Inside this blueprint','CONTENTS',`<div class="toc">${['Executive summary & audience','Research & competitive benchmarks','Brand identity & design foundations','Information architecture & core journeys','Responsive website experience','Product or listing detail','Mobile application concepts','Customer & seller service','Administration & operating model','Accessibility & Canadian localization','Technical direction & roadmap','Scope boundaries & references'].map((t,i)=>`<div><span>${String(i+1).padStart(2,'0')}</span><b>${t}</b></div>`).join('')}</div><p class="note">Read alongside the interactive portal. Screenshots are captured from the actual React prototype, not wireframe placeholders. All concepts require client approval.</p>`);
+  add('Built for what comes next.','DESIGN BLUEPRINT / 01 DECEMBER 2026',`<div class="cover"><p>C&B GARAGE<br/>CUSTOM BUILDS</p><h2>${d.name}</h2><h3>${d.subtitle}</h3><div class="cover-rule"></div><p>Prepared for C&B Garage Custom Builds<br/>Prepared by QuickGrowth.AI<br/>Version 1.1 · Revised permitted concepts for approval</p><strong>DESIGN PROTOTYPE ONLY · NO PRODUCTION TRANSACTIONS</strong></div>`);
+  add('Inside this blueprint','CONTENTS',`<div class="toc">${['Executive summary & audience','Research & competitive benchmarks',business==='automotive'?'Community build & free-entry concept':'Listing approval & delivery disclosure','Evidence quality & operating boundaries','Brand identity & design foundations','Information architecture & core journeys','Responsive website experience','Product or listing detail','Mobile application concepts','Customer & seller service','Administration & operating model','Accessibility & Canadian localization','Technical direction & roadmap','Permitted scope & source references'].map((t,i)=>`<div><span>${String(i+1).padStart(2,'0')}</span><b>${t}</b></div>`).join('')}</div><p class="note">Version 1.1 expands both concepts using 29 cited research sources. Captures come from the revised React prototype. Sample data, concept imagery and proposed policies are labelled; nothing is a live commercial offer.</p>`);
   add('One brand. A clear product purpose.','EXECUTIVE SUMMARY',b(d.summary));
   add('What the research actually shows','RESEARCH & EVIDENCE',b(d.research));
-  add('Benchmarks without imitation','COMPETITOR COMPARISON',`<table><tr><th>Reference</th><th>Observed strength / evidence</th><th>C&B recommendation</th></tr><tr><td>Cerberus Collective</td><td>Public retail photos, variants, stock and shipping copy</td><td>Original product-first automotive storytelling; consistent fulfillment copy</td></tr><tr><td>Kijiji Canada</td><td>Indexed official local-meeting safety advice; direct page unavailable</td><td>Contextual safe-meeting guidance and structured categories</td></tr><tr><td>AutoTrader Canada</td><td>Indexed VIN/manual vehicle listing inputs; safety page blocked</td><td>Vehicle-specific fields and clear seller disclosures</td></tr><tr><td>Facebook Marketplace</td><td>Indexed Meta safety policies; signed-in UI not inspected</td><td>Visible reporting, blocking and scam education</td></tr><tr><td>eBay Canada</td><td>Fetched postal-code/radius/pickup guidance and collection codes</td><td>Explicit delivery methods; no implied platform guarantee</td></tr></table><p class="note">Review date: 1 December 2026. Recommendations are hypotheses for usability validation, not proven competitor weaknesses. No private analytics, conversion figures or authenticated workflows were accessed.</p>`);
+  addRevisionPages({business,add,cap,imagePage,blocks:b,flow});
+  add('Benchmarks without imitation','REFERENCE COMPARISON',`<table><tr><th>Reference</th><th>Observed evidence / limit</th><th>C&B recommendation</th></tr><tr><td>Cerberus public store</td><td>Vehicle-led presentation, retail variants and advertised promotions; first-party claims</td><td>Original vehicle storytelling and independent merchandise; no copied paid mechanics</td></tr><tr><td>Vendor case studies</td><td>Promotional growth and operational claims, not audited financials</td><td>Define workflows, not projected returns</td></tr><tr><td>Western Waffle House</td><td>Exact group operation/rules unverified; user-provided description only</td><td>Do not attribute an operating model to the group</td></tr><tr><td>General Meta help</td><td>Public/private visibility and Admin Assist tooling, not target-group rules</td><td>Human approval gate with reasons and resubmission</td></tr><tr><td>Canadian public guidance</td><td>Consumer, disclosure and privacy design context; not legal approval</td><td>Known totals, meaningful consent, proposed information and qualified review</td></tr></table><p class="note">Review date: 1 December 2026. Source links are on the final page and in the companion 29-source report. No private analytics, profit figures or live transactions were accessed. Recommendations remain hypotheses to validate.</p>`);
   add('Keep the workshop in the identity','BRAND STRATEGY',b(common.brand));
   add('Explore the identity in context','PRELIMINARY LOGO DIRECTIONS',imagePage(brand,[['Original plus three directions','Compare the supplied badge with Refined Original, Premium Automotive and Modern Digital concepts in the portal. All marks are preliminary and require written client approval.'],['Applications','Evaluate monochrome and colour, light and dark surfaces, compact symbols, app icons, apparel and social avatars. Do not use a concept as final production artwork without vector and reproduction checks.']]));
   add('A reusable visual language','DESIGN FOUNDATIONS',imagePage(system,[['Shared foundations','Use one consistent spacing scale, typography hierarchy, focus treatment, input behavior and status vocabulary across both products. Distinct product accents should preserve the parent-brand relationship.'],['Component states','Specify default, hover, focus, disabled, loading, empty, error and success. Stock, moderation and verification statuses need text labels, not colour alone.'],['Responsive contract','Proposed breakpoints: 390 mobile, 768 tablet, 1024 compact desktop and 1440 wide desktop. Validate actual content reflow rather than relying on device labels alone.']]));
@@ -172,11 +175,11 @@ function createPages(business, d) {
   add(business==='automotive'?'A deliberate checkout concept':'A seller journey with clear states',business==='automotive'?'CART & DEMONSTRATION CHECKOUT':'SELLER WORKFLOW',flow(business==='automotive'?['Review items','Edit quantity','Delivery details','Review totals','Simulate confirmation']:['Choose category','Add details','Add photos','Preview','Submit for review'])+b(business==='automotive'?[
     ['Cart and totals','Show selected size/colour or fitment, quantity, item subtotal and removal controls. Separate tax, shipping and total. Product amounts are sample CAD prices, not development pricing or a final commercial offer.'],
     ['No real payment collection','The demo confirms the interaction only. Do not enter real card information or personal delivery data. Production needs address validation, provincial tax treatment, shipping rates, guest checkout and idempotent provider integration.'],
-    ['After the order','A confirmation links to receipt, tracking, support and return-request concepts. Future fulfillment must use authoritative carrier status and explain delays without promising unsupported delivery coverage.'],
+    ['After the order','A confirmation links to receipt, tracking and support; it explicitly gives no giveaway entries or purchase advantage. Future fulfillment must use authoritative carrier status and explain delays without unsupported delivery promises.'],
   ]:[
     ['Draft to listing','Use category-specific required fields, fixed CAD price, condition, province/city, postal-code validation and delivery method. Photo selection is a demonstration; future uploads need validation, compression and secure storage.'],
-    ['Preview before publishing','Let sellers check their public information and approximate location. Do not publish private addresses or mislabel moderation approval. Provide edit, mark reserved/sold and archive paths with clear confirmation.'],
-    ['Future moderation contract','A production submission must enter appropriate review checks before publication. Expose review reasons and appeals; a local simulated publish action is not a functioning moderation system.'],
+    ['Preview before submission','Let sellers check fixed price, known delivery total or unquoted transport, and approximate location. Submit for review rather than directly publishing. Only an approved listing may become publicly available or be marked sold.'],
+    ['Local approval demonstration','The seller, queue and public feed share browser-local demo records. Administrators approve valid data or reject with a reason; edits return to review. Production requires server-side authorization, durable records and appeals.'],
   ]));
   add('Designed for one-handed use','iPHONE APPLICATION CONCEPT',imagePage(mobile,[['Dedicated mobile navigation',`Native-style destinations: ${d.mobile.join(', ')}. Screens prioritize touch, concise context and reachable primary actions rather than merely shrinking desktop navigation.`],['Device presentation','This is an interactive web-based app concept, not an installed or shipped iOS application. Validate safe areas, keyboard behavior, dynamic text and VoiceOver during future native development.']]));
   add('One product, two mobile platforms','ANDROID APPLICATION CONCEPT',imagePage(android || mobile,[['Shared experience, native expectations','Keep information architecture consistent while respecting Android back behavior, system insets, TalkBack and Material conventions in production. iOS and Android share product requirements, not necessarily every visual control.'],['Notifications and permissions','Show notification and photo-access contexts only when useful. Future transactional updates and marketing preferences require separate consent. The prototype sends no notifications and requests no production permissions.']]));
@@ -200,7 +203,7 @@ function createPages(business, d) {
   add('A prototype today. An approved system next.','TECHNICAL DIRECTION',b(common.architecture));
   add('A staged path to production','FUTURE ROADMAP',b(common.roadmap));
   add('Boundaries that remain explicit','REGULATORY DEPENDENCIES & EXCLUSIONS',b(common.regulatory));
-  add('Evidence, assumptions and approval','REFERENCES & FINAL RECOMMENDATIONS',`<div class="references">${sources.filter((s,i)=>business==='automotive'?i<4:i===0||i>3).map(([label,url])=>`<p><b>${esc(label)}</b><br/><a href="${url}">${url}</a></p>`).join('')}</div><div class="final-note"><b>Accessed / searched: 1 December 2026.</b> Both supplied eight-page blueprints and the complete client brief informed this expanded package. Public text and one desktop reference screenshot were inspected; authenticated interfaces, mobile binaries, real transactions and performance/accessibility audits were not tested. Kijiji direct guidance was unavailable; AutoTrader and Meta used indexed official summaries where direct fetch was blocked.<br/><br/><b>Approval requested:</b> confirm the brand direction, product boundaries, core journeys, operator workflows and Canadian localization approach. Then validate the prototype with representative users before production implementation. The marketplace name, sample catalogue, legal policies and all operational promises remain provisional.</div>`);
+  add('Evidence, assumptions and approval','SELECTED SOURCES & FINAL RECOMMENDATIONS',`<div class="references">${sourcesFor(business).map(([label,url])=>`<p><b>${esc(label)}</b><br/><a href="${url}">${url}</a></p>`).join('')}</div><div class="final-note"><b>Accessed / searched: 1 December 2026.</b> The companion report in the portal’s Documents section provides all 29 cited sources, quality assessments and access limits. Public text and a desktop reference screenshot were inspected; no authenticated reference workflow, native binary, actual payment, private analytics or accessibility certification was tested.<br/><br/><b>Review requested:</b> confirm the original brand direction, independent-merchandise/free-entry separation, administrator approval gate and delivery disclosures. Sample policies and operating promises remain provisional. Legal review and representative usability validation are separate pre-launch decisions.</div>`);
   return pages;
 }
 const css = `
@@ -213,7 +216,7 @@ const css = `
 const compactCss = '.flow + .blocks{gap:14px}.flow + .blocks>.block{min-height:0;padding:18px 24px}.flow + .blocks p{font-size:16px}';
 for (const [business, data] of [['automotive',auto],['marketplace',market]]) {
   const pages = createPages(business,data);
-  const html = `<!doctype html><html><head><meta charset="utf-8"><title>C&B ${data.name} Blueprint</title><style>:root{--accent:${data.accent}}${css}${compactCss}</style></head><body>${pages.map((s,i)=>`<section class="page"><header class="top"><div class="agency">QuickGrowth<span>.AI</span></div><div>C&B GARAGE CUSTOM BUILDS / ${data.name.toUpperCase()}</div></header><div class="kicker">${s.kicker}</div><h1>${esc(s.title)}</h1>${s.html}<footer class="footer"><span>PRELIMINARY DESIGN CONCEPT · VERSION 1.0 · 01 DEC 2026 · SAMPLE DATA</span><span>${String(i+1).padStart(2,'0')} / ${pages.length}</span></footer></section>`).join('')}</body></html>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>C&B ${data.name} Blueprint</title><style>:root{--accent:${data.accent}}${css}${compactCss}</style></head><body>${pages.map((s,i)=>`<section class="page"><header class="top"><div class="agency">QuickGrowth<span>.AI</span></div><div>C&B GARAGE CUSTOM BUILDS / ${data.name.toUpperCase()}</div></header><div class="kicker">${s.kicker}</div><h1>${esc(s.title)}</h1>${s.html}<footer class="footer"><span>PRELIMINARY DESIGN CONCEPT · VERSION 1.1 · 01 DEC 2026 · SAMPLE DATA</span><span>${String(i+1).padStart(2,'0')} / ${pages.length}</span></footer></section>`).join('')}</body></html>`;
   const htmlPath = path.join(out,`${business}-blueprint.html`);
   await fs.writeFile(htmlPath,html);
   await page.setViewportSize({width:1280,height:900});

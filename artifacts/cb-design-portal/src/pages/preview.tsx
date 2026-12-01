@@ -12,6 +12,6 @@ export default function Preview() {
   const k = `${business}-${screen}-${mode}`;
   if (business === 'store-admin') return <AdminApp key={k} business="store" initial={screen} />;
   if (business === 'market-admin') return <AdminApp key={k} business="market" initial={screen} />;
-  if (business === 'market') return <div className="h-[100dvh]"><MarketApp key={k} initial={screen} mode={mode} /></div>;
+  if (business === 'market') return <div className="h-[100dvh]"><MarketApp key={k} initial={screen} mode={mode} listingId={search.get('id') ?? undefined} /></div>;
   return <div className="h-[100dvh]"><StoreApp key={k} initial={screen} mode={mode} /></div>;
 }

@@ -1,6 +1,14 @@
 import { useMemo, useState } from 'react';
 import { Search, Heart, PlusSquare, MessageCircle, User, Compass, MapPin, ShieldCheck, Flag, ChevronRight, ChevronLeft, Camera, Check, BadgeCheck, Bell, Settings, HelpCircle, Send, AlertTriangle, Gauge, Calendar, Truck, Eye, Pencil, Trash2, Store, Filter, X } from 'lucide-react';
 import { LISTINGS, type Listing, MARKET_CATS, PROVINCES, cad, img } from '@/data/content';
+import { useDemoListings, breakdown, type DemoListing } from './demo-state';
+import { SellForm, PreviewSubmit, ManageListings, DeliveryBreakdown, StatusPill, EMPTY_DRAFT, listingToDraft, type Draft } from './market-listings';
+
+function toCard(d: DemoListing): Listing {
+  const o = LISTINGS.find((x) => x.id === d.id);
+  return { id: d.id, title: d.title, price: breakdown(d).total ?? d.price ?? 0, city: d.city, prov: d.prov, cat: d.cat, img: d.img, km: d.km, year: d.year, vin: d.vin, seller: d.seller, verified: o?.verified ?? false, posted: d.posted, cond: d.cond, pickup: d.delivery === 'pickup' ? 'Local pickup · $0' : d.delivery === 'fixed' ? `Delivery ${cad(d.deliveryCost ?? 0)}` : 'Transport unquoted', desc: d.desc };
+}
+function usePublic() { return useDemoListings().filter((x) => x.status === 'approved').map(toCard); }
 import { MarkC, DemoTag } from '@/components/brand';
 import { StatusBar, type AppMode } from './store';
 
@@ -10,16 +18,17 @@ function MarketWordmark() {
   return <div className="flex items-center gap-2"><MarkC size={28} bg="#1e5e5b" fg="#f1efe9" accent="#c4622d" /><div className="leading-none"><div className="font-display font-black text-[18px] uppercase text-ink">C<span className="text-copper">&amp;</span>B Marketplace</div><div className="font-mono text-[8.5px] tracking-[0.2em] text-boreal uppercase mt-0.5">Proposed name · pending approval</div></div></div>;
 }
 
-export function MarketApp({ initial = 'home', mode = 'web' }: { initial?: string; mode?: AppMode }) {
+export function MarketApp({ initial = 'home', mode = 'web', listingId }: { initial?: string; mode?: AppMode; listingId?: string }) {
   const [screen, setScreen] = useState(initial);
-  const [lid, setLid] = useState(initial === 'vehicle' ? 'l1' : 'l2');
+  const [lid, setLid] = useState(listingId ?? (initial === 'vehicle' ? 'l1' : 'l4'));
   const [saved, setSaved] = useState<string[]>(['l1', 'l5']);
   const [prov, setProv] = useState('All');
   const [cat, setCat] = useState('All');
   const [q, setQ] = useState('');
   const [toast, setToast] = useState('');
-  const [draft, setDraft] = useState({ title: 'Snow tires on rims, 275/65R18', price: '780', cat: 'Auto Parts', city: 'Thunder Bay', prov: 'ON', postal: 'P7B 5E1', desc: 'Two seasons on them. Pickup or ship within Ontario.', pickup: 'Local pickup', photos: 2 });
-  const [mine, setMine] = useState([{ id: 'm1', title: 'Roof rack crossbars', price: 220, status: 'Active', views: 143 }, { id: 'm2', title: 'Shop compressor 60 gal', price: 640, status: 'Sold', views: 418 }]);
+  const [draft, setDraft] = useState<Draft>(initial === 'preview' ? { ...EMPTY_DRAFT, delivery: 'fixed', deliveryCost: '45', areas: 'Ontario and Manitoba (sample coverage)', transport: 'seller' } : EMPTY_DRAFT);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const edit = (l: DemoListing | null) => { setEditingId(l ? l.id : null); setDraft(l ? listingToDraft(l) : EMPTY_DRAFT); };
   const app = mode !== 'web';
   const go = (s: string, id?: string) => { if (id) setLid(id); setScreen(s); document.getElementById('mk-scroll')?.scrollTo({ top: 0 }); };
   const flash = (t: string) => { setToast(t); setTimeout(() => setToast(''), 1800); };
@@ -36,17 +45,17 @@ export function MarketApp({ initial = 'home', mode = 'web' }: { initial?: string
       case 'location': return <Location {...ctx} />;
       case 'listing': case 'vehicle': return <Detail {...ctx} />;
       case 'seller': return <Seller {...ctx} />;
-      case 'saved': return <Grid title="Saved listings" list={LISTINGS.filter((l) => saved.includes(l.id))} ctx={ctx} />;
-      case 'sell': return <Sell draft={draft} setDraft={setDraft} go={go} app={app} />;
-      case 'preview': return <PreviewListing draft={draft} go={go} publish={() => { setMine((m) => [{ id: 'm' + (m.length + 1), title: draft.title, price: Number(draft.price), status: 'In review', views: 0 }, ...m]); flash('Submitted for review (demo)'); go('manage'); }} />;
-      case 'manage': return <Manage mine={mine} setMine={setMine} go={go} flash={flash} />;
+      case 'saved': return <SavedGrid ctx={ctx} />;
+      case 'sell': return <SellForm key={editingId ?? 'new'} draft={draft} setDraft={setDraft} editingId={editingId} go={go} app={app} />;
+      case 'preview': return <PreviewSubmit draft={draft} editingId={editingId} go={go} flash={flash} onDone={() => edit(null)} />;
+      case 'manage': return <ManageListings go={go} flash={flash} edit={edit} />;
       case 'messages': return <Messages flash={flash} go={go} app={app} />;
       case 'report': return <Report go={go} flash={flash} />;
       case 'safety': return <Safety />;
       case 'help': return <Help />;
       case 'notifications': return <Notes go={go} />;
       case 'profile': return <Profile go={go} />;
-      case 'dashboard': return <UserDash go={go} mine={mine} />;
+      case 'dashboard': return <UserDash go={go} />;
       case 'settings': return <SettingsScreen flash={flash} />;
       default: return <HomeM {...ctx} />;
     }
@@ -75,7 +84,7 @@ export function MarketApp({ initial = 'home', mode = 'web' }: { initial?: string
         </header>
       )}
       <div id="mk-scroll" className="flex-1 overflow-y-auto no-scrollbar"><div key={screen + lid} className="rise">{body}</div>
-        {!app && !chromeless && <footer className="mt-16 bg-ink text-frost px-6 lg:px-10 py-10 pb-24 md:pb-10 grid md:grid-cols-4 gap-8 text-sm"><div><div className="font-display font-black uppercase text-xl">C&amp;B Marketplace</div><p className="text-frost/50 mt-2 text-[12px]">Fixed-price buying and selling across all 13 provinces and territories. A C&amp;B Garage company (proposed).</p></div>{[['Buy', ['browse', 'search', 'saved']], ['Sell', ['sell', 'manage', 'dashboard']], ['Trust', ['safety', 'report', 'help', 'settings']]].map(([h, ks]) => <div key={h as string}><div className="font-mono text-[10px] uppercase tracking-widest text-frost/40 mb-2">{h as string}</div>{(ks as string[]).map((k) => <button key={k} onClick={() => go(k)} className="block capitalize py-1 text-frost/75 hover:text-copper-soft">{k}</button>)}</div>)}</footer>}
+        {!app && !chromeless && <footer className="mt-16 bg-ink text-frost px-6 lg:px-10 py-10 pb-24 md:pb-10 grid md:grid-cols-4 gap-8 text-sm"><div><div className="font-display font-black uppercase text-xl">C&amp;B Marketplace</div><p className="text-frost/50 mt-2 text-[12px]">Fixed-price buying and selling across all 13 provinces and territories. A C&amp;B Garage company (proposed).</p></div>{[['Buy', ['browse', 'search', 'saved']], ['Sell', ['sell', 'manage', 'dashboard', 'preview']], ['Trust', ['safety', 'report', 'help', 'settings']]].map(([h, ks]) => <div key={h as string}><div className="font-mono text-[10px] uppercase tracking-widest text-frost/40 mb-2">{h as string}</div>{(ks as string[]).map((k) => <button key={k} onClick={() => go(k)} className="block capitalize py-1 text-frost/75 hover:text-copper-soft">{k}</button>)}</div>)}</footer>}
       </div>
       {!chromeless && (
         <nav className={`${app ? 'flex' : 'flex md:hidden'} sticky bottom-0 z-30 bg-frost/95 backdrop-blur border-t border-ink/10 ${mode === 'ios' ? 'pb-5' : 'pb-1'}`} aria-label="Marketplace navigation">
@@ -103,6 +112,7 @@ function Card({ l, ctx, wide = false }: { l: Listing; ctx: MCtx; wide?: boolean 
       </div>
       <button onClick={() => ctx.go(l.km ? 'vehicle' : 'listing', l.id)} className="p-3 text-left w-full">
         <div className="font-display font-black text-xl">{cad(l.price)}</div>
+        <div className="text-[10px] text-ink/60">{l.pickup.startsWith('Delivery') ? 'Known total before tax' : l.pickup === 'Transport unquoted' ? 'Item only · transport unquoted' : 'Before applicable tax'}</div>
         <div className="text-sm leading-snug line-clamp-2">{l.title}</div>
         {l.km && <div className="font-mono text-[11px] text-ink/55 mt-1">{l.year} · {l.km.toLocaleString('en-CA')} km</div>}
         <div className="flex items-center gap-1 text-[11px] text-ink/55 mt-1.5"><MapPin size={11} />{l.city}, {l.prov} · {l.posted}{l.verified && <BadgeCheck size={12} className="text-boreal ml-auto" />}</div>
@@ -113,6 +123,7 @@ function Card({ l, ctx, wide = false }: { l: Listing; ctx: MCtx; wide?: boolean 
 
 function HomeM(ctx: MCtx) {
   const { go, app } = ctx;
+  const LISTINGS = usePublic();
   return (
     <div>
       <section className={`relative overflow-hidden bg-boreal text-frost ${app ? 'px-4 pt-6 pb-8' : 'px-6 lg:px-10 py-14 md:py-20'}`}>
@@ -120,7 +131,7 @@ function HomeM(ctx: MCtx) {
         <div className="relative max-w-3xl">
           <DemoTag className="text-frost">Prototype · demo listings</DemoTag>
           <h1 className={`font-display font-black uppercase leading-[0.88] mt-3 ${app ? 'text-5xl' : 'text-6xl md:text-8xl'}`}>Buy it local.<br />Sell it <span className="text-copper-soft">straight.</span></h1>
-          <p className="mt-3 text-frost/80 max-w-lg">Trucks, parts, sleds and tools from verified neighbours — fixed prices, safety built into every chat.</p>
+          <p className="mt-3 text-frost/80 max-w-lg">Trucks, parts, sleds and tools from the community. Fixed prices, admin-reviewed before publishing, delivery costs stated up front.</p>
           <form onSubmit={(e) => { e.preventDefault(); go('search'); }} className="mt-6 flex bg-frost rounded-xl overflow-hidden text-ink shadow-xl">
             <Search className="ml-4 my-auto text-ink/40" size={18} /><input data-testid="input-hero-search" value={ctx.q} onChange={(e) => ctx.setQ(e.target.value)} placeholder="What are you hunting for?" className="flex-1 px-3 h-14 bg-transparent outline-none" />
             <button type="button" onClick={() => go('location')} className="hidden sm:flex items-center gap-1 px-4 text-sm text-boreal border-l border-ink/10"><MapPin size={15} />{ctx.prov === 'All' ? 'All Canada' : ctx.prov}</button>
@@ -130,11 +141,11 @@ function HomeM(ctx: MCtx) {
       </section>
       <section className={app ? 'px-4 py-6' : 'px-6 lg:px-10 py-10'}>
         <div className="flex gap-2 overflow-x-auto no-scrollbar">{MARKET_CATS.map((c) => <button key={c} onClick={() => { ctx.setCat(c); go('search'); }} className="shrink-0 px-4 h-10 rounded-full border border-ink/15 bg-white/50 text-sm hover:border-boreal hover:text-boreal transition-colors">{c}</button>)}</div>
-        <div className="flex items-end justify-between mt-8 mb-4"><h2 className="font-display font-black uppercase text-3xl md:text-4xl">Fresh near you</h2><button onClick={() => go('search')} className="text-sm text-boreal flex items-center">See all<ChevronRight size={16} /></button></div>
+        <div className="flex items-end justify-between mt-8 mb-4"><h2 className="font-display font-black uppercase text-3xl md:text-4xl">Community feed</h2><span className="hidden md:inline text-[11px] font-mono uppercase tracking-widest text-boreal ml-3 mb-1 mr-auto">Admin-approved · local demo</span><button onClick={() => go('search')} className="text-sm text-boreal flex items-center">See all<ChevronRight size={16} /></button></div>
         <div className={`grid gap-4 ${app ? 'grid-cols-2' : 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4'}`}>{LISTINGS.slice(0, app ? 4 : 8).map((l) => <Card key={l.id} l={l} ctx={ctx} />)}</div>
       </section>
       <section className={`${app ? 'mx-4' : 'mx-6 lg:mx-10'} grid md:grid-cols-3 gap-4`}>
-        {[[ShieldCheck, 'Verified sellers', 'ID and phone checks shown as a badge, never a guarantee.'], [MapPin, 'Province to postal code', 'Filter by any of the 13 provinces and territories, city and radius in km.'], [Truck, 'Pickup or ship', 'Each listing states it clearly — built for rural and northern buyers.']].map(([I, t, d]) => { const Icon = I as typeof Search; return <div key={t as string} className="border border-ink/10 rounded-xl p-5 bg-white/40"><Icon className="text-boreal" /><div className="font-semibold mt-3">{t as string}</div><p className="text-sm text-ink/60 mt-1">{d as string}</p></div>; })}
+        {[[ShieldCheck, 'Admin-approved feed', 'Every listing is reviewed before it is public. Approval is not a guarantee.'], [MapPin, 'Province to postal code', 'Filter by any of the 13 provinces and territories, city and radius in km.'], [Truck, 'Known totals', 'Item price plus stated delivery, or $0 pickup. Unquoted transport is labelled as such.']].map(([I, t, d]) => { const Icon = I as typeof Search; return <div key={t as string} className="border border-ink/10 rounded-xl p-5 bg-white/40"><Icon className="text-boreal" /><div className="font-semibold mt-3">{t as string}</div><p className="text-sm text-ink/60 mt-1">{d as string}</p></div>; })}
       </section>
       <section className={`${app ? 'mx-4 mt-6 p-5' : 'mx-6 lg:mx-10 mt-10 p-8'} rounded-xl bg-ink text-frost flex flex-wrap items-center gap-4 justify-between`}><div><div className="font-display font-black uppercase text-3xl">Got a truck to move?</div><p className="text-frost/60 text-sm">VIN-first listing in under five minutes.</p></div><button onClick={() => go('sell')} className={`${btn} bg-copper text-paper`}>Start a listing</button></section>
     </div>
@@ -146,14 +157,15 @@ function Browse(ctx: MCtx) {
 }
 
 function Results(ctx: MCtx) {
+  const LISTINGS = usePublic();
   const [sort, setSort] = useState('new');
   const [maxP, setMaxP] = useState(40000);
   const [ship, setShip] = useState(false);
   const [open, setOpen] = useState(!ctx.app);
   const list = useMemo(() => {
-    const l = LISTINGS.filter((x) => (ctx.prov === 'All' || x.prov === ctx.prov) && (ctx.cat === 'All' || x.cat === ctx.cat) && x.price <= maxP && (!ship || x.pickup.includes('hipping')) && x.title.toLowerCase().includes(ctx.q.toLowerCase()));
+    const l = LISTINGS.filter((x) => (ctx.prov === 'All' || x.prov === ctx.prov) && (ctx.cat === 'All' || x.cat === ctx.cat) && x.price <= maxP && (!ship || !x.pickup.startsWith('Local')) && x.title.toLowerCase().includes(ctx.q.toLowerCase()));
     return sort === 'low' ? [...l].sort((a, b) => a.price - b.price) : sort === 'high' ? [...l].sort((a, b) => b.price - a.price) : l;
-  }, [ctx.prov, ctx.cat, ctx.q, maxP, ship, sort]);
+  }, [ctx.prov, ctx.cat, ctx.q, maxP, ship, sort, LISTINGS]);
   const sel = 'w-full h-10 px-2 rounded-lg border border-ink/15 bg-white/60';
   return (
     <div className={ctx.app ? 'px-4 py-4' : 'px-6 lg:px-10 py-8'}>
@@ -169,10 +181,10 @@ function Results(ctx: MCtx) {
           <label className="block"><span className="text-[11px] uppercase tracking-wider text-ink/50">Category</span><select value={ctx.cat} onChange={(e) => ctx.setCat(e.target.value)} className={sel}><option value="All">All categories</option>{MARKET_CATS.map((c) => <option key={c}>{c}</option>)}</select></label>
           <label className="block"><span className="text-[11px] uppercase tracking-wider text-ink/50">Max price · {cad(maxP)}</span><input type="range" min={100} max={40000} step={100} value={maxP} onChange={(e) => setMaxP(Number(e.target.value))} className="w-full accent-[#1e5e5b]" /></label>
           <label className="block"><span className="text-[11px] uppercase tracking-wider text-ink/50">Sort</span><select value={sort} onChange={(e) => setSort(e.target.value)} className={sel}><option value="new">Newest</option><option value="low">Price low–high</option><option value="high">Price high–low</option></select></label>
-          <label className="flex gap-2 items-center"><input type="checkbox" checked={ship} onChange={(e) => setShip(e.target.checked)} className="accent-[#1e5e5b]" />Shipping available</label>
+          <label className="flex gap-2 items-center"><input type="checkbox" checked={ship} onChange={(e) => setShip(e.target.checked)} className="accent-[#1e5e5b]" />Delivery offered</label>
           <div className="text-[11px] text-ink/50">Vehicle filters: year, km range, fuel, drivetrain (metric)</div>
         </aside>}
-        <div><div className="text-[12px] text-ink/55 mb-3" data-testid="text-market-count">{list.length} listings · demo data</div>
+        <div><div className="text-[12px] text-ink/55 mb-3" data-testid="text-market-count">{list.length} approved listings · demo data</div>
           {list.length ? <div className={`grid gap-4 ${ctx.app ? 'grid-cols-1' : 'grid-cols-2 lg:grid-cols-3'}`}>{list.map((l) => <Card key={l.id} l={l} ctx={ctx} wide={ctx.app} />)}</div>
             : <div className="border border-dashed border-ink/20 rounded-xl p-10 text-center"><Compass className="mx-auto text-boreal" /><div className="font-display font-black uppercase text-2xl mt-2">No listings here yet</div><p className="text-sm text-ink/60">Widen your area or save this search for alerts.</p><button onClick={() => { ctx.setProv('All'); ctx.setCat('All'); ctx.setQ(''); }} className={`${btn} border border-ink/20 mt-4`}>Clear filters</button></div>}
         </div>
@@ -187,7 +199,11 @@ function Location(ctx: MCtx) {
 }
 
 function Detail(ctx: MCtx) {
-  const l = LISTINGS.find((x) => x.id === ctx.lid) ?? LISTINGS[0];
+  const all = useDemoListings();
+  const d = all.find((x) => x.id === ctx.lid);
+  if (!d) return <div className="p-8"><h1 className="font-display font-black text-4xl uppercase">Listing unavailable</h1><p className="mt-3">This local demo listing was removed or could not be found.</p><button className={`${btn} bg-boreal text-frost mt-5`} onClick={() => ctx.go('browse')}>Browse approved listings</button></div>;
+  const l = toCard(d);
+  const live = d.status === 'approved';
   const on = ctx.saved.includes(l.id);
   return (
     <div className={ctx.app ? '' : 'px-6 lg:px-10 py-8'}>
@@ -198,11 +214,14 @@ function Detail(ctx: MCtx) {
         <div className={ctx.app ? 'px-4 pb-8' : 'h-fit md:sticky md:top-24'}>
           <div className="text-[12px] text-ink/55">{l.cat} · {l.cond}</div>
           <h1 className="font-display font-black uppercase text-3xl md:text-4xl leading-tight mt-1" data-testid="text-listing-title">{l.title}</h1>
-          <div className="font-display font-black text-4xl text-boreal mt-2">{cad(l.price)}</div>
-          <div className="flex items-center gap-1 text-sm text-ink/60 mt-2"><MapPin size={14} />{l.city}, {l.prov} · {l.pickup} · {l.posted}</div>
+          <div className="font-display font-black text-4xl text-boreal mt-2">{d.price === null ? 'Price missing' : cad(l.price)}</div>
+          <div className="text-[12px] text-ink/60">{d.price === null ? 'Incomplete listing · not available' : d.delivery === 'fixed' ? 'Known total before applicable tax · includes stated delivery' : d.delivery === 'quote' ? 'Item price only · transport unquoted' : 'Pickup total before applicable tax'}</div>
+          <div className="flex items-center gap-1 text-sm text-ink/60 mt-2"><MapPin size={14} />{l.city}, {l.prov} · {l.posted}</div>
           <p className="mt-4 text-ink/75">{l.desc}</p>
-          <div className="flex gap-2 mt-5"><button data-testid="button-message-seller" onClick={() => ctx.go('messages')} className={`${btn} bg-boreal text-frost flex-1`}><MessageCircle size={16} />Message seller</button><button aria-label="Save" onClick={() => ctx.toggle(l.id)} className={`w-11 h-11 rounded-lg border grid place-items-center ${on ? 'border-copper text-copper' : 'border-ink/20'}`}><Heart size={17} fill={on ? 'currentColor' : 'none'} /></button></div>
-          <button onClick={() => ctx.go('seller')} className="w-full mt-4 flex items-center gap-3 p-4 border border-ink/10 rounded-xl bg-white/50 text-left hover:border-boreal transition-colors"><div className="w-11 h-11 rounded-full bg-copper text-paper grid place-items-center font-semibold">{l.seller.split(' ').map((x) => x[0]).join('')}</div><div className="flex-1"><div className="font-semibold flex items-center gap-1">{l.seller}{l.verified && <BadgeCheck size={15} className="text-boreal" />}</div><div className="text-[12px] text-ink/55">{l.verified ? 'Phone + ID verified' : 'Not yet verified'} · Member since 2026</div></div><ChevronRight size={16} /></button>
+          {!live && <div data-testid="banner-not-public" className="mt-4 rounded-lg bg-signal/20 border border-signal/40 p-3 text-sm flex gap-2 items-center"><StatusPill s={d.status} /><span>Not public. Contact and purchase stay disabled until an admin approves it.</span></div>}
+          <div className="mt-4"><DeliveryBreakdown l={d} /></div>
+          <div className="flex gap-2 mt-5"><button data-testid="button-message-seller" disabled={!live} onClick={() => { ctx.flash('Opening a simulated chat to arrange purchase'); ctx.go('messages'); }} className={`${btn} bg-boreal text-frost flex-1 disabled:opacity-40`}><MessageCircle size={16} />Arrange purchase</button><button aria-label="Save" onClick={() => ctx.toggle(l.id)} className={`w-11 h-11 rounded-lg border grid place-items-center ${on ? 'border-copper text-copper' : 'border-ink/20'}`}><Heart size={17} fill={on ? 'currentColor' : 'none'} /></button></div>
+          <button onClick={() => ctx.go('seller')} className="w-full mt-4 flex items-center gap-3 p-4 border border-ink/10 rounded-xl bg-white/50 text-left hover:border-boreal transition-colors"><div className="w-11 h-11 rounded-full bg-copper text-paper grid place-items-center font-semibold">{l.seller.split(' ').map((x) => x[0]).join('')}</div><div className="flex-1"><div className="font-semibold flex items-center gap-1">{l.seller}{l.verified && <BadgeCheck size={15} className="text-boreal" />}</div><div className="text-[12px] text-ink/55">{l.verified ? 'Sample verification badge (demo, not a real check)' : 'No sample badge'}</div></div><ChevronRight size={16} /></button>
           <div className="mt-4 rounded-xl bg-signal/15 border border-signal/40 p-4 text-sm"><div className="font-semibold flex items-center gap-2"><ShieldCheck size={16} />Safer meet-ups</div><p className="text-ink/70 mt-1">Meet in a public, well-lit place. Inspect before paying. Never send deposits or gift cards.</p></div>
           <button data-testid="button-report" onClick={() => ctx.go('report')} className="mt-3 text-[12px] text-ink/55 flex items-center gap-1 hover:text-destructive"><Flag size={13} />Report this listing</button>
         </div>
@@ -212,42 +231,14 @@ function Detail(ctx: MCtx) {
 }
 
 function Seller(ctx: MCtx) {
+  const LISTINGS = usePublic();
   return <div className={ctx.app ? 'px-4 py-5' : 'px-6 lg:px-10 py-10'}><div className="flex items-center gap-4"><div className="w-16 h-16 rounded-full bg-copper text-paper grid place-items-center font-display font-black text-2xl">MT</div><div><h1 className="font-display font-black uppercase text-3xl flex items-center gap-2">Marlene T.<BadgeCheck className="text-boreal" /></h1><div className="text-sm text-ink/55">Red Deer, AB · Responds within ~2 h · <DemoTag>Sample profile</DemoTag></div></div></div><div className="grid grid-cols-3 gap-3 mt-5 max-w-md">{[['14', 'Sold'], ['4.8', 'Rating'], ['2026', 'Joined']].map(([a, b]) => <div key={b} className="border border-ink/10 rounded-lg p-3 bg-white/40"><div className="font-display font-black text-2xl">{a}</div><div className="text-[11px] text-ink/55">{b}</div></div>)}</div><h2 className="font-display font-black uppercase text-2xl mt-8 mb-3">Active listings</h2><div className="grid grid-cols-2 md:grid-cols-4 gap-4">{LISTINGS.slice(0, 4).map((l) => <Card key={l.id} l={l} ctx={ctx} />)}</div></div>;
 }
 
+function SavedGrid({ ctx }: { ctx: MCtx }) { const pub = usePublic(); return <Grid title="Saved listings" list={pub.filter((l) => ctx.saved.includes(l.id))} ctx={ctx} />; }
+
 function Grid({ title, list, ctx }: { title: string; list: Listing[]; ctx: MCtx }) {
   return <div className={ctx.app ? 'px-4 py-5' : 'px-6 lg:px-10 py-10'}><h1 className="font-display font-black uppercase text-5xl">{title}</h1>{list.length ? <div className={`grid gap-4 mt-5 ${ctx.app ? 'grid-cols-1' : 'grid-cols-2 md:grid-cols-4'}`}>{list.map((l) => <Card key={l.id} l={l} ctx={ctx} wide={ctx.app} />)}</div> : <div className="border border-dashed border-ink/20 rounded-xl p-10 text-center mt-5"><Heart className="mx-auto text-copper" /><p className="mt-2 text-ink/60">Tap the heart on any listing to keep it here.</p></div>}</div>;
-}
-
-type Draft = { title: string; price: string; cat: string; city: string; prov: string; postal: string; desc: string; pickup: string; photos: number };
-function Sell({ draft, setDraft, go, app }: { draft: Draft; setDraft: (d: Draft) => void; go: (s: string) => void; app: boolean }) {
-  const [step, setStep] = useState(0);
-  const [vin, setVin] = useState('');
-  const f = 'w-full h-11 px-3 rounded-lg border border-ink/15 bg-white/60 outline-none focus:border-boreal transition-colors';
-  const steps = ['Photos', 'Details', 'Location', 'Review'];
-  return (
-    <div className={`${app ? 'px-4 py-5' : 'px-6 lg:px-10 py-10'} max-w-3xl`}>
-      <h1 className="font-display font-black uppercase text-5xl">Create a listing</h1>
-      <div className="flex gap-2 mt-4">{steps.map((s, i) => <button key={s} onClick={() => setStep(i)} className="flex-1 text-left"><div className={`h-1 rounded-full ${i <= step ? 'bg-boreal' : 'bg-ink/10'}`} /><div className={`text-[11px] mt-1.5 ${i === step ? 'font-semibold' : 'text-ink/50'}`}>{s}</div></button>)}</div>
-      <div key={step} className="mt-6 grid gap-3 rise">
-        {step === 0 && <><div className="grid grid-cols-3 gap-2">{Array.from({ length: 6 }).map((_, i) => i < draft.photos ? <div key={i} className="relative aspect-square rounded-lg overflow-hidden"><img src={img(['market-rural.jpg', 'billet-part.jpg', 'hero-truck.jpg', 'build-detail.jpg', 'merch.jpg', 'hoodie.jpg'][i])} alt="" className="w-full h-full object-cover" />{i === 0 && <span className="absolute bottom-1 left-1 text-[10px] bg-ink text-frost px-1.5 rounded">Cover</span>}</div> : <button key={i} data-testid={`button-add-photo-${i}`} onClick={() => setDraft({ ...draft, photos: Math.min(6, draft.photos + 1) })} className="aspect-square rounded-lg border-2 border-dashed border-ink/20 grid place-items-center text-ink/40 hover:border-boreal hover:text-boreal transition-colors"><Camera /></button>)}</div><p className="text-[12px] text-ink/55">Photo upload demonstration — tap a slot to simulate adding a photo. Up to 6.</p></>}
-        {step === 1 && <><select className={f} value={draft.cat} onChange={(e) => setDraft({ ...draft, cat: e.target.value })}>{MARKET_CATS.map((c) => <option key={c}>{c}</option>)}</select>{draft.cat === 'Trucks & Cars' && <div className="flex gap-2"><input value={vin} onChange={(e) => setVin(e.target.value.toUpperCase())} maxLength={17} placeholder="VIN (17 characters) — or enter manually" className={`${f} font-mono`} /><button type="button" className="px-3 rounded-lg bg-ink text-frost text-sm">Decode</button></div>}<input className={f} value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} placeholder="Title" data-testid="input-listing-title" /><div className="flex items-center gap-2"><span className="font-mono text-ink/50">CA$</span><input inputMode="decimal" className={`${f} font-mono`} value={draft.price} onChange={(e) => setDraft({ ...draft, price: e.target.value.replace(/[^\d.]/g, '') })} data-testid="input-listing-price" /></div><textarea rows={4} className={`${f} h-auto py-2`} value={draft.desc} onChange={(e) => setDraft({ ...draft, desc: e.target.value })} /><p className="text-[12px] text-ink/50">Fixed-price only. Raffles, paid draws and prize entries are not permitted.</p></>}
-        {step === 2 && <><div className="grid grid-cols-2 gap-3"><input className={f} value={draft.city} onChange={(e) => setDraft({ ...draft, city: e.target.value })} placeholder="City" /><select className={f} value={draft.prov} onChange={(e) => setDraft({ ...draft, prov: e.target.value })}>{PROVINCES.map((p) => <option key={p.code} value={p.code}>{p.name}</option>)}</select></div><input className={`${f} font-mono uppercase`} value={draft.postal} onChange={(e) => setDraft({ ...draft, postal: e.target.value.toUpperCase() })} placeholder="A1A 1A1" /><div className="grid grid-cols-3 gap-2">{['Local pickup', 'Shipping available', 'Pickup or ship'].map((p) => <button key={p} type="button" onClick={() => setDraft({ ...draft, pickup: p })} className={`h-11 rounded-lg border text-sm ${draft.pickup === p ? 'border-boreal bg-boreal-soft' : 'border-ink/15'}`}>{p}</button>)}</div><p className="text-[12px] text-ink/50">Only the city and first three postal characters are shown publicly.</p></>}
-        {step === 3 && <div className="border border-ink/10 rounded-xl p-4 bg-white/50 text-sm space-y-1"><div className="font-semibold">{draft.title}</div><div className="font-mono">{cad(Number(draft.price) || 0)}</div><div className="text-ink/60">{draft.cat} · {draft.city}, {draft.prov} {draft.postal.slice(0, 3)} · {draft.pickup} · {draft.photos} photos</div></div>}
-        <div className="flex gap-2 mt-2">{step > 0 && <button onClick={() => setStep(step - 1)} className={`${btn} border border-ink/20`}>Back</button>}{step < 3 ? <button data-testid="button-sell-next" onClick={() => setStep(step + 1)} className={`${btn} bg-boreal text-frost flex-1`}>Continue</button> : <button data-testid="button-preview-listing" onClick={() => go('preview')} className={`${btn} bg-copper text-paper flex-1`}><Eye size={16} />Preview listing</button>}</div>
-      </div>
-    </div>
-  );
-}
-
-function PreviewListing({ draft, go, publish }: { draft: Draft; go: (s: string) => void; publish: () => void }) {
-  return <div className="px-4 md:px-10 py-6 max-w-3xl"><div className="rounded-lg bg-signal/20 border border-signal/40 px-3 py-2 text-sm flex items-center gap-2"><Eye size={15} />Preview — this is what buyers will see.</div><img src={img('market-rural.jpg')} alt="" className="w-full aspect-[16/9] object-cover rounded-xl mt-4" /><h1 className="font-display font-black uppercase text-4xl mt-4">{draft.title}</h1><div className="font-display font-black text-3xl text-boreal">{cad(Number(draft.price) || 0)}</div><div className="text-sm text-ink/60 flex items-center gap-1 mt-1"><MapPin size={14} />{draft.city}, {draft.prov} · {draft.pickup}</div><p className="mt-3 text-ink/75">{draft.desc}</p><div className="flex gap-2 mt-6"><button onClick={() => go('sell')} className={`${btn} border border-ink/20`}><Pencil size={15} />Edit</button><button data-testid="button-publish" onClick={publish} className={`${btn} bg-copper text-paper flex-1`}>Publish (demo)</button></div><p className="text-[12px] text-ink/50 mt-3">New listings pass automated and human moderation before going live.</p></div>;
-}
-
-type Mine = { id: string; title: string; price: number; status: string; views: number };
-function Manage({ mine, setMine, go, flash }: { mine: Mine[]; setMine: (f: (m: Mine[]) => Mine[]) => void; go: (s: string) => void; flash: (t: string) => void }) {
-  const [confirm, setConfirm] = useState<string | null>(null);
-  return <div className="px-4 md:px-10 py-6 max-w-3xl"><div className="flex items-center justify-between"><h1 className="font-display font-black uppercase text-4xl">My listings</h1><button onClick={() => go('sell')} className={`${btn} bg-copper text-paper h-9`}>New</button></div><div className="mt-5 grid gap-3">{mine.map((m) => <div key={m.id} data-testid={`row-mine-${m.id}`} className="flex items-center gap-3 border border-ink/10 rounded-xl p-3 bg-white/50"><img src={img('market-rural.jpg')} alt="" className="w-16 h-16 rounded-lg object-cover" /><div className="flex-1 min-w-0"><div className="font-medium truncate">{m.title}</div><div className="text-[12px] text-ink/55 font-mono">{cad(m.price)} · {m.views} views</div><span className={`inline-block text-[10px] uppercase tracking-wider mt-1 px-2 py-0.5 rounded ${m.status === 'Active' ? 'bg-boreal-soft text-boreal' : m.status === 'Sold' ? 'bg-ink/10' : 'bg-signal/25'}`}>{m.status}</span></div><button aria-label="Mark sold" onClick={() => { setMine((x) => x.map((y) => (y.id === m.id ? { ...y, status: 'Sold' } : y))); flash('Marked as sold'); }} className="p-2 hover:text-boreal"><Check size={17} /></button><button aria-label="Edit" onClick={() => go('sell')} className="p-2 hover:text-boreal"><Pencil size={16} /></button>{confirm === m.id ? <button onClick={() => { setMine((x) => x.filter((y) => y.id !== m.id)); setConfirm(null); flash('Listing deleted'); }} className="text-[12px] px-2 py-1 rounded bg-destructive text-paper">Confirm</button> : <button aria-label="Delete" onClick={() => setConfirm(m.id)} className="p-2 hover:text-destructive"><Trash2 size={16} /></button>}</div>)}</div></div>;
 }
 
 function Messages({ flash, go, app }: { flash: (t: string) => void; go: (s: string) => void; app: boolean }) {
@@ -289,8 +280,9 @@ function Profile({ go }: { go: (s: string) => void }) {
   return <div className="px-4 md:px-10 py-6 max-w-2xl"><div className="flex items-center gap-4"><div className="w-14 h-14 rounded-full bg-boreal text-frost grid place-items-center font-display font-black text-xl">MT</div><div><div className="font-display font-black uppercase text-2xl">Marlene T.</div><div className="text-[12px] text-ink/55 flex items-center gap-1"><BadgeCheck size={13} className="text-boreal" />Verified · Red Deer, AB</div></div></div><div className="mt-5 divide-y divide-ink/10 border-y border-ink/10">{[['dashboard', 'Dashboard', Store], ['manage', 'My listings', PlusSquare], ['saved', 'Saved', Heart], ['notifications', 'Notifications', Bell], ['settings', 'Account settings', Settings], ['safety', 'Safety centre', ShieldCheck], ['help', 'Support', HelpCircle], ['register', 'Sign out', User]].map(([k, l, I]) => { const Icon = I as typeof Search; return <button key={k as string} data-testid={`link-profile-${k}`} onClick={() => go(k as string)} className="w-full flex items-center gap-3 py-4"><Icon size={18} className="text-boreal" /><span className="flex-1 text-left">{l as string}</span><ChevronRight size={16} className="text-ink/40" /></button>; })}</div></div>;
 }
 
-function UserDash({ go, mine }: { go: (s: string) => void; mine: Mine[] }) {
-  return <div className="px-4 md:px-10 py-8"><DemoTag>Sample dashboard data</DemoTag><h1 className="font-display font-black uppercase text-5xl mt-2">Seller dashboard</h1><div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-5">{[['Active', mine.filter((m) => m.status === 'Active').length], ['Views (30 d)', 561], ['Messages', 7], ['Sold', mine.filter((m) => m.status === 'Sold').length]].map(([a, b]) => <div key={a as string} className="border border-ink/10 rounded-xl p-4 bg-white/50"><div className="text-[11px] uppercase tracking-wider text-ink/50">{a}</div><div className="font-display font-black text-4xl">{b}</div></div>)}</div><div className="grid md:grid-cols-2 gap-4 mt-6"><button onClick={() => go('manage')} className="border border-ink/10 rounded-xl p-5 bg-white/40 text-left"><div className="font-semibold">Manage listings</div><div className="text-sm text-ink/55">Edit, mark sold, delete</div></button><button onClick={() => go('messages')} className="border border-ink/10 rounded-xl p-5 bg-white/40 text-left"><div className="font-semibold">Buyer conversations</div><div className="text-sm text-ink/55">3 unread</div></button></div></div>;
+function UserDash({ go }: { go: (s: string) => void }) {
+  const mine = useDemoListings().filter((m) => m.owner === 'me');
+  return <div className="px-4 md:px-10 py-8"><DemoTag>Sample dashboard data</DemoTag><h1 className="font-display font-black uppercase text-5xl mt-2">Seller dashboard</h1><div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-5">{[['Approved', mine.filter((m) => m.status === 'approved').length], ['Pending review', mine.filter((m) => m.status === 'pending').length], ['Rejected', mine.filter((m) => m.status === 'rejected').length], ['Sold', mine.filter((m) => m.status === 'sold').length]].map(([a, b]) => <div key={a as string} className="border border-ink/10 rounded-xl p-4 bg-white/50"><div className="text-[11px] uppercase tracking-wider text-ink/50">{a}</div><div className="font-display font-black text-4xl">{b}</div></div>)}</div><div className="grid md:grid-cols-2 gap-4 mt-6"><button onClick={() => go('manage')} className="border border-ink/10 rounded-xl p-5 bg-white/40 text-left"><div className="font-semibold">Manage listings</div><div className="text-sm text-ink/55">Drafts, review status, revise, mark sold</div></button><button onClick={() => go('messages')} className="border border-ink/10 rounded-xl p-5 bg-white/40 text-left"><div className="font-semibold">Buyer conversations</div><div className="text-sm text-ink/55">3 unread</div></button></div></div>;
 }
 
 function SettingsScreen({ flash }: { flash: (t: string) => void }) {

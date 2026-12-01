@@ -1,12 +1,15 @@
-import { ExternalLink, Eye, Lightbulb } from 'lucide-react';
-import { PortalShell, PageHead, Eyebrow } from '@/components/portal';
-import { RESEARCH, RESEARCH_DATE, RESEARCH_LIMITS } from '@/data/content';
+import { ExternalLink, Eye, Lightbulb, FileDown } from 'lucide-react';
+import { PortalShell, PageHead, Eyebrow, base } from '@/components/portal';
+import { RESEARCH, RESEARCH_DATE, RESEARCH_LIMITS, RESEARCH_REPORT } from '@/data/content';
 
 const MATRIX = [
   ['Geographic discovery', 'Location-based browsing common', 'Postal + km radius', 'Province → city → radius, with pickup/ship toggle'],
   ['Vehicle listings', 'VIN or manual entry (AutoTrader)', 'Structured fields', 'VIN-first + manual fallback, metric specs, inspection checklist'],
   ['Safety guidance', 'Published help pages (Kijiji, AutoTrader, Meta)', 'Separate pages', 'Inline in listings, messages and meet-up'],
   ['Local collection', 'Online purchase + pickup with code (eBay)', 'Post-purchase QR/code', 'Clear per-listing pickup vs ship; collection code as roadmap item'],
+  ['Community promotion', 'Promotion-led home with entry offers tied to purchases (Cerberus, observed)', 'Purchase-linked entries', 'Vehicle story up front; free-entry concept only, no purchase requirement or advantage'],
+  ['Listing publication', 'General group tools support post-approval queues (Meta help)', 'Post then moderate', 'Admin approval before public; missing price or delivery blocks approval'],
+  ['Delivery pricing', 'Drip-pricing guidance favours attainable totals (Competition Bureau)', 'Shipping revealed late', 'Item + stated delivery = known total before tax; unquoted transport labelled'],
   ['Apparel retail', 'Size/colour/stock/delivery estimate (Cerberus)', 'Standard PDP', 'Separate sizing and fitment data; single-sourced shipping timelines'],
 ];
 
@@ -29,6 +32,14 @@ export default function Research() {
       <section className="px-5 lg:px-10 pb-12">
         <Eyebrow>Comparison matrix</Eyebrow>
         <div className="overflow-x-auto mt-4 border border-ink/15 rounded-sm"><table className="w-full text-sm min-w-[720px]"><thead className="bg-ink text-bone text-left"><tr>{['Dimension', 'Observed in public sources', 'Typical pattern', 'C&B proposal'].map((h) => <th key={h} className="px-4 py-3 font-mono text-[11px] uppercase tracking-wider font-normal">{h}</th>)}</tr></thead><tbody>{MATRIX.map((r) => <tr key={r[0]} className="border-t border-ink/10">{r.map((c, i) => <td key={i} className={`px-4 py-3 ${i === 0 ? 'font-semibold' : i === 3 ? 'text-copper' : 'text-ink/75'}`}>{c}</td>)}</tr>)}</tbody></table></div>
+      </section>
+      <section className="px-5 lg:px-10 pb-12" data-testid="section-operating-model">
+        <Eyebrow>Operating model · observed vs proposed</Eyebrow>
+        <h2 className="font-display font-black uppercase text-4xl md:text-5xl mt-2">How C&amp;B would actually run.</h2>
+        <div className="grid lg:grid-cols-3 gap-4 mt-6">
+          {[['Observed elsewhere', 'Cerberus publicly pairs merchandise with promotion navigation and advertised entry offers. Vendor stories describe giveaway and Shopify inventory tooling. None of this includes audited revenue or profit, and none of it is copied.', 'border-ink/20'], ['Proposed for the store', 'Merchandise sold on its own merits. A community build shown as a vehicle story. If approved, one free-entry path for everyone; purchases never add entries or improve chances. Rules draft pending professional review; no-purchase alone is not legal approval.', 'border-copper'], ['Proposed for the marketplace', 'Fixed-price listings, admin approval before public, stated delivery cost and covered areas, buyer or seller transport responsibility, known total before tax or clearly unquoted transport. Community-group practices described by the client were not verified.', 'border-boreal']].map(([t, d, c]) => <div key={t} className={`border-t-4 ${c} bg-paper border-x border-b border-x-ink/10 border-b-ink/10 p-6 rounded-sm`}><div className="font-display font-black uppercase text-2xl">{t}</div><p className="text-sm text-ink/70 mt-2">{d}</p></div>)}
+        </div>
+        <a href={`${base}${RESEARCH_REPORT}`} data-testid="link-research-report" className="mt-6 inline-flex items-center gap-2 h-12 px-6 bg-ink text-bone rounded-sm uppercase tracking-[0.1em] text-[12px] font-semibold hover:bg-copper transition-colors"><FileDown size={16} />Download full reference research report</a>
       </section>
       <section className="px-5 lg:px-10 pb-16"><div className="bg-ink text-bone rounded-sm p-8"><Eyebrow className="text-copper-soft">Research limits</Eyebrow><ul className="mt-4 grid md:grid-cols-2 gap-3 text-sm text-bone/80">{RESEARCH_LIMITS.map((l) => <li key={l} className="flex gap-2"><span className="text-copper">—</span>{l}</li>)}</ul></div></section>
     </PortalShell>
